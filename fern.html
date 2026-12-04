@@ -6,67 +6,21 @@
 <meta name="theme-color" content="#101018">
 <title>Fern · NOVA</title>
 <style>
-:root{color-scheme:dark;--bg:#101018;--panel:#171722;--panel2:#20202d;--line:#ffffff14;--text:#f2eff8;--muted:#aaa5b8;--dim:#777286;--purple:#a88bca;--green:#8ac9a5}
-*{box-sizing:border-box}html,body{height:100%;margin:0;background:var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,"Segoe UI",sans-serif}body{overflow:hidden}button,input{font:inherit;color:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible{outline:2px solid var(--purple);outline-offset:2px}.app{height:100dvh;display:grid;grid-template-rows:54px 1fr;background:radial-gradient(ellipse at 80% 0%,#604b7930,transparent 38%),var(--bg)}.top{display:flex;align-items:center;gap:14px;padding:0 18px;border-bottom:1px solid var(--line);background:#11111bd9}.brand{display:flex;align-items:center;gap:10px;font-weight:750;letter-spacing:.13em}.leaf{width:29px;height:29px;display:grid;place-items:center;border-radius:10px;background:linear-gradient(145deg,#9d80bd,#5e4778);color:white;font-size:17px;box-shadow:0 5px 18px #8f71b533}.build{font-size:10px;color:var(--dim);letter-spacing:.06em}.top-spacer{flex:1}.status{display:flex;align-items:center;gap:7px;padding:6px 10px;border:1px solid var(--line);border-radius:20px;color:var(--muted);font-size:11px}.dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 9px #8ac9a566}.exit{border:1px solid var(--line);background:var(--panel2);padding:8px 12px;border-radius:9px;font-size:11px}.layout{min-height:0;display:grid;grid-template-columns:224px 1fr}.side{padding:18px 13px;border-right:1px solid var(--line);background:#14141e;display:flex;flex-direction:column;gap:7px}.section-label{padding:12px 10px 6px;color:var(--dim);font-size:9px;font-weight:750;letter-spacing:.16em}.nav{display:flex;align-items:center;gap:11px;padding:11px 12px;border:1px solid transparent;border-radius:9px;background:transparent;color:var(--muted);text-align:left;font-size:12px}.nav.active,.nav:hover{background:#292436;border-color:#aa8bc522;color:var(--text)}.nav .ico{width:18px;text-align:center;color:#c1a7d7;font-size:15px}.side-note{margin-top:auto;padding:13px;border:1px solid var(--line);border-radius:12px;background:#1a1925;color:var(--muted);font-size:10px;line-height:1.55}.side-note strong{display:block;color:var(--text);font-size:11px;margin-bottom:4px}.main{min-width:0;min-height:0;display:flex;flex-direction:column}.toolbar{height:57px;display:flex;align-items:center;gap:7px;padding:0 17px;border-bottom:1px solid var(--line);background:#151520}.tool{width:32px;height:32px;border:1px solid var(--line);border-radius:8px;background:var(--panel2);color:var(--muted);font-size:17px}.address{display:flex;align-items:center;gap:10px;flex:1;min-width:0;height:36px;padding:0 12px;border:1px solid #ffffff1b;border-radius:10px;background:#0f0f17}.address span{color:var(--dim)}.address input{width:100%;min-width:0;border:0;outline:0;background:transparent;font-size:12px}.go{height:36px;padding:0 16px;border:1px solid #b89bd044;border-radius:9px;background:#72588c;color:white;font-size:11px;font-weight:700}.content{flex:1;min-height:0;overflow:auto;padding:clamp(18px,4vw,42px)}.welcome{max-width:850px;margin:0 auto}.eyebrow{color:#b99bd2;font-size:10px;font-weight:750;letter-spacing:.19em}.heading{font-size:clamp(28px,5vw,43px);letter-spacing:-.045em;margin:10px 0 8px}.sub{max-width:600px;color:var(--muted);font-size:13px;line-height:1.7;margin:0 0 25px}.notice{display:flex;gap:12px;align-items:flex-start;padding:13px 15px;margin-bottom:20px;border:1px solid #d3a86b35;border-radius:11px;background:#d3a86b0b;color:#d7c6a8;font-size:11px;line-height:1.55}.notice b{color:#f0d9ae}.quickgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.card{min-height:112px;padding:16px;border:1px solid var(--line);border-radius:13px;background:linear-gradient(145deg,#201e2b,#171722);text-align:left}.card:hover{border-color:#b99bd255;background:#282436}.card .ci{display:grid;place-items:center;width:30px;height:30px;margin-bottom:13px;border-radius:9px;background:#40334e;color:#ddc9ef}.card strong{display:block;font-size:12px;margin-bottom:4px}.card small{color:var(--dim);font-size:10px}.viewer{display:none;position:absolute;inset:0;background:#fff}.viewer iframe{width:100%;height:100%;border:0;background:#fff}.viewerbar{position:absolute;top:10px;right:12px;display:flex;gap:6px}.viewerbar button{padding:7px 11px;border:1px solid #ddd;border-radius:20px;background:#fff;color:#222;font-size:11px}.credits{max-width:850px;margin:28px auto 0;border:1px solid var(--line);border-radius:14px;background:#171722;overflow:hidden}.credits-head{display:flex;justify-content:space-between;align-items:center;padding:15px 17px;border-bottom:1px solid var(--line)}.credits-head strong{font-size:12px}.credits-head span{color:var(--dim);font-size:10px}.credit-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0}.credit{padding:12px 16px;border-bottom:1px solid #ffffff0b}.credit b{display:block;font-size:11px;font-weight:650}.credit small{display:block;margin-top:4px;color:var(--dim);font-size:10px}.foot{padding:14px 0 4px;text-align:center;color:var(--dim);font-size:10px}.hidden{display:none!important}
-@media(max-width:700px){.layout{grid-template-columns:58px 1fr}.side{padding:12px 7px}.section-label,.nav .navtext,.side-note{display:none}.nav{justify-content:center;padding:12px 4px}.nav .ico{font-size:18px}.quickgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.credit-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.build{display:none}.top{padding:0 10px}.toolbar{padding:0 9px}.content{padding:20px 13px}}
-@media(max-width:420px){.status{display:none}.quickgrid{grid-template-columns:1fr 1fr}.credit-grid{grid-template-columns:1fr 1fr}.go{padding:0 11px}}
-@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+*{box-sizing:border-box}html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#101018;font-family:system-ui,"Segoe UI",sans-serif}
+#fern{position:fixed;inset:0;width:100%;height:100%;border:0;background:#101018}
+#nova{position:fixed;z-index:10;top:12px;left:12px;padding:9px 13px;border:1px solid #ffffff30;border-radius:10px;background:#171722e8;color:#f2eff8;text-decoration:none;font-size:12px;font-weight:650;backdrop-filter:blur(12px)}
+#fallback{position:fixed;z-index:5;left:50%;bottom:16px;transform:translateX(-50%);max-width:calc(100% - 24px);padding:10px 14px;border:1px solid #ffffff25;border-radius:12px;background:#171722ed;color:#d8d2e2;text-align:center;font-size:12px;line-height:1.5;backdrop-filter:blur(12px)}
+#fallback a{color:#d5b8f0;font-weight:700}
 </style>
 </head>
 <body>
-<div class="app">
-<header class="top"><div class="brand"><span class="leaf">❧</span><span>FERN</span></div><span class="build">v2.0 · 245f6eaa</span><div class="top-spacer"></div><div class="status"><i class="dot"></i> UI preview · local navigation</div><button class="exit" id="backNova">← NOVA</button></header>
-<div class="layout">
-<aside class="side">
-<div class="section-label">WORKSPACE</div>
-<button class="nav active" data-view="home"><span class="ico">⌂</span><span class="navtext">Home</span></button>
-<button class="nav" data-view="games"><span class="ico">▦</span><span class="navtext">Games</span></button>
-<button class="nav" data-view="extensions"><span class="ico">◇</span><span class="navtext">Extensions</span></button>
-<div class="section-label">PREFERENCES</div>
-<button class="nav" data-view="settings"><span class="ico">⚙</span><span class="navtext">Settings</span></button>
-<button class="nav" data-view="credits"><span class="ico">ⓘ</span><span class="navtext">Credits</span></button>
-<div class="side-note"><strong>Fern inside NOVA</strong>This is an interface recreation. It does not connect to a proxy engine or route traffic through a relay.</div>
-</aside>
-<main class="main">
-<div class="toolbar"><button class="tool" id="goBack" aria-label="Back">‹</button><button class="tool" id="goReload" aria-label="Reload">↻</button><label class="address"><span>⌕</span><input id="url" placeholder="Search or enter a website address" autocomplete="off" spellcheck="false"></label><button class="go" id="navigate">GO ↗</button></div>
-<div class="content" id="content">
-<section class="welcome">
-<div class="eyebrow">YOUR SPACE ON THE WEB</div><h1 class="heading">Welcome to Fern.</h1><p class="sub">A clean, calm workspace for your web shortcuts and tools, presented inside NOVA.</p>
-<div class="notice"><span>ⓘ</span><div><b>Local preview mode.</b> The address bar opens websites directly in an embedded view when the site permits it. Some sites block embedding; use “Open in Edge” if that happens. No proxy or restriction-bypass service is connected.</div></div>
-<div class="quickgrid">
-<button class="card" data-url="https://www.google.com"><span class="ci">⌕</span><strong>Search</strong><small>Open a search page</small></button>
-<button class="card" data-url="https://www.youtube.com"><span class="ci">▶</span><strong>Video</strong><small>Watch and explore</small></button>
-<button class="card" data-url="https://www.wikipedia.org"><span class="ci">W</span><strong>Knowledge</strong><small>Browse Wikipedia</small></button>
-</div>
-</section>
-<section class="credits" id="credits">
-<div class="credits-head"><strong>Build & credits</strong><span>Fern Proxy · v2.0</span></div>
-<div class="credit-grid">
-<div class="credit"><b>akane</b><small>Owner</small></div><div class="credit"><b>x8rr</b><small>Owner</small></div><div class="credit"><b>a</b><small>UI Help</small></div>
-<div class="credit"><b>ascent</b><small>UI Help & Inspiration</small></div><div class="credit"><b>Proxy engine</b><small>Proxy</small></div><div class="credit"><b>OpenRouter</b><small>AI Provider</small></div>
-<div class="credit"><b>api.navy</b><small>AI Provider (Alt)</small></div><div class="credit"><b>Games</b><small>(gh) x8rr/games</small></div><div class="credit"><b>GN Math</b><small>Game Source 1</small></div>
-<div class="credit"><b>Truffled</b><small>Game Source 2</small></div><div class="credit"><b>UGS</b><small>Game Source 3</small></div><div class="credit"><b>CKV</b><small>Game Source 4</small></div>
-<div class="credit"><b>Seraph</b><small>Game Source 5</small></div><div class="credit"><b>GMShelf</b><small>Game Source 6</small></div><div class="credit"><b>Discord</b><small>Shop Assets</small></div>
-<div class="credit"><b>Extensions</b><small>(gh) x8rr/sapphire</small></div><div class="credit"><b>Staff</b><small>Moderation</small></div>
-</div></section>
-<div class="foot">FERN v2.0 · Running as a local NOVA interface</div>
-</div>
-<div class="viewer hidden" id="viewer"><iframe id="frame" title="Fern website view" referrerpolicy="strict-origin-when-cross-origin"></iframe><div class="viewerbar"><button id="openEdge">Open in Edge ↗</button><button id="closeView">Close ×</button></div></div>
-</main>
-</div>
-</div>
+<a id="nova" href="./" aria-label="Return to NOVA">← NOVA</a>
+<iframe id="fern" src="https://storage.googleapis.com/fernisbest/index.html" title="Fern Proxy interface" allow="fullscreen; clipboard-read; clipboard-write" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+<div id="fallback">Fern is loading inside NOVA. If the page stays blank, its host may block embedding. <a href="https://storage.googleapis.com/fernisbest/index.html" target="_blank" rel="noopener noreferrer">Open Fern directly ↗</a></div>
 <script>
 (()=>{'use strict';
-const $=id=>document.getElementById(id);let currentUrl='',previousUrl='';
-function normalize(value){const q=value.trim();if(!q)return'';if(/^https?:\/\//i.test(q)){try{return new URL(q).href}catch{return''}}if(/^[\w.-]+\.[a-z]{2,}([/:?#]|$)/i.test(q)){try{return new URL('https://'+q).href}catch{return''}}return'https://duckduckgo.com/?q='+encodeURIComponent(q)}
-function openUrl(value){const url=normalize(value);if(!url)return;previousUrl=currentUrl;currentUrl=url;$('url').value=url;$('content').classList.add('hidden');$('viewer').classList.remove('hidden');$('frame').src=url}
-function home(){currentUrl='';$('url').value='';$('frame').src='about:blank';$('viewer').classList.add('hidden');$('content').classList.remove('hidden')}
-$('navigate').addEventListener('click',()=>openUrl($('url').value));$('url').addEventListener('keydown',e=>{if(e.key==='Enter')openUrl($('url').value)});
-document.querySelectorAll('[data-url]').forEach(b=>b.addEventListener('click',()=>openUrl(b.dataset.url)));
-$('openEdge').addEventListener('click',()=>{if(currentUrl)window.open(currentUrl,'_blank','noopener,noreferrer')});
-$('closeView').addEventListener('click',home);$('goBack').addEventListener('click',()=>previousUrl?openUrl(previousUrl):home());$('goReload').addEventListener('click',()=>{if(currentUrl)$('frame').src=currentUrl});
-$('backNova').addEventListener('click',()=>{if(history.length>1)history.back();else location.href='./'});
-document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-view]').forEach(x=>x.classList.toggle('active',x===b));if(b.dataset.view==='credits')$('credits').scrollIntoView({behavior:'smooth',block:'start'});else if(b.dataset.view==='home')home();else if(b.dataset.view==='games'||b.dataset.view==='extensions'||b.dataset.view==='settings'){$('content').scrollTo({top:0,behavior:'smooth'});if(b.dataset.view!=='home')alert(b.dataset.view==='games'?'Games catalog UI preview. No external game source is connected.':b.dataset.view==='extensions'?'Extensions UI preview. No extension installation is connected.':'Settings UI preview.')} }));
+const frame=document.getElementById('fern'),fallback=document.getElementById('fallback');
+frame.addEventListener('load',()=>{fallback.style.opacity='.82';});
 })();
 </script>
 </body>
