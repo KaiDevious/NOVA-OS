@@ -38,7 +38,7 @@ function saveBookmarks(){writeStore("bookmarks",bookmarks)}
 function saveHistory(){if(!privateMode)writeStore("history",visited.slice(0,100))}
 function applyTheme(){document.documentElement.dataset.theme=theme;writeStore("theme",theme)}
 privateMode=readStore("privateMode",true);theme=readStore("theme","plum");
-const quick=[['YouTube','▶','https://www.youtube.com'],['Discord','◉','https://discord.com/app'],['Reddit','r/','https://www.reddit.com'],['GitHub','⌘','https://github.com'],['Twitch','▣','https://www.twitch.tv'],['Wikipedia','W','https://www.wikipedia.org']];
+const quick=[['YouTube','▶','https://www.youtube.com'],['Discord','◉','https://discord.com/app'],['Reddit','r/','https://www.reddit.com'],['GitHub','⌘','https://github.com'],['Twitch','▣','https://www.twitch.tv'],['Wikipedia','W','https://www.wikipedia.org'],['Fern','❧','https://kaidevious.github.io/NOVA-OS/fern.html']];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function addTab(url=''){const t={id:nextId++,url,title:url?new URL(url).hostname:'New tab',history:[],pos:-1};tabs.push(t);active=tabs.length-1;render();}
 function current(){return tabs[active]}
