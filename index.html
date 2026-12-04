@@ -55,6 +55,7 @@ if(t.url)$('openWebsite').addEventListener('click',()=>window.open(t.url,'_blank
 }
 $('bookmarks').innerHTML=bookmarks.length?bookmarks.map((b,i)=>'<button class="bookmark" data-mark="'+i+'">'+esc(b.title)+'</button>').join(''):'<span class="bookmark-empty">Bookmarks for this session appear here</span>';
 $('bookmarks').querySelectorAll('[data-mark]').forEach(b=>b.addEventListener('click',()=>go(bookmarks[+b.dataset.mark].url)));
+}
 $('addressForm').addEventListener('submit',e=>{e.preventDefault();go($('address').value);$('address').blur()});
 $('back').addEventListener('click',()=>{const t=current();if(t.pos>0){t.pos--;t.url=t.history[t.pos];t.title=new URL(t.url).hostname;render()}});
 $('forward').addEventListener('click',()=>{const t=current();if(t.pos<t.history.length-1){t.pos++;t.url=t.history[t.pos];t.title=new URL(t.url).hostname;render()}});
