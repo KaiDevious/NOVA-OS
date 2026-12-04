@@ -33,6 +33,22 @@ let tabs=[],active=0,bookmarks=[],visited=[],nextId=1;
 const quick=[['YouTube','▶','https://www.youtube.com'],['Discord','◉','https://discord.com/app'],['Reddit','r/','https://www.reddit.com'],['GitHub','⌘','https://github.com'],['Twitch','▣','https://www.twitch.tv'],['Wikipedia','W','https://www.wikipedia.org']];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const API_BASE='https://nova-api.kssteele89.workers.dev';
+const ENGINE_BASE='https://nova-engine.kssteele89.workers.dev';
+async function checkEngineStatus(){
+ const badge=$('engineStatus');if(!badge)return;
+ const label=badge.querySelector('span:last-child');
+ try{
+  const response=await fetch(ENGINE_BASE+'/health',{method:'GET',headers:{'Accept':'application/json'},cache:'no-store',signal:AbortSignal.timeout(7000)});
+  if(!response.ok)throw new Error('HTTP '+response.status);
+  const data=await response.json();
+  if(data.status!=='online')throw new Error('Engine unavailable');
+  badge.classList.remove('offline');badge.classList.add('online');
+  label.textContent=data.browserRendering==='ready'?'Engine + browser online':'Engine online · browser setup pending';
+ }catch(error){
+  badge.classList.remove('online');badge.classList.add('offline');
+  label.textContent='Engine offline';
+ }
+}
 async function checkApiStatus(){
  const badge=$('apiStatus');if(!badge)return;
  const label=badge.querySelector('span:last-child');
@@ -58,7 +74,7 @@ $('tabs').querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',e
 $('tabs').querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();const i=+b.dataset.close;if(tabs.length===1){tabs[0]={id:nextId++,url:'',title:'New tab',history:[],pos:-1};active=0}else{tabs.splice(i,1);if(active>=tabs.length)active=tabs.length-1;else if(i<active)active--}render()}));
 $('newTab').addEventListener('click',()=>addTab());
 $('address').value=t.url||'';
-$('viewport').innerHTML=t.url?'<section class="blocked-card"><div class="blocked-inner"><div class="blocked-icon">↗</div><h2>Opened in Edge</h2><p>NOVA handed <strong>'+esc(t.title)+'</strong> to Edge as a normal website. This avoids embedded-page connection refusals. Return to the NOVA tab to choose another site.</p><button class="action-btn" id="openWebsite">Open again ↗</button></div></section>':'<section class="home"><div class="home-brand"><span class="brand-mark">N</span><span>NOVA</span><span class="version">PRIVATE · V1</span></div><div class="hero"><p class="greeting" id="greeting">Good day.</p><div class="date" id="date"></div><form class="homesearch" id="homeForm"><span>⌕</span><input id="homeQuery" placeholder="Search or enter address" autocomplete="off" spellcheck="false"><span>↵</span></form><div class="home-links">'+quick.map((q,i)=>'<button class="shortcut" data-quick="'+i+'"><span class="shortcut-icon">'+q[1]+'</span><span>'+q[0]+'</span></button>').join('')+'</div></div><div class="home-footer"><span>A quieter way to explore · NOVA</span><span class="api-status" id="apiStatus" role="status" aria-live="polite"><i class="api-dot"></i><span>API connecting…</span></span></div></section>';
+$('viewport').innerHTML=t.url?'<section class="blocked-card"><div class="blocked-inner"><div class="blocked-icon">↗</div><h2>Opened in Edge</h2><p>NOVA handed <strong>'+esc(t.title)+'</strong> to Edge as a normal website. This avoids embedded-page connection refusals. Return to the NOVA tab to choose another site.</p><button class="action-btn" id="openWebsite">Open again ↗</button></div></section>':'<section class="home"><div class="home-brand"><span class="brand-mark">N</span><span>NOVA</span><span class="version">PRIVATE · V1</span></div><div class="hero"><p class="greeting" id="greeting">Good day.</p><div class="date" id="date"></div><form class="homesearch" id="homeForm"><span>⌕</span><input id="homeQuery" placeholder="Search or enter address" autocomplete="off" spellcheck="false"><span>↵</span></form><div class="home-links">'+quick.map((q,i)=>'<button class="shortcut" data-quick="'+i+'"><span class="shortcut-icon">'+q[1]+'</span><span>'+q[0]+'</span></button>').join('')+'</div></div><div class="home-footer"><span>A quieter way to explore · NOVA</span><span class="api-status" id="engineStatus" role="status" aria-live="polite"><i class="api-dot"></i><span>Engine connecting…</span></span><span class="api-status" id="apiStatus" role="status" aria-live="polite"><i class="api-dot"></i><span>API connecting…</span></span></div></section>';
 if(t.url)$('openWebsite').addEventListener('click',()=>window.open(t.url,'_blank','noopener,noreferrer'));if(!t.url){const d=new Date();$('greeting').textContent=d.getHours()<12?'Good morning.':d.getHours()<18?'Good afternoon.':'Good evening.';$('date').textContent=d.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});$('homeForm').addEventListener('submit',e=>{e.preventDefault();go($('homeQuery').value)});$('viewport').querySelectorAll('[data-quick]').forEach(b=>b.addEventListener('click',()=>go(quick[+b.dataset.quick][2])));}
 $('bookmarks').innerHTML=bookmarks.length?bookmarks.map((b,i)=>'<button class="bookmark" data-mark="'+i+'">'+esc(b.title)+'</button>').join(''):'<span class="bookmark-empty">Bookmarks for this session appear here</span>';
 $('bookmarks').querySelectorAll('[data-mark]').forEach(b=>b.addEventListener('click',()=>go(bookmarks[+b.dataset.mark].url)));
@@ -77,7 +93,8 @@ $('about').addEventListener('click',()=>{alert('NOVA is an independent browser-s
 document.addEventListener('click',e=>{if(!e.target.closest('.menu-wrap'))$('menu').hidden=true});
 document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='l'){$('address').focus();$('address').select();e.preventDefault()}if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='t'){addTab();e.preventDefault()}if(e.key==='Escape')$('menu').hidden=true});
 addTab();
+checkEngineStatus();
 checkApiStatus();
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkApiStatus()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){checkEngineStatus();checkApiStatus()}});
 })();
 </script></body></html>
