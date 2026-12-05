@@ -1,7 +1,10 @@
 (() => {
   "use strict";
-  const base = new URL("./", location.href);
-  const path = name => new URL(name, base).pathname;
+  // Resolve runtime assets from this script, not the page URL. This remains correct
+  // even when GitHub Pages is opened without a trailing slash or from a nested route.
+  const scriptUrl = document.currentScript && document.currentScript.src;
+  const base = new URL("./", scriptUrl || location.href);
+  const path = name => new URL(name, base).href;
   const WISP_URL = "wss://wisp.mercurywork.shop/";
   let bootPromise = null;
   let controller = null;
