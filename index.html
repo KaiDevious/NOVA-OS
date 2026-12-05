@@ -301,6 +301,36 @@ html,body,.browser{background:#100d1c}.tabs{height:48px;padding:7px 12px 0;backg
  .start-menu-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
  .start-menu-foot{flex-wrap:wrap}
 }
+
+/* NOVA app window manager */
+#windowLayer{position:absolute;inset:0;z-index:12;pointer-events:none;overflow:hidden}
+.nova-window{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(680px,calc(100% - 28px));height:min(490px,calc(100% - 100px));min-width:280px;min-height:210px;display:flex;flex-direction:column;overflow:hidden;resize:both;pointer-events:auto;border:1px solid #ffffff36;border-radius:12px;background:#202b3ff5;color:#eef3fc;box-shadow:0 24px 80px #0009;backdrop-filter:blur(28px)}
+.nova-window.focused{border-color:#a9c8ff88;box-shadow:0 25px 85px #000b,0 0 0 1px #a9c8ff22}
+.nova-window.maximized{inset:8px!important;left:8px!important;top:8px!important;width:calc(100% - 16px)!important;height:calc(100% - 16px)!important;transform:none!important;resize:none;border-radius:9px}
+.nova-window.minimized{display:none}
+.nova-titlebar{height:42px;flex:none;display:flex;align-items:center;gap:10px;padding:0 10px 0 14px;background:#ffffff0b;border-bottom:1px solid #ffffff16;touch-action:none;cursor:grab;user-select:none}
+.nova-titlebar:active{cursor:grabbing}.nova-title{flex:1;font-size:11px;font-weight:650;letter-spacing:.02em}
+.nova-win-icon{width:23px;height:23px;display:grid;place-items:center;border-radius:6px;background:#ffffff15;color:#dce9ff}
+.nova-win-controls{height:100%;display:flex;align-items:center;gap:3px}
+.nova-win-controls button{width:31px;height:27px;border:0;border-radius:5px;background:transparent;color:#d9e2f1;font-size:14px}
+.nova-win-controls button:hover{background:#ffffff18}.nova-win-controls .close:hover{background:#c94c5b;color:white}
+.nova-window-body{flex:1;min-height:0;overflow:auto;padding:17px}
+.nova-app-heading{margin:0 0 6px;font-size:20px;font-weight:650}.nova-app-sub{margin:0 0 17px;color:#aebbd0;font-size:11px;line-height:1.5}
+.nova-app-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(115px,1fr));gap:9px}
+.nova-app-tile{display:flex;align-items:center;gap:10px;padding:12px;border:1px solid #ffffff1b;border-radius:9px;background:#ffffff09;color:#e9effa;text-align:left;font-size:11px}
+.nova-app-tile:hover{background:#ffffff16;border-color:#ffffff32}
+.nova-app-tile i{width:29px;height:29px;display:grid;place-items:center;border-radius:8px;background:#ffffff14;font-style:normal;font-size:14px}
+.nova-field,.nova-notes{width:100%;padding:11px 12px;border:1px solid #ffffff25;border-radius:8px;background:#111a29;color:#f2f6ff;font:12px inherit}
+.nova-notes{height:calc(100% - 38px);min-height:180px;resize:none;line-height:1.6}
+.nova-primary{padding:9px 13px;border:1px solid #ffffff20;border-radius:8px;background:#5474ad;color:white;font-size:11px}
+.nova-calc{max-width:310px;margin:auto;display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.nova-calc output{grid-column:1/-1;padding:17px 12px;border:1px solid #ffffff20;border-radius:9px;background:#111a29;text-align:right;font-size:25px;overflow:hidden}
+.nova-calc button{min-height:47px;border:1px solid #ffffff18;border-radius:8px;background:#ffffff0d;color:#f1f5fc;font-size:14px}
+.nova-calc button:hover{background:#ffffff20}.nova-app-frame{width:100%;height:100%;min-height:260px;border:0;border-radius:6px;background:white}
+.nova-window-task{position:absolute;z-index:14;bottom:68px;left:50%;transform:translateX(-50%);display:flex;gap:5px;max-width:90%;padding:6px;border:1px solid #ffffff25;border-radius:10px;background:#172338eF;pointer-events:auto}
+.nova-window-task button{padding:7px 10px;border:0;border-radius:7px;background:#ffffff10;color:#e8effb;font-size:10px}
+.nova-window-task button:hover{background:#ffffff20}
+@media(max-width:650px){.nova-window{width:calc(100% - 16px);height:calc(100% - 82px);min-width:0;resize:none}.nova-window-task{bottom:60px}}
 </style></head>
 <body><div class="browser">
 <div class="tabs" id="tabs" role="tablist" aria-label="Browser tabs"></div>
@@ -338,6 +368,65 @@ function paintDesktopRecent(){
  list.querySelectorAll('[data-recent]').forEach(b=>b.addEventListener('click',()=>go(visited[+b.dataset.recent].url)));
  const all=$('desktopAllHistory');if(all)all.addEventListener('click',showHistory);
 }
+
+const appCatalog=[
+ {id:'browser',name:'Browser',icon:'🌐',kind:'browser'},
+ {id:'files',name:'Files',icon:'📁',kind:'files'},
+ {id:'notes',name:'Notes',icon:'📝',kind:'notes'},
+ {id:'calculator',name:'Calculator',icon:'🧮',kind:'calculator'},
+ {id:'calendar',name:'Calendar',icon:'📅',kind:'calendar'},
+ {id:'settings',name:'Settings',icon:'⚙',kind:'settings'},
+ {id:'fern',name:'Fern',icon:'❧',kind:'web',url:'https://kaidevious.github.io/NOVA-OS/fern.html'},
+ {id:'youtube',name:'YouTube',icon:'▶',kind:'web',url:'https://www.youtube.com'},
+ {id:'discord',name:'Discord',icon:'◉',kind:'web',url:'https://discord.com/app'},
+ {id:'reddit',name:'Reddit',icon:'r/',kind:'web',url:'https://www.reddit.com'},
+ {id:'github',name:'GitHub',icon:'⌘',kind:'web',url:'https://github.com'}
+];
+let windowZ=20,windowCount=0;
+function appBody(app){
+ if(app.kind==='files')return '<h2 class="nova-app-heading">Home</h2><p class="nova-app-sub">Your NOVA workspace</p><div class="nova-app-grid">'+[['Desktop','🖥'],['Documents','📄'],['Downloads','⬇'],['Pictures','🖼'],['Music','♫'],['Apps','▦']].map(x=>'<div class="nova-app-tile"><i>'+x[1]+'</i>'+x[0]+'</div>').join('')+'</div><p class="nova-app-sub" style="margin-top:18px">This is NOVA’s local app space. It does not have access to your device files from a normal webpage.</p>';
+ if(app.kind==='notes')return '<h2 class="nova-app-heading">Notes</h2><p class="nova-app-sub">Saved locally in this browser on this device.</p><textarea class="nova-notes" id="novaNotes" placeholder="Write something…"></textarea><div style="font-size:10px;color:#9eacc2;margin-top:7px" id="notesSaved">Saved automatically</div>';
+ if(app.kind==='calculator')return '<div class="nova-calc"><output id="calcOutput">0</output>'+['7','8','9','÷','4','5','6','×','1','2','3','−','C','0','.','+','='].map(x=>'<button data-calc="'+x+'">'+x+'</button>').join('')+'</div>';
+ if(app.kind==='calendar'){const d=new Date();return '<h2 class="nova-app-heading">'+d.toLocaleDateString(undefined,{month:'long',year:'numeric'})+'</h2><p class="nova-app-sub">Today is '+d.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'})+'.</p><div class="nova-app-grid">'+Array.from({length: new Date(d.getFullYear(),d.getMonth(),1).getDay()},()=>'<div></div>').join('')+Array.from({length:new Date(d.getFullYear(),d.getMonth()+1,0).getDate()},(_,i)=>'<div class="nova-app-tile" style="justify-content:center;'+(i+1===d.getDate()?'background:#526fa9':'')+'">'+(i+1)+'</div>').join('')+'</div>'}
+ if(app.kind==='settings')return '<h2 class="nova-app-heading">System settings</h2><p class="nova-app-sub">Personalize your NOVA workspace.</p><div class="nova-app-grid"><button class="nova-app-tile" data-settings-action="appearance"><i>🎨</i>Appearance</button><button class="nova-app-tile" data-settings-action="privacy"><i>🔒</i>Privacy</button><button class="nova-app-tile" data-settings-action="about"><i>ⓘ</i>About NOVA</button></div>';
+ if(app.kind==='browser')return '<h2 class="nova-app-heading">Browser</h2><p class="nova-app-sub">Browse in NOVA where sites permit embedding. Some sites require opening in Edge.</p><form id="novaBrowserForm" style="display:flex;gap:8px"><input class="nova-field" id="novaBrowserAddress" placeholder="Search or enter a website" autocomplete="off"><button class="nova-primary">Go</button></form><div id="novaBrowserResult" style="height:calc(100% - 82px);margin-top:12px"><div class="nova-app-grid">'+appCatalog.filter(a=>a.kind==='web').map(a=>'<button class="nova-app-tile" data-launch-web="'+a.id+'"><i>'+a.icon+'</i>'+a.name+'</button>').join('')+'</div></div>';
+ if(app.kind==='web')return '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><div><h2 class="nova-app-heading">'+app.name+'</h2><p class="nova-app-sub" style="margin:3px 0">If the site blocks embedding, use Open in Edge.</p></div><button class="nova-primary" data-open-edge>Open in Edge ↗</button></div><iframe class="nova-app-frame" src="'+app.url+'" title="'+app.name+'" referrerpolicy="strict-origin-when-cross-origin"></iframe>';
+ return '';
+}
+function focusWindow(win){document.querySelectorAll('.nova-window').forEach(w=>w.classList.remove('focused'));win.classList.add('focused');win.style.zIndex=++windowZ}
+function openApp(id){
+ const app=appCatalog.find(a=>a.id===id);if(!app)return;
+ if(id==='settings'){showSettings();return}
+ const layer=$('windowLayer')||(()=>{const x=document.createElement('div');x.id='windowLayer';$('viewport').appendChild(x);return x})();
+ const win=document.createElement('section');win.className='nova-window focused';win.dataset.app=id;win.style.zIndex=++windowZ;
+ const offset=(windowCount++%6)*22;win.style.left='calc(50% + '+offset+'px)';win.style.top='calc(50% + '+offset+'px)';win.style.transform='translate(-50%,-50%)';
+ win.innerHTML='<header class="nova-titlebar"><span class="nova-win-icon">'+app.icon+'</span><span class="nova-title">'+app.name+'</span><div class="nova-win-controls"><button data-win="min" title="Minimize">—</button><button data-win="max" title="Maximize">□</button><button class="close" data-win="close" title="Close">×</button></div></header><div class="nova-window-body">'+appBody(app)+'</div>';
+ layer.appendChild(win);focusWindow(win);
+ win.addEventListener('pointerdown',()=>focusWindow(win));
+ win.querySelectorAll('[data-win]').forEach(b=>b.addEventListener('click',()=>{
+  const action=b.dataset.win;
+  if(action==='close'){win.remove();paintWindowTasks()}
+  if(action==='min'){win.classList.add('minimized');paintWindowTasks()}
+  if(action==='max'){win.classList.toggle('maximized');if(!win.classList.contains('maximized')){win.style.left='50%';win.style.top='50%';win.style.transform='translate(-50%,-50%)'}}
+ }));
+ const bar=win.querySelector('.nova-titlebar');let drag=null;
+ bar.addEventListener('pointerdown',e=>{if(e.target.closest('button')||win.classList.contains('maximized'))return;const r=win.getBoundingClientRect();drag={x:e.clientX-r.left,y:e.clientY-r.top};bar.setPointerCapture(e.pointerId)});
+ bar.addEventListener('pointermove',e=>{if(!drag)return;win.style.transform='none';win.style.left=Math.max(0,Math.min(innerWidth-win.offsetWidth,e.clientX-drag.x))+'px';win.style.top=Math.max(0,Math.min(innerHeight-win.offsetHeight,e.clientY-drag.y))+'px'});
+ bar.addEventListener('pointerup',()=>drag=null);bar.addEventListener('pointercancel',()=>drag=null);
+ if(id==='notes'){const area=win.querySelector('#novaNotes');area.value=readStore('notes','');area.addEventListener('input',()=>{writeStore('notes',area.value);win.querySelector('#notesSaved').textContent='Saved just now'})}
+ if(id==='calculator'){let expr='';const out=win.querySelector('#calcOutput');win.querySelectorAll('[data-calc]').forEach(b=>b.addEventListener('click',()=>{const v=b.dataset.calc;if(v==='C')expr='';else if(v==='='){try{if(!/^[0-9+*/.() -]+$/.test(expr))throw 0;expr=String(Function('return ('+expr+')')())}catch{expr='Error'}}else expr+=({'÷':'/','×':'*','−':'-'}[v]||v);out.textContent=expr||'0'}))}
+ if(id==='browser'){win.querySelector('#novaBrowserForm').addEventListener('submit',e=>{e.preventDefault();const q=win.querySelector('#novaBrowserAddress').value.trim();const url=normalize(q);if(!url)return;win.querySelector('#novaBrowserResult').innerHTML='<iframe class="nova-app-frame" src="'+esc(url)+'" title="Browser page"></iframe><button class="nova-primary" style="margin-top:8px" data-open-edge>Open in Edge ↗</button>';win.querySelector('[data-open-edge]').addEventListener('click',()=>window.open(url,'_blank','noopener,noreferrer'))});win.querySelectorAll('[data-launch-web]').forEach(b=>b.addEventListener('click',()=>openApp(b.dataset.launchWeb)))}
+ if(app.kind==='web')win.querySelector('[data-open-edge]').addEventListener('click',()=>window.open(app.url,'_blank','noopener,noreferrer'));
+ win.querySelectorAll('[data-settings-action]').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.settingsAction==='about')alert('NOVA is a local-first browser-style workspace.');else showSettings()}));
+ paintWindowTasks();
+}
+function paintWindowTasks(){
+ let tray=$('windowTasks');if(!tray){tray=document.createElement('div');tray.id='windowTasks';tray.className='nova-window-task';$('viewport').appendChild(tray)}
+ const wins=[...document.querySelectorAll('.nova-window')];
+ tray.innerHTML=wins.map((w,i)=>'<button data-restore="'+i+'">'+esc(appCatalog.find(a=>a.id===w.dataset.app)?.name||'App')+'</button>').join('');
+ tray.hidden=!wins.length;
+ tray.querySelectorAll('[data-restore]').forEach(b=>b.addEventListener('click',()=>{const w=wins[+b.dataset.restore];w.classList.remove('minimized');focusWindow(w)}));
+}
 function render(){const t=current();$('tabs').innerHTML=tabs.map((x,i)=>'<button class="tab '+(i===active?'active':'')+'" role="tab" aria-selected="'+(i===active)+'" data-tab="'+i+'"><span style="color:#b89bc7">◈</span><span class="tab-label">'+esc(x.title)+'</span><span class="tab-x" data-close="'+i+'" aria-label="Close tab">×</span></button>').join('')+'<button class="iconbtn newtab" id="newTab" title="New tab" aria-label="New tab">＋</button>';
 $('tabs').querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',e=>{if(e.target.closest('[data-close]'))return;active=+b.dataset.tab;render()}));
 $('tabs').querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();const i=+b.dataset.close;if(tabs.length===1){tabs[0]={id:nextId++,url:'',title:'New tab',history:[],pos:-1};active=0}else{tabs.splice(i,1);if(active>=tabs.length)active=tabs.length-1;else if(i<active)active--}render()}));
@@ -349,11 +438,11 @@ $('viewport').innerHTML=t.url?'<iframe class="webframe" id="frame" title="'+esc(
 <section class="os-center-stage"><div class="os-welcome-card"><div class="os-welcome-brand"><span class="brand-mark">N</span><span>NOVA OS</span><span class="os-build-tag">PERSONAL WORKSPACE</span></div>
 <div class="desktop-welcome"><span class="desktop-eyebrow">A QUIETER PLACE TO WORK</span><h1 id="greeting">Good day.</h1><p id="date"></p></div>
 <form class="desktop-search os-search" id="homeForm"><span class="desktop-search-icon">⌕</span><input id="homeQuery" placeholder="Search the web or enter an address" autocomplete="off" spellcheck="false"><kbd>ENTER ↵</kbd></form>
-<div class="os-recent-head"><span>PINNED APPS</span><span>OPEN IN NOVA</span></div><div class="os-favorite-row"><button class="os-favorite" data-quick="0"><span>▶</span><b>YouTube</b></button><button class="os-favorite" data-quick="1"><span>◉</span><b>Discord</b></button><button class="os-favorite" data-quick="2"><span>r/</span><b>Reddit</b></button><button class="os-favorite" data-quick="3"><span>⌘</span><b>GitHub</b></button></div></div></section>
+<div class="os-recent-head"><span>PINNED APPS</span><span>OPEN IN NOVA</span></div><div class="os-favorite-row"><button class="os-favorite" data-app="browser"><span>🌐</span><b>Browser</b></button><button class="os-favorite" data-app="files"><span>📁</span><b>Files</b></button><button class="os-favorite" data-app="notes"><span>📝</span><b>Notes</b></button><button class="os-favorite" data-app="calculator"><span>🧮</span><b>Calculator</b></button></div></div></section>
 </div>
-<div class="os-dock-wrap"><div class="os-dock"><button class="os-dock-launch" id="dockHome" title="New browser tab">＋</button><span class="os-dock-divider"></span><button class="os-dock-app" data-quick="0" title="YouTube">▶</button><button class="os-dock-app" data-quick="1" title="Discord">◉</button><button class="os-dock-app" data-quick="2" title="Reddit">r/</button><button class="os-dock-app" data-quick="3" title="GitHub">⌘</button><button class="os-dock-app" data-quick="4" title="Twitch">▣</button><span class="os-dock-divider"></span><button class="os-dock-app" id="desktopSettings" title="System Settings">⚙</button></div></div></section>`
+<div class="os-dock-wrap"><div class="os-dock"><button class="os-dock-launch" id="dockHome" title="New browser tab">＋</button><span class="os-dock-divider"></span><button class="os-dock-app" data-app="browser" title="Browser">🌐</button><button class="os-dock-app" data-app="files" title="Files">📁</button><button class="os-dock-app" data-app="notes" title="Notes">📝</button><button class="os-dock-app" data-app="calculator" title="Calculator">🧮</button><button class="os-dock-app" data-app="calendar" title="Calendar">📅</button><span class="os-dock-divider"></span><button class="os-dock-app" id="desktopSettings" title="System Settings">⚙</button></div></div></section>`
 ;
-if(t.url)$('openWebsite').addEventListener('click',()=>window.open(t.url,'_blank','noopener,noreferrer'));if(!t.url){paintDesktopRecent();const d=new Date();$('greeting').textContent=d.getHours()<12?'Good morning.':d.getHours()<18?'Good afternoon.':'Good evening.';$('date').textContent=d.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});$('topDate').textContent=d.toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});$('widgetTime').textContent=d.toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'});$('widgetDate').textContent=d.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});$('taskbarClock').textContent=d.toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'});$('homeForm').addEventListener('submit',e=>{e.preventDefault();go($('homeQuery').value)});$('viewport').querySelectorAll('[data-quick]').forEach(b=>b.addEventListener('click',()=>go(quick[+b.dataset.quick][2])));$('taskbarHome').addEventListener('click',toggleStartMenu);$('desktopSettings').addEventListener('click',()=>showSettings());$('dockHome').addEventListener('click',()=>addTab());
+if(t.url)$('openWebsite').addEventListener('click',()=>window.open(t.url,'_blank','noopener,noreferrer'));if(!t.url){paintDesktopRecent();const d=new Date();$('greeting').textContent=d.getHours()<12?'Good morning.':d.getHours()<18?'Good afternoon.':'Good evening.';$('date').textContent=d.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});$('topDate').textContent=d.toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});$('taskbarClock').textContent=d.toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'});$('homeForm').addEventListener('submit',e=>{e.preventDefault();go($('homeQuery').value)});$('viewport').querySelectorAll('[data-quick]').forEach(b=>b.addEventListener('click',()=>go(quick[+b.dataset.quick][2])));$('viewport').querySelectorAll('[data-app]').forEach(b=>b.addEventListener('click',()=>openApp(b.dataset.app)));$('taskbarHome').addEventListener('click',toggleStartMenu);$('desktopSettings').addEventListener('click',()=>showSettings());$('dockHome').addEventListener('click',()=>addTab());
 }
 $('bookmarks').innerHTML=bookmarks.length?bookmarks.map((b,i)=>'<button class="bookmark" data-mark="'+i+'">'+esc(b.title)+'</button>').join(''):'<span class="bookmark-empty">Bookmarks for this session appear here</span>';
 $('bookmarks').querySelectorAll('[data-mark]').forEach(b=>b.addEventListener('click',()=>go(bookmarks[+b.dataset.mark].url)));
@@ -369,7 +458,7 @@ $('newTabMenu').addEventListener('click',()=>{$('menu').hidden=true;addTab()});$
 $('openOutside').addEventListener('click',()=>{const t=current();if(t.url)window.open(t.url,'_blank','noopener,noreferrer');$('menu').hidden=true});
 $('clearSession').addEventListener('click',()=>{tabs=[{id:nextId++,url:'',title:'New tab',history:[],pos:-1}];active=0;visited=[];saveHistory();$('menu').hidden=true;render()});
 $('openSettings').addEventListener('click',()=>{$('menu').hidden=true;showSettings()});
-function toggleStartMenu(){const old=$('startMenu');if(old){old.remove();$('taskbarHome').setAttribute('aria-expanded','false');return}const panel=document.createElement('section');panel.id='startMenu';panel.className='start-menu';panel.innerHTML='<div class="start-menu-head"><span class="brand-mark">N</span><span>NOVA OS</span><span style="margin-left:auto;color:var(--subtle);font-size:10px;font-weight:500">LOCAL DESKTOP</span></div><div class="start-menu-grid">'+quick.map((q,i)=>'<button class="start-menu-app" data-start-app="'+i+'"><span>'+q[1]+'</span>'+q[0]+'</button>').join('')+'</div><div class="start-menu-foot"><button id="startSettings">⚙ Settings</button><button id="startPalette">⌕ Find anything</button><button id="startNewTab">＋ New tab</button></div>';$('viewport').appendChild(panel);$('taskbarHome').setAttribute('aria-expanded','true');panel.querySelectorAll('[data-start-app]').forEach(b=>b.addEventListener('click',()=>{panel.remove();$('taskbarHome').setAttribute('aria-expanded','false');go(quick[+b.dataset.startApp][2])}));$('startSettings').addEventListener('click',()=>{panel.remove();$('taskbarHome').setAttribute('aria-expanded','false');showSettings()});$('startPalette').addEventListener('click',()=>{panel.remove();$('taskbarHome').setAttribute('aria-expanded','false');showCommandPalette()});$('startNewTab').addEventListener('click',()=>{panel.remove();$('taskbarHome').setAttribute('aria-expanded','false');addTab()})}
+function toggleStartMenu(){const old=$('startMenu');if(old){old.remove();$('taskbarHome').setAttribute('aria-expanded','false');return}const panel=document.createElement('section');panel.id='startMenu';panel.className='start-menu';panel.innerHTML='<div class="start-menu-head"><span class="brand-mark">N</span><span>NOVA OS</span><span style="margin-left:auto;color:var(--subtle);font-size:10px;font-weight:500">APPS</span></div><div class="start-menu-grid">'+appCatalog.map(a=>'<button class="start-menu-app" data-start-app="'+a.id+'"><span>'+a.icon+'</span>'+a.name+'</button>').join('')+'</div><div class="start-menu-foot"><button id="startSettings">⚙ Settings</button><button id="startPalette">⌕ Find anything</button><button id="startNewTab">＋ New tab</button></div>';$('viewport').appendChild(panel);$('taskbarHome').setAttribute('aria-expanded','true');panel.querySelectorAll('[data-start-app]').forEach(b=>b.addEventListener('click',()=>{panel.remove();$('taskbarHome').setAttribute('aria-expanded','false');openApp(b.dataset.startApp)}));$('startSettings').addEventListener('click',()=>{panel.remove();$('taskbarHome').setAttribute('aria-expanded','false');showSettings()});$('startPalette').addEventListener('click',()=>{panel.remove();$('taskbarHome').setAttribute('aria-expanded','false');showCommandPalette()});$('startNewTab').addEventListener('click',()=>{panel.remove();$('taskbarHome').setAttribute('aria-expanded','false');addTab()})}
 
 function showCommandPalette(){
  const old=$('commandPalette');if(old){old.remove();return}
@@ -400,8 +489,8 @@ function showSettings(){const old=$('settingsPanel');if(old){old.remove();return
 $('commandMenu').addEventListener('click',()=>{$('menu').hidden=true;showCommandPalette()});
 $('about').addEventListener('click',()=>{alert('NOVA v0.4 is a local browser-style interface. It does not proxy traffic or bypass network restrictions.')});
 document.addEventListener('click',e=>{if(!e.target.closest('.menu-wrap'))$('menu').hidden=true});
-document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='l'){$('address').focus();$('address').select();e.preventDefault()}if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='t'){addTab();e.preventDefault()}if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='h'){showHistory();e.preventDefault()}if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){showCommandPalette();e.preventDefault()}if(e.key==='Escape'){const sm=$('startMenu');if(sm)sm.remove();$('taskbarHome')?.setAttribute('aria-expanded','false');$('menu').hidden=true;const p=$('settingsPanel');if(p)p.remove()}});
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='l'){const q=$('homeQuery');if(q){q.focus();q.select()}else $('menuButton').click();e.preventDefault()}if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='t'){addTab();e.preventDefault()}if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='h'){showHistory();e.preventDefault()}if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){showCommandPalette();e.preventDefault()}if(e.key==='Escape'){const sm=$('startMenu');if(sm)sm.remove();$('taskbarHome')?.setAttribute('aria-expanded','false');$('menu').hidden=true;const p=$('settingsPanel');if(p)p.remove()}});
 bookmarks=readStore('bookmarks',[]);visited=privateMode?[]:readStore('history',[]);applyTheme();addTab();
-setInterval(()=>{const d=new Date();const clock=$('taskbarClock');if(clock)clock.textContent=d.toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'});const widget=$('widgetTime');if(widget)widget.textContent=d.toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'});const top=$('topDate');if(top)top.textContent=d.toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});},15000);
+setInterval(()=>{const d=new Date();const clock=$('taskbarClock');if(clock)clock.textContent=d.toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'});const top=$('topDate');if(top)top.textContent=d.toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});},15000);
 })();
 </script></body></html>
