@@ -42,7 +42,7 @@
         serviceworker: worker,
         transport,
         config: {
-          prefix: path("~ /sj/").replace("~%20", "~/"),
+          prefix: base.pathname + "~/sj/",
           scramjetPath: path("scram/scramjet.js"),
           injectPath: path("controller/controller.inject.js"),
           wasmPath: path("scram/scramjet.wasm")
