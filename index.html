@@ -505,4 +505,5 @@ document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLower
 bookmarks=readStore('bookmarks',[]);visited=privateMode?[]:readStore('history',[]);applyTheme();addTab();
 setInterval(()=>{const d=new Date();const clock=$('taskbarClock');if(clock)clock.textContent=d.toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'});const top=$('topDate');if(top)top.textContent=d.toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});},15000);
 })();
-</script></body></html>
+</script><!-- NOVA main browser surface: dismissible Wisp status and full-height page -->
+</body></html>
