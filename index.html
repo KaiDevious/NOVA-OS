@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#19151d"><meta name="description" content="NOVA — a browser-style home for the web.">
-<title>NOVA</title>
+<meta name="theme-color" content="#19151d"><meta name="description" content="kOS Everywhere — your kOS apps, services, and web in one workspace, powered by NOVA.">
+<title>kOS Everywhere · NOVA</title>
 <style>
 :root{color-scheme:dark;--bg:#19151d;--surface:#242029;--surface2:#2d2833;--surface3:#39313f;--text:#eee9f1;--muted:#aaa1b0;--subtle:#817889;--line:#ffffff16;--accent:#a78ab8;--hover:#ffffff12}
 *{box-sizing:border-box}html,body{height:100%;width:100%;margin:0;background:var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,"Segoe UI",sans-serif}body{overflow:hidden}button,input{font:inherit;color:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible{outline:2px solid #c8a9d9;outline-offset:2px}.browser{height:100dvh;display:flex;flex-direction:column;background:var(--bg)}
@@ -356,6 +356,92 @@ html,body,.browser{background:#100d1c}.tabs{height:48px;padding:7px 12px 0;backg
 .framebar button:hover,.nova-fullscreen:hover{background:#51405d}
 .nova-app-frame{width:100%;height:calc(100% - 75px);min-height:220px;border:0;background:#fff}
 .nova-frame-actions{display:flex;gap:7px;align-items:center}
+
+/* kOS Everywhere identity — aligned with the official kOS dark/blue design language */
+:root[data-theme="kos-dark"]{color-scheme:dark;--bg:#040507;--surface:#090c11;--surface2:#0d1118;--surface3:#161c26;--text:#cdd6e1;--muted:#76839a;--subtle:#4e5968;--accent:#86c8ff;--line:#ffffff16;--hover:#86c8ff12}
+:root[data-theme="kos-light"]{color-scheme:dark;--bg:#313338;--surface:#2b2d31;--surface2:#383a40;--surface3:#41434a;--text:#dbdee1;--muted:#b5bac1;--subtle:#8e949c;--accent:#8ab8ff;--line:#ffffff18;--hover:#ffffff10}
+:root[data-theme="kos-lamplight"]{color-scheme:dark;--bg:#15100a;--surface:#1c150d;--surface2:#241b10;--surface3:#38291a;--text:#f2e7d4;--muted:#bba886;--subtle:#80705a;--accent:#f3c988;--line:#f3c98824;--hover:#f3c98812}
+:root[data-theme="kos-glass"]{color-scheme:dark;--bg:#16181c;--surface:#262a30cc;--surface2:#ffffff14;--surface3:#ffffff20;--text:#eef0f3;--muted:#bfc4cc;--subtle:#878c96;--accent:#d8dce3;--line:#ffffff24;--hover:#ffffff12}
+.kos-logo{width:27px;height:27px;display:block;object-fit:contain;border-radius:7px;flex:none}
+.os-logo{width:32px;height:32px;padding:2px;background:#0b1727;border:1px solid #86c8ff35;border-radius:9px}
+.os-logo:hover{background:#10233a}
+.galaxy-desktop{color:var(--text);background:radial-gradient(ellipse at 52% 34%,#16386a55 0%,transparent 43%),radial-gradient(ellipse at 5% 100%,#1b477322,transparent 42%),linear-gradient(145deg,#040507 0%,#080d16 55%,#05070b 100%)}
+.galaxy-desktop:before{opacity:.12;background-image:linear-gradient(#86c8ff08 1px,transparent 1px),linear-gradient(90deg,#86c8ff08 1px,transparent 1px)}
+.os-menubar{background:#04070bdc;border-bottom:1px solid #86c8ff20;backdrop-filter:blur(22px)}
+.os-appname{color:#e5edf7;font-family:Sora,Inter,system-ui,sans-serif;letter-spacing:.1em}
+.os-menulabel{color:#86c8ff;background:#86c8ff0b}
+.os-live{color:#a8c2dd;border-color:#86c8ff26;background:#86c8ff0a}
+.os-live i{background:#86c8ff;box-shadow:0 0 10px #86c8ff88}
+.os-clock{color:#dbe8f7}
+.os-welcome-brand{color:#d9e4f1;font-family:Sora,Inter,system-ui,sans-serif;letter-spacing:.14em}
+.os-welcome-brand .kos-logo{width:30px;height:30px;padding:2px;background:#0b1727;border:1px solid #86c8ff30}
+.os-build-tag{border-color:#86c8ff30;background:#86c8ff0b;color:#86c8ff}
+.desktop-eyebrow{color:#86c8ff;letter-spacing:.2em}
+.os-welcome-card .desktop-welcome h1{color:#e8f0f9}
+.os-welcome-card .desktop-welcome p{color:#8998aa}
+.os-search{background:#090c11;border-color:#86c8ff30;box-shadow:0 12px 34px #0008,inset 0 1px #ffffff08}
+.os-search:focus-within{border-color:#86c8ff;box-shadow:0 0 0 3px #86c8ff18,0 12px 34px #0008}
+.os-search .desktop-search-icon{color:#86c8ff}
+.os-search input{color:#e5edf7}
+.os-search input::placeholder{color:#66768a}
+.os-search kbd{color:#91a7c1;border-color:#86c8ff30}
+.os-recent-head{color:#86c8ff}
+.os-recent-head span:last-child{color:#5e7189}
+.os-favorite{background:#0b111b;border-color:#1a2a3d;color:#d5e1ee}
+.os-favorite:hover{background:#101e30;border-color:#4a82bd}
+.os-favorite span{background:#10233a;color:#86c8ff}
+.os-favorite b{color:#dbe7f4}
+.os-dock-wrap{background:#05080de8;border-top:1px solid #86c8ff22;backdrop-filter:blur(24px)}
+.os-dock{background:transparent}
+.os-dock-app,.os-dock-launch{color:#d9e7f7;border-color:transparent}
+.os-dock-app:hover,.os-dock-launch:hover{background:#86c8ff18!important;border-color:#86c8ff28}
+.os-dock-launch{background:#163b70!important;color:#eaf5ff}
+.os-dock-divider{background:#86c8ff30}
+.start-menu{background:#090e17f2;border-color:#86c8ff35;color:#e2ebf5;box-shadow:0 24px 80px #000c}
+.start-menu-head{border-bottom-color:#86c8ff24;color:#dce8f6;letter-spacing:.13em;font-family:Sora,Inter,system-ui,sans-serif}
+.start-menu-head .kos-logo{width:30px;height:30px;padding:2px;background:#0b1727;border:1px solid #86c8ff30}
+.start-menu-grid{max-height:min(55vh,440px);overflow-y:auto}
+.start-menu-app{color:#d8e4f1}
+.start-menu-app span{background:#10233a;color:#86c8ff}
+.start-menu-app:hover{background:#86c8ff12;border-color:#86c8ff30}
+.start-menu-foot{border-top-color:#86c8ff24}
+.start-menu-foot button{background:#0d1725;border-color:#203b5a;color:#bcd0e7}
+.start-menu-foot button:hover{background:#142a43}
+.nova-window{background:#080d16f5;border-color:#29415c;color:#dce7f4}
+.nova-window.focused{border-color:#86c8ff88;box-shadow:0 25px 85px #000b,0 0 0 1px #86c8ff22}
+.nova-titlebar{background:#0c1420;border-bottom-color:#1c3047}
+.nova-win-icon,.nova-app-tile i{background:#10233a;color:#86c8ff}
+.nova-app-sub{color:#8fa1b7}
+.nova-field,.nova-notes,.nova-calc output{background:#05090f;border-color:#29415c;color:#e5edf7}
+.nova-primary{background:#163b70;border-color:#4b80b5;color:#f3f8ff}
+.nova-primary:hover{background:#20518f}
+.nova-app-tile{background:#0b1420;border-color:#20354b;color:#dce7f4}
+.nova-app-tile:hover{background:#10233a;border-color:#4778a8}
+.nova-window-task{background:#080e18ed;border-color:#29415c}
+.nova-window-task button{background:#10233a;color:#dce7f4}
+.nova-window-task button:hover{background:#1a3b5d}
+.dropdown,.history-panel,.settings-panel{background:#090e17;border-color:#29415c}
+.action-btn{background:#163b70;border-color:#4b80b5}
+.action-btn:hover{background:#20518f}
+.command-box{background:#090e17;border-color:#29415c}
+.command-input-wrap{color:#86c8ff}
+.command-result:hover,.command-result.selected{background:#86c8ff12;border-color:#86c8ff30}
+.command-result-icon{background:#10233a;color:#86c8ff}
+.command-caption{color:#86c8ff}
+.main-wisp-status{background:#080e18;color:#a9bed6;border-bottom-color:#29415c}
+.main-wisp-dismiss{background:#10233a;border-color:#29415c;color:#dce7f4}
+.main-wisp-dismiss:hover{background:#1a3b5d}
+.framebar button,.nova-fullscreen{background:#080e18e8;border-color:#29415c;color:#dce7f4}
+.framebar button:hover,.nova-fullscreen:hover{background:#163b70}
+:root[data-theme="kos-light"] .galaxy-desktop{background:radial-gradient(ellipse at 52% 34%,#6a8fb944,transparent 43%),linear-gradient(145deg,#282c33,#353a43 55%,#252930)}
+:root[data-theme="kos-light"] .os-menubar,:root[data-theme="kos-light"] .os-dock-wrap{background:#242930e8}
+:root[data-theme="kos-light"] .os-search{background:#252a32}
+:root[data-theme="kos-lamplight"] .galaxy-desktop{background:radial-gradient(ellipse at 52% 34%,#7a4d1e55,transparent 43%),linear-gradient(145deg,#15100a,#24190f 55%,#100d09)}
+:root[data-theme="kos-lamplight"] .os-menubar,:root[data-theme="kos-lamplight"] .os-dock-wrap{background:#1c150de8;border-color:#f3c98830}
+:root[data-theme="kos-lamplight"] .desktop-eyebrow,:root[data-theme="kos-lamplight"] .os-recent-head{color:#f3c988}
+:root[data-theme="kos-glass"] .galaxy-desktop{background:radial-gradient(ellipse at 18% 15%,#ffffff20,transparent 35%),radial-gradient(ellipse at 80% 75%,#9da8bb30,transparent 42%),linear-gradient(145deg,#16181c,#252a31 55%,#14161a)}
+:root[data-theme="kos-glass"] .os-welcome-card,:root[data-theme="kos-glass"] .os-favorite,:root[data-theme="kos-glass"] .os-dock{backdrop-filter:blur(18px)}
+
 </style></head>
 <body><div class="browser">
 <div class="tabs" id="tabs" role="tablist" aria-label="Browser tabs"></div>
@@ -373,13 +459,13 @@ html,body,.browser{background:#100d1c}.tabs{height:48px;padding:7px 12px 0;backg
 (()=>{
 'use strict';
 const $=id=>document.getElementById(id);
-let tabs=[],active=0,bookmarks=[],visited=[],nextId=1,privateMode=true,theme="galaxy";
+let tabs=[],active=0,bookmarks=[],visited=[],nextId=1,privateMode=true,theme="kos-dark";
 const readStore=(key,fallback)=>{try{return JSON.parse(localStorage.getItem("nova:"+key))??fallback}catch{return fallback}};
 const writeStore=(key,value)=>{try{localStorage.setItem("nova:"+key,JSON.stringify(value))}catch{}};
 function saveBookmarks(){writeStore("bookmarks",bookmarks)}
 function saveHistory(){if(!privateMode)writeStore("history",visited.slice(0,100))}
 function applyTheme(){document.documentElement.dataset.theme=theme;writeStore("theme",theme)}
-privateMode=readStore("privateMode",true);theme=readStore("theme","galaxy");if(theme==="plum")theme="galaxy";
+privateMode=readStore("privateMode",true);theme=readStore("theme","kos-dark");if(!['kos-dark','kos-light','kos-lamplight','kos-glass'].includes(theme))theme='kos-dark';
 const quick=[['YouTube','▶','https://www.youtube.com'],['Discord','◉','https://discord.com/app'],['Reddit','r/','https://www.reddit.com'],['GitHub','⌘','https://github.com'],['Twitch','▣','https://www.twitch.tv'],['Wikipedia','W','https://www.wikipedia.org'],['Fern','❧','https://kaidevious.github.io/NOVA-OS/fern.html']];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function addTab(url=''){const t={id:nextId++,url,title:url?new URL(url).hostname:'New tab',history:[],pos:-1};tabs.push(t);active=tabs.length-1;render();}
@@ -396,7 +482,16 @@ function paintDesktopRecent(){
 }
 
 const appCatalog=[
- {id:'browser',name:'Browser',icon:'🌐',kind:'browser'},
+ {id:'browser',name:'NOVA Browser',icon:'🌐',kind:'browser'},
+ {id:'kos-home',name:'kOS Desktop',icon:'◈',kind:'web',url:'https://kaidevious.github.io/kOS/'},
+ {id:'kos-mail',name:'kOS Mail',icon:'✉',kind:'web',url:'https://kaidevious.github.io/mail/'},
+ {id:'kos-cloud',name:'kOS Cloud',icon:'☁',kind:'web',url:'https://github.com/KaiDevious/kOS-Cloud',source:true},
+ {id:'phoneos',name:'PhoneOS',icon:'▣',kind:'web',url:'https://github.com/KaiDevious/kOS-PhoneOS',source:true},
+ {id:'watchos',name:'WatchOS',icon:'◷',kind:'web',url:'https://github.com/KaiDevious/kOS-WatchOS',source:true},
+ {id:'consoleos',name:'ConsoleOS',icon:'▤',kind:'web',url:'https://github.com/KaiDevious/kOS-ConsoleOS',source:true},
+ {id:'connect',name:'kOS Connect',icon:'⌁',kind:'web',url:'https://github.com/KaiDevious/kOS-Connect',source:true},
+ {id:'core',name:'kOS Core',icon:'⬡',kind:'web',url:'https://github.com/KaiDevious/kOS-Core',source:true},
+ {id:'design',name:'kOS Design',icon:'✧',kind:'web',url:'https://github.com/KaiDevious/kOS-Design',source:true},
  {id:'files',name:'Files',icon:'📁',kind:'files'},
  {id:'notes',name:'Notes',icon:'📝',kind:'notes'},
  {id:'calculator',name:'Calculator',icon:'🧮',kind:'calculator'},
@@ -410,13 +505,13 @@ const appCatalog=[
 ];
 let windowZ=20,windowCount=0;
 function appBody(app){
- if(app.kind==='files')return '<h2 class="nova-app-heading">Home</h2><p class="nova-app-sub">Your NOVA workspace</p><div class="nova-app-grid">'+[['Desktop','🖥'],['Documents','📄'],['Downloads','⬇'],['Pictures','🖼'],['Music','♫'],['Apps','▦']].map(x=>'<div class="nova-app-tile"><i>'+x[1]+'</i>'+x[0]+'</div>').join('')+'</div><p class="nova-app-sub" style="margin-top:18px">This is NOVA’s local app space. It does not have access to your device files from a normal webpage.</p>';
+ if(app.kind==='files')return '<h2 class="nova-app-heading">Home</h2><p class="nova-app-sub">Your NOVA workspace</p><div class="nova-app-grid">'+[['Desktop','🖥'],['Documents','📄'],['Downloads','⬇'],['Pictures','🖼'],['Music','♫'],['Apps','▦']].map(x=>'<div class="nova-app-tile"><i>'+x[1]+'</i>'+x[0]+'</div>').join('')+'</div><p class="nova-app-sub" style="margin-top:18px">This is kOS local app space. It does not have access to your device files from a normal webpage.</p>';
  if(app.kind==='notes')return '<h2 class="nova-app-heading">Notes</h2><p class="nova-app-sub">Saved locally in this browser on this device.</p><textarea class="nova-notes" id="novaNotes" placeholder="Write something…"></textarea><div style="font-size:10px;color:#9eacc2;margin-top:7px" id="notesSaved">Saved automatically</div>';
  if(app.kind==='calculator')return '<div class="nova-calc"><output id="calcOutput">0</output>'+['7','8','9','÷','4','5','6','×','1','2','3','−','C','0','.','+','='].map(x=>'<button data-calc="'+x+'">'+x+'</button>').join('')+'</div>';
  if(app.kind==='calendar'){const d=new Date();return '<h2 class="nova-app-heading">'+d.toLocaleDateString(undefined,{month:'long',year:'numeric'})+'</h2><p class="nova-app-sub">Today is '+d.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'})+'.</p><div class="nova-app-grid">'+Array.from({length: new Date(d.getFullYear(),d.getMonth(),1).getDay()},()=>'<div></div>').join('')+Array.from({length:new Date(d.getFullYear(),d.getMonth()+1,0).getDate()},(_,i)=>'<div class="nova-app-tile" style="justify-content:center;'+(i+1===d.getDate()?'background:#526fa9':'')+'">'+(i+1)+'</div>').join('')+'</div>'}
  if(app.kind==='settings')return '<h2 class="nova-app-heading">System settings</h2><p class="nova-app-sub">Personalize your NOVA workspace.</p><div class="nova-app-grid"><button class="nova-app-tile" data-settings-action="appearance"><i>🎨</i>Appearance</button><button class="nova-app-tile" data-settings-action="privacy"><i>🔒</i>Privacy</button><button class="nova-app-tile" data-settings-action="about"><i>ⓘ</i>About NOVA</button></div>';
  if(app.kind==='browser')return '<h2 class="nova-app-heading">Browser</h2><p class="nova-app-sub">NOVA Browser · Wisp transport</p><form id="novaBrowserForm" style="display:flex;gap:8px"><input class="nova-field" id="novaBrowserAddress" placeholder="Search or enter a website" autocomplete="off"><button class="nova-primary">Go</button></form><div data-wisp-status style="font-size:11px;color:#9eacc2;margin:8px 0">Wisp browser starts when you navigate.</div><div id="novaBrowserResult" style="height:calc(100% - 100px);margin-top:8px"><div class="nova-app-grid">'+appCatalog.filter(a=>a.kind==='web').map(a=>'<button class="nova-app-tile" data-launch-web="'+a.id+'"><i>'+a.icon+'</i>'+a.name+'</button>').join('')+'</div></div>';
- if(app.kind==='web')return '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px"><div><h2 class="nova-app-heading">'+app.name+'</h2><p class="nova-app-sub" style="margin:3px 0">Loaded through NOVA Wisp browser</p></div><div class="nova-frame-actions"><button class="nova-fullscreen" data-fullscreen type="button">⛶ Full screen</button><button class="nova-primary" data-open-edge>Open in Edge ↗</button></div></div><div data-wisp-status style="display:flex;align-items:center;gap:8px;font-size:11px;color:#9eacc2;margin:5px 0"><span class="wisp-status-message" style="flex:1">Starting Wisp browser…</span><button class="main-wisp-dismiss" data-dismiss-status type="button" aria-label="Close Wisp message" title="Close message">× Close</button></div><iframe class="nova-app-frame" src="about:blank" title="'+app.name+'" loading="eager" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; clipboard-write; fullscreen" allowfullscreen></iframe>';
+ if(app.kind==='web')return '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px"><div><h2 class="nova-app-heading">'+app.name+'</h2><p class="nova-app-sub" style="margin:3px 0">'+(app.source?'Project repository':'kOS service')+' · opened through NOVA Browser</p></div><div class="nova-frame-actions"><button class="nova-fullscreen" data-fullscreen type="button">⛶ Full screen</button><button class="nova-primary" data-open-edge>Open in Edge ↗</button></div></div><div data-wisp-status style="display:flex;align-items:center;gap:8px;font-size:11px;color:#9eacc2;margin:5px 0"><span class="wisp-status-message" style="flex:1">Starting Wisp browser…</span><button class="main-wisp-dismiss" data-dismiss-status type="button" aria-label="Close Wisp message" title="Close message">× Close</button></div><iframe class="nova-app-frame" src="about:blank" title="'+app.name+'" loading="eager" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; clipboard-write; fullscreen" allowfullscreen></iframe>';
  return '';
 }
 function focusWindow(win){document.querySelectorAll('.nova-window').forEach(w=>w.classList.remove('focused'));win.classList.add('focused');win.style.zIndex=++windowZ}
@@ -443,7 +538,7 @@ function openApp(id){
  if(id==='calculator'){let expr='';const out=win.querySelector('#calcOutput');win.querySelectorAll('[data-calc]').forEach(b=>b.addEventListener('click',()=>{const v=b.dataset.calc;if(v==='C')expr='';else if(v==='='){try{if(!/^[0-9+*/.() -]+$/.test(expr))throw 0;expr=String(Function('return ('+expr+')')())}catch{expr='Error'}}else expr+=({'÷':'/','×':'*','−':'-'}[v]||v);out.textContent=expr||'0'}))}
  if(id==='browser'){win.querySelector('#novaBrowserForm').addEventListener('submit',e=>{e.preventDefault();const q=win.querySelector('#novaBrowserAddress').value.trim();const url=normalize(q);if(!url)return;win.querySelector('#novaBrowserResult').innerHTML='<div class="nova-frame-actions" style="justify-content:flex-end;margin-bottom:8px"><button class="nova-fullscreen" data-fullscreen type="button">⛶ Full screen</button><button class="nova-primary" data-open-edge>Open in Edge ↗</button></div><div data-wisp-status style="display:flex;align-items:center;gap:8px;font-size:11px;color:#9eacc2;margin:5px 0"><span class="wisp-status-message" style="flex:1">Connecting…</span><button class="main-wisp-dismiss" data-dismiss-status type="button" aria-label="Close Wisp message" title="Close message">× Close</button></div><iframe class="nova-app-frame" src="about:blank" title="Embedded webpage" loading="eager" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; clipboard-write; fullscreen" allowfullscreen></iframe>';const frameEl=win.querySelector('#novaBrowserResult iframe');window.NOVAWisp.attach(frameEl,url,win.querySelector('#novaBrowserResult [data-wisp-status]')).catch(err=>{win.querySelector('#novaBrowserResult [data-wisp-status] .wisp-status-message').textContent='Wisp error: '+err.message});win.querySelector('[data-open-edge]').addEventListener('click',()=>window.open(url,'_blank','noopener,noreferrer'))});win.querySelectorAll('[data-launch-web]').forEach(b=>b.addEventListener('click',()=>openApp(b.dataset.launchWeb)))}
  if(app.kind==='web'){win.querySelector('[data-open-edge]').addEventListener('click',()=>window.open(app.url,'_blank','noopener,noreferrer'));const frameEl=win.querySelector('.nova-app-frame');window.NOVAWisp.attach(frameEl,app.url,win.querySelector('[data-wisp-status]')).catch(err=>{const status=win.querySelector('[data-wisp-status]');if(status){const msg=status.querySelector('.wisp-status-message');if(msg)msg.textContent='Wisp error: '+err.message;else status.textContent='Wisp error: '+err.message}})}
- win.querySelectorAll('[data-settings-action]').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.settingsAction==='about')alert('NOVA is a local-first browser-style workspace.');else showSettings()}));
+ win.querySelectorAll('[data-settings-action]').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.settingsAction==='about')alert('kOS Everywhere is the kOS ecosystem workspace, powered by NOVA Browser.');else showSettings()}));
  paintWindowTasks();
 }
 function paintWindowTasks(){
@@ -459,14 +554,14 @@ $('tabs').querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click'
 $('newTab').addEventListener('click',()=>addTab());
 $('address').value=t.url||'';
 $('viewport').innerHTML=t.url?'<div class="main-wisp-view"><div class="main-wisp-status" id="mainWispStatus"><span class="wisp-status-message">Opening '+esc(t.title)+' through NOVA Wisp…</span><button class="main-wisp-dismiss" id="dismissMainWispStatus" type="button" aria-label="Close Wisp message" title="Close message">× Close</button></div><iframe class="webframe" id="frame" title="'+esc(t.title)+'" src="about:blank" loading="eager" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; clipboard-write; fullscreen" allowfullscreen></iframe><div class="framebar"><button id="mainFullscreen" type="button" title="Full screen">⛶ Full screen</button><button id="openWebsite" title="Open in Edge">Open in Edge ↗</button></div></div>':`<section class="desktop-shell galaxy-desktop">
-<div class="os-menubar"><div class="os-menu-left"><button class="os-logo" id="taskbarHome" aria-label="Open NOVA menu" aria-expanded="false"><span class="brand-mark">N</span></button><strong class="os-appname">NOVA</strong><span class="os-menu-sep"></span><span class="os-menulabel">Workspace</span></div><div class="os-menu-right"><span class="os-live"><i></i> LOCAL</span><span class="desktop-top-date" id="topDate"></span><span class="os-clock" id="taskbarClock"></span></div></div>
+<div class="os-menubar"><div class="os-menu-left"><button class="os-logo" id="taskbarHome" aria-label="Open kOS menu" aria-expanded="false"><img class="kos-logo" src="https://kaidevious.github.io/kOS/img/menu-icon.png" alt="kOS"></button><strong class="os-appname">kOS</strong><span class="os-menu-sep"></span><span class="os-menulabel">Everywhere</span></div><div class="os-menu-right"><span class="os-live"><i></i> LOCAL</span><span class="desktop-top-date" id="topDate"></span><span class="os-clock" id="taskbarClock"></span></div></div>
 <div class="os-workspace">
-<section class="os-center-stage"><div class="os-welcome-card"><div class="os-welcome-brand"><span class="brand-mark">N</span><span>NOVA OS</span><span class="os-build-tag">PERSONAL WORKSPACE</span></div>
-<div class="desktop-welcome"><span class="desktop-eyebrow">A QUIETER PLACE TO WORK</span><h1 id="greeting">Good day.</h1><p id="date"></p></div>
+<section class="os-center-stage"><div class="os-welcome-card"><div class="os-welcome-brand"><img class="kos-logo" src="https://kaidevious.github.io/kOS/img/menu-icon.png" alt="kOS logo"><span>kOS EVERYWHERE</span><span class="os-build-tag">POWERED BY NOVA</span></div>
+<div class="desktop-welcome"><span class="desktop-eyebrow">YOUR kOS ECOSYSTEM</span><h1 id="greeting">Good day.</h1><p id="date">Your apps, services, and devices in one place.</p></div>
 <form class="desktop-search os-search" id="homeForm"><span class="desktop-search-icon">⌕</span><input id="homeQuery" placeholder="Search the web or enter an address" autocomplete="off" spellcheck="false"><kbd>ENTER ↵</kbd></form>
-<div class="os-recent-head"><span>PINNED APPS</span><span>OPEN IN NOVA</span></div><div class="os-favorite-row"><button class="os-favorite" data-app="browser"><span>🌐</span><b>Browser</b></button><button class="os-favorite" data-app="files"><span>📁</span><b>Files</b></button><button class="os-favorite" data-app="notes"><span>📝</span><b>Notes</b></button><button class="os-favorite" data-app="calculator"><span>🧮</span><b>Calculator</b></button></div></div></section>
+<div class="os-recent-head"><span>kOS ECOSYSTEM</span><span>OPEN SERVICES</span></div><div class="os-favorite-row"><button class="os-favorite" data-app="kos-home"><span>◈</span><b>kOS Desktop</b></button><button class="os-favorite" data-app="kos-mail"><span>✉</span><b>kOS Mail</b></button><button class="os-favorite" data-app="kos-cloud"><span>☁</span><b>kOS Cloud</b></button><button class="os-favorite" data-app="phoneos"><span>▣</span><b>PhoneOS</b></button></div></div></section>
 </div>
-<div class="os-dock-wrap"><div class="os-dock"><button class="os-dock-launch" id="dockHome" title="New browser tab">＋</button><span class="os-dock-divider"></span><button class="os-dock-app" data-app="browser" title="Browser">🌐</button><button class="os-dock-app" data-app="files" title="Files">📁</button><button class="os-dock-app" data-app="notes" title="Notes">📝</button><button class="os-dock-app" data-app="calculator" title="Calculator">🧮</button><button class="os-dock-app" data-app="calendar" title="Calendar">📅</button><span class="os-dock-divider"></span><button class="os-dock-app" id="desktopSettings" title="System Settings">⚙</button></div></div></section>`
+<div class="os-dock-wrap"><div class="os-dock"><button class="os-dock-launch" id="dockHome" title="New browser tab">＋</button><span class="os-dock-divider"></span><button class="os-dock-app" data-app="browser" title="NOVA Browser">🌐</button><button class="os-dock-app" data-app="kos-mail" title="kOS Mail">✉</button><button class="os-dock-app" data-app="kos-cloud" title="kOS Cloud">☁</button><button class="os-dock-app" data-app="phoneos" title="PhoneOS">▣</button><button class="os-dock-app" data-app="files" title="Files">📁</button><span class="os-dock-divider"></span><button class="os-dock-app" id="desktopSettings" title="System Settings">⚙</button></div></div></section>`
 ;
 if(t.url){$('openWebsite').addEventListener('click',()=>window.open(t.url,'_blank','noopener,noreferrer'));const mainFrame=$('frame'),mainStatus=$('mainWispStatus');$('dismissMainWispStatus').addEventListener('click',()=>{mainStatus.hidden=true;});$('mainFullscreen').addEventListener('click',()=>{if(mainFrame.requestFullscreen)mainFrame.requestFullscreen().catch(()=>{});else if(mainFrame.webkitRequestFullscreen)mainFrame.webkitRequestFullscreen();});if(window.NOVAWisp&&mainFrame){window.NOVAWisp.attach(mainFrame,t.url,mainStatus).catch(err=>{if(mainStatus){const msg=mainStatus.querySelector('.wisp-status-message');if(msg)msg.textContent='Wisp error: '+err.message;else mainStatus.textContent='Wisp error: '+err.message}})}else if(mainStatus){const msg=mainStatus.querySelector('.wisp-status-message');if(msg)msg.textContent='NOVA Wisp runtime is unavailable. Refresh NOVA and try again.';else mainStatus.textContent='NOVA Wisp runtime is unavailable. Refresh NOVA and try again.'}}if(!t.url){paintDesktopRecent();const d=new Date();$('greeting').textContent=d.getHours()<12?'Good morning.':d.getHours()<18?'Good afternoon.':'Good evening.';$('date').textContent=d.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});$('topDate').textContent=d.toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});$('taskbarClock').textContent=d.toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'});$('homeForm').addEventListener('submit',e=>{e.preventDefault();const query=$('homeQuery').value.trim();if(query)go(query)});$('viewport').querySelectorAll('[data-quick]').forEach(b=>b.addEventListener('click',()=>go(quick[+b.dataset.quick][2])));$('viewport').querySelectorAll('[data-app]').forEach(b=>b.addEventListener('click',()=>openApp(b.dataset.app)));$('taskbarHome').addEventListener('click',toggleStartMenu);$('desktopSettings').addEventListener('click',()=>showSettings());$('dockHome').addEventListener('click',()=>addTab());
 }
@@ -484,7 +579,7 @@ $('newTabMenu').addEventListener('click',()=>{$('menu').hidden=true;addTab()});$
 $('openOutside').addEventListener('click',()=>{const t=current();if(t.url)window.open(t.url,'_blank','noopener,noreferrer');$('menu').hidden=true});
 $('clearSession').addEventListener('click',()=>{tabs=[{id:nextId++,url:'',title:'New tab',history:[],pos:-1}];active=0;visited=[];saveHistory();$('menu').hidden=true;render()});
 $('openSettings').addEventListener('click',()=>{$('menu').hidden=true;showSettings()});
-function toggleStartMenu(){const old=$('startMenu');if(old){old.remove();$('taskbarHome').setAttribute('aria-expanded','false');return}const panel=document.createElement('section');panel.id='startMenu';panel.className='start-menu';panel.innerHTML='<div class="start-menu-head"><span class="brand-mark">N</span><span>NOVA OS</span><span style="margin-left:auto;color:var(--subtle);font-size:10px;font-weight:500">APPS</span></div><div class="start-menu-grid">'+appCatalog.map(a=>'<button class="start-menu-app" data-start-app="'+a.id+'"><span>'+a.icon+'</span>'+a.name+'</button>').join('')+'</div><div class="start-menu-foot"><button id="startSettings">⚙ Settings</button><button id="startPalette">⌕ Find anything</button><button id="startNewTab">＋ New tab</button></div>';$('viewport').appendChild(panel);$('taskbarHome').setAttribute('aria-expanded','true');panel.querySelectorAll('[data-start-app]').forEach(b=>b.addEventListener('click',()=>{panel.remove();$('taskbarHome').setAttribute('aria-expanded','false');openApp(b.dataset.startApp)}));$('startSettings').addEventListener('click',()=>{panel.remove();$('taskbarHome').setAttribute('aria-expanded','false');showSettings()});$('startPalette').addEventListener('click',()=>{panel.remove();$('taskbarHome').setAttribute('aria-expanded','false');showCommandPalette()});$('startNewTab').addEventListener('click',()=>{panel.remove();$('taskbarHome').setAttribute('aria-expanded','false');addTab()})}
+function toggleStartMenu(){const old=$('startMenu');if(old){old.remove();$('taskbarHome').setAttribute('aria-expanded','false');return}const panel=document.createElement('section');panel.id='startMenu';panel.className='start-menu';panel.innerHTML='<div class="start-menu-head"><img class="kos-logo" src="https://kaidevious.github.io/kOS/img/menu-icon.png" alt="kOS logo"><span>kOS EVERYWHERE</span><span style="margin-left:auto;color:var(--subtle);font-size:10px;font-weight:500">APPS</span></div><div class="start-menu-grid">'+appCatalog.map(a=>'<button class="start-menu-app" data-start-app="'+a.id+'"><span>'+a.icon+'</span>'+a.name+'</button>').join('')+'</div><div class="start-menu-foot"><button id="startSettings">⚙ Settings</button><button id="startPalette">⌕ Find anything</button><button id="startNewTab">＋ New tab</button></div>';$('viewport').appendChild(panel);$('taskbarHome').setAttribute('aria-expanded','true');panel.querySelectorAll('[data-start-app]').forEach(b=>b.addEventListener('click',()=>{panel.remove();$('taskbarHome').setAttribute('aria-expanded','false');openApp(b.dataset.startApp)}));$('startSettings').addEventListener('click',()=>{panel.remove();$('taskbarHome').setAttribute('aria-expanded','false');showSettings()});$('startPalette').addEventListener('click',()=>{panel.remove();$('taskbarHome').setAttribute('aria-expanded','false');showCommandPalette()});$('startNewTab').addEventListener('click',()=>{panel.remove();$('taskbarHome').setAttribute('aria-expanded','false');addTab()})}
 
 function showCommandPalette(){
  const old=$('commandPalette');if(old){old.remove();return}
@@ -511,9 +606,9 @@ function showCommandPalette(){
  panel.addEventListener('click',e=>{if(e.target===panel)panel.remove()});
  paint();input.focus();
 }
-function showSettings(){const old=$('settingsPanel');if(old){old.remove();return}const panel=document.createElement('section');panel.id='settingsPanel';panel.className='settings-panel';panel.innerHTML='<div class="panel-head"><h2>Settings</h2><button class="iconbtn" id="closeSettings" aria-label="Close settings">×</button></div><p>NOVA runs locally in this page. Websites that block iframe embedding may need to open in Edge.</p><div class="setting-row"><span><strong>Private session</strong><small>Do not save browsing history on this device</small></span><input id="privateToggle" type="checkbox" '+(privateMode?'checked':'')+'></div><div class="setting-row"><span><strong>Appearance</strong><small>Choose NOVA&#39;s color theme</small></span><select id="themeChoice"><option value="galaxy" '+(theme==='galaxy'?'selected':'')+'>Galaxy V7</option><option value="plum" '+(theme==='plum'?'selected':'')+'>Plum</option><option value="graphite" '+(theme==='graphite'?'selected':'')+'>Graphite</option><option value="midnight" '+(theme==='midnight'?'selected':'')+'>Midnight</option><option value="ocean" '+(theme==='ocean'?'selected':'')+'>Ocean</option><option value="forest" '+(theme==='forest'?'selected':'')+'>Forest</option><option value="rose" '+(theme==='rose'?'selected':'')+'>Rose</option><option value="amber" '+(theme==='amber'?'selected':'')+'>Amber</option></select></div><div class="setting-row"><span><strong>Clear saved history</strong><small>Remove NOVA&#39;s locally stored history</small></span><button class="action-btn" id="clearHistory" style="padding:7px 12px">Clear</button></div>';$('viewport').appendChild(panel);$('closeSettings').addEventListener('click',()=>panel.remove());$('privateToggle').addEventListener('change',e=>{privateMode=e.target.checked;writeStore('privateMode',privateMode);if(privateMode){visited=[];try{localStorage.removeItem('nova:history')}catch{}}else saveHistory()});$('themeChoice').addEventListener('change',e=>{theme=e.target.value;applyTheme()});$('clearHistory').addEventListener('click',()=>{visited=[];try{localStorage.removeItem('nova:history')}catch{}panel.remove();showHistory()})}
+function showSettings(){const old=$('settingsPanel');if(old){old.remove();return}const panel=document.createElement('section');panel.id='settingsPanel';panel.className='settings-panel';panel.innerHTML='<div class="panel-head"><h2>Settings</h2><button class="iconbtn" id="closeSettings" aria-label="Close settings">×</button></div><p>kOS Everywhere is a browser-based workspace powered by NOVA. Sites that block iframe embedding may need to open in Edge.</p><div class="setting-row"><span><strong>Private session</strong><small>Do not save browsing history on this device</small></span><input id="privateToggle" type="checkbox" '+(privateMode?'checked':'')+'></div><div class="setting-row"><span><strong>Appearance</strong><small>Choose the kOS appearance</small></span><select id="themeChoice"><option value="kos-dark" '+(theme==='kos-dark'?'selected':'')+'>kOS Dark</option><option value="kos-light" '+(theme==='kos-light'?'selected':'')+'>kOS Light</option><option value="kos-lamplight" '+(theme==='kos-lamplight'?'selected':'')+'>Lamplight</option><option value="kos-glass" '+(theme==='kos-glass'?'selected':'')+'>Liquid Glass</option></select></div><div class="setting-row"><span><strong>Clear saved history</strong><small>Remove NOVA&#39;s locally stored history</small></span><button class="action-btn" id="clearHistory" style="padding:7px 12px">Clear</button></div>';$('viewport').appendChild(panel);$('closeSettings').addEventListener('click',()=>panel.remove());$('privateToggle').addEventListener('change',e=>{privateMode=e.target.checked;writeStore('privateMode',privateMode);if(privateMode){visited=[];try{localStorage.removeItem('nova:history')}catch{}}else saveHistory()});$('themeChoice').addEventListener('change',e=>{theme=e.target.value;applyTheme()});$('clearHistory').addEventListener('click',()=>{visited=[];try{localStorage.removeItem('nova:history')}catch{}panel.remove();showHistory()})}
 $('commandMenu').addEventListener('click',()=>{$('menu').hidden=true;showCommandPalette()});
-$('about').addEventListener('click',()=>{alert('NOVA v0.4 is a local browser-style interface. It does not proxy traffic or bypass network restrictions.')});
+$('about').addEventListener('click',()=>{alert('kOS Everywhere is the kOS ecosystem workspace, powered by NOVA Browser. It does not proxy traffic or bypass network restrictions.')});
 document.addEventListener('click',e=>{if(!e.target.closest('.menu-wrap'))$('menu').hidden=true});
 document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='l'){const q=$('homeQuery');if(q){q.focus();q.select()}else $('menuButton').click();e.preventDefault()}if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='t'){addTab();e.preventDefault()}if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='h'){showHistory();e.preventDefault()}if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){showCommandPalette();e.preventDefault()}if(e.key==='Escape'){const sm=$('startMenu');if(sm)sm.remove();$('taskbarHome')?.setAttribute('aria-expanded','false');$('menu').hidden=true;const p=$('settingsPanel');if(p)p.remove()}});
 bookmarks=readStore('bookmarks',[]);visited=privateMode?[]:readStore('history',[]);applyTheme();addTab();
