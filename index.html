@@ -202,6 +202,34 @@ html,body,.browser{background:#100d1c}.tabs{height:48px;padding:7px 12px 0;backg
 .os-recent-item i{font-size:10px;color:#8c8298;font-style:normal}
 .os-recent-empty{padding:9px 2px;color:#a99eaf;font-size:9px;line-height:1.5}
 @media(max-width:900px){.os-recent-card{display:none}}
+
+/* NOVA OS desktop: quiet workspace, clear hierarchy, no duplicate panels */
+.galaxy-desktop{background:radial-gradient(ellipse at 50% 38%,#51415f35,transparent 48%),linear-gradient(145deg,#17151d 0%,#1d1924 55%,#15141b 100%)}
+.galaxy-desktop:before{opacity:.08;background-size:56px 56px}
+.os-menubar{height:44px;padding:0 22px;background:#17151dcc;border-bottom-color:#ffffff10}
+.os-workspace{inset:44px 0 74px;display:flex;align-items:center;justify-content:center;padding:24px}
+.os-center-stage{width:min(760px,100%);margin:auto}
+.os-welcome-card{width:100%;max-width:720px;padding:34px 38px 30px;border:0;border-radius:0;background:transparent;box-shadow:none;backdrop-filter:none}
+.os-welcome-brand{gap:9px;color:#dcd3e4}
+.os-welcome-brand .brand-mark{width:25px;height:25px;border-radius:8px}
+.os-build-tag{margin-left:auto;background:#ffffff08}
+.os-welcome-card .desktop-welcome{margin:38px 0 25px}
+.os-welcome-card .desktop-welcome h1{font-size:clamp(34px,5vw,48px);font-weight:580}
+.os-search{height:54px;border-radius:13px;background:#211e28;border-color:#ffffff17}
+.os-recent-head{margin:34px 2px 13px;color:#a99db4}
+.os-favorite-row{gap:10px}
+.os-favorite{min-height:58px;padding:12px 13px;border-color:#ffffff12;border-radius:12px;background:#ffffff06;transition:background .15s,border-color .15s}
+.os-favorite:hover{transform:none;background:#ffffff0d;border-color:#ffffff25}
+.os-favorite span{width:30px;height:30px;border-radius:9px;background:#ffffff0c}
+.os-dock-wrap{bottom:17px}
+.os-dock{gap:7px;padding:7px 10px;border-color:#ffffff17;border-radius:14px;background:#1d1a24eF;box-shadow:0 10px 30px #0004}
+.os-dock-app,.os-dock-launch{width:38px;height:38px;border-radius:11px;background:transparent}
+.os-dock-app:hover,.os-dock-launch:hover{transform:translateY(-2px);background:#ffffff12;border-color:transparent}
+.os-dock-launch{background:#705b80}
+.os-menulabel{color:#a9a0b1}
+.os-menu-right{gap:15px}
+@media(max-width:650px){.os-workspace{inset:44px 0 68px;padding:12px}.os-welcome-card{padding:18px 8px}.os-welcome-card .desktop-welcome{margin:28px 0 20px}.os-favorite-row{grid-template-columns:repeat(2,minmax(0,1fr))}.os-recent-head{margin-top:26px}.os-dock-wrap{bottom:10px}}
+
 </style></head>
 <body><div class="browser">
 <div class="tabs" id="tabs" role="tablist" aria-label="Browser tabs"></div>
@@ -244,13 +272,13 @@ $('tabs').querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click'
 $('newTab').addEventListener('click',()=>addTab());
 $('address').value=t.url||'';
 $('viewport').innerHTML=t.url?'<iframe class="webframe" id="frame" title="'+esc(t.title)+'" src="'+esc(t.url)+'" referrerpolicy="strict-origin-when-cross-origin"></iframe><div class="framebar"><button id="openWebsite" title="Open in Edge">Open in Edge ↗</button></div>':`<section class="desktop-shell galaxy-desktop">
-<div class="os-menubar"><div class="os-menu-left"><button class="os-logo" id="taskbarHome" aria-label="Open NOVA menu" aria-expanded="false"><span class="brand-mark">N</span></button><strong class="os-appname">NOVA</strong><span class="os-menu-sep"></span><span class="os-menulabel">Desktop</span><span class="os-menulabel">Window</span><span class="os-menulabel">Help</span></div><div class="os-menu-right"><span class="os-live"><i></i> LOCAL</span><span class="desktop-top-date" id="topDate"></span><span class="os-clock" id="taskbarClock"></span></div></div>
-<div class="os-workspace"><aside class="os-desktop-icons" aria-label="Desktop applications"><div class="os-icon-group"><button class="os-desktop-icon" data-quick="0"><span class="os-app-glyph">▶</span><span>YouTube</span></button><button class="os-desktop-icon" data-quick="1"><span class="os-app-glyph">◉</span><span>Discord</span></button><button class="os-desktop-icon" data-quick="2"><span class="os-app-glyph">r/</span><span>Reddit</span></button><button class="os-desktop-icon" data-quick="3"><span class="os-app-glyph">⌘</span><span>GitHub</span></button><button class="os-desktop-icon" data-quick="4"><span class="os-app-glyph">▣</span><span>Twitch</span></button><button class="os-desktop-icon" data-quick="5"><span class="os-app-glyph">W</span><span>Wikipedia</span></button><button class="os-desktop-icon" data-quick="6"><span class="os-app-glyph">❧</span><span>Fern</span></button></div></aside>
-<section class="os-center-stage"><div class="os-welcome-card"><div class="os-welcome-brand"><span class="brand-mark">N</span><span>NOVA OS</span><span class="os-build-tag">LOCAL DESKTOP</span></div>
+<div class="os-menubar"><div class="os-menu-left"><button class="os-logo" id="taskbarHome" aria-label="Open NOVA menu" aria-expanded="false"><span class="brand-mark">N</span></button><strong class="os-appname">NOVA</strong><span class="os-menu-sep"></span><span class="os-menulabel">Workspace</span></div><div class="os-menu-right"><span class="os-live"><i></i> LOCAL</span><span class="desktop-top-date" id="topDate"></span><span class="os-clock" id="taskbarClock"></span></div></div>
+<div class="os-workspace">
+<section class="os-center-stage"><div class="os-welcome-card"><div class="os-welcome-brand"><span class="brand-mark">N</span><span>NOVA OS</span><span class="os-build-tag">PERSONAL WORKSPACE</span></div>
 <div class="desktop-welcome"><span class="desktop-eyebrow">A QUIETER PLACE TO WORK</span><h1 id="greeting">Good day.</h1><p id="date"></p></div>
 <form class="desktop-search os-search" id="homeForm"><span class="desktop-search-icon">⌕</span><input id="homeQuery" placeholder="Search the web or enter an address" autocomplete="off" spellcheck="false"><kbd>ENTER ↵</kbd></form>
-<div class="os-recent-head"><span>FAVORITES</span><span>QUICK LAUNCH</span></div><div class="os-favorite-row"><button class="os-favorite" data-quick="0"><span>▶</span><b>YouTube</b></button><button class="os-favorite" data-quick="1"><span>◉</span><b>Discord</b></button><button class="os-favorite" data-quick="2"><span>r/</span><b>Reddit</b></button><button class="os-favorite" data-quick="3"><span>⌘</span><b>GitHub</b></button></div></div></section>
-<aside class="os-right-widget"><div class="os-clock-card"><span class="widget-kicker">NOVA / TODAY</span><div class="widget-time" id="widgetTime">--:--</div><div class="widget-date" id="widgetDate"></div><div class="widget-line"></div><div class="widget-foot"><span class="widget-pulse"></span> Ready when you are</div></div><div class="os-system-card"><span>◈</span><div><b>Local session</b><small>Your browsing stays in this browser session</small></div></div><div class="os-recent-card"><div class="os-recent-title"><span>RECENT ACTIVITY</span><button id="desktopAllHistory">VIEW ALL</button></div><div id="desktopRecentList" class="os-recent-list"></div></div></aside></div>
+<div class="os-recent-head"><span>PINNED APPS</span><span>OPEN IN NOVA</span></div><div class="os-favorite-row"><button class="os-favorite" data-quick="0"><span>▶</span><b>YouTube</b></button><button class="os-favorite" data-quick="1"><span>◉</span><b>Discord</b></button><button class="os-favorite" data-quick="2"><span>r/</span><b>Reddit</b></button><button class="os-favorite" data-quick="3"><span>⌘</span><b>GitHub</b></button></div></div></section>
+</div>
 <div class="os-dock-wrap"><div class="os-dock"><button class="os-dock-launch" id="dockHome" title="New browser tab">＋</button><span class="os-dock-divider"></span><button class="os-dock-app" data-quick="0" title="YouTube">▶</button><button class="os-dock-app" data-quick="1" title="Discord">◉</button><button class="os-dock-app" data-quick="2" title="Reddit">r/</button><button class="os-dock-app" data-quick="3" title="GitHub">⌘</button><button class="os-dock-app" data-quick="4" title="Twitch">▣</button><span class="os-dock-divider"></span><button class="os-dock-app" id="desktopSettings" title="System Settings">⚙</button></div></div></section>`
 ;
 if(t.url)$('openWebsite').addEventListener('click',()=>window.open(t.url,'_blank','noopener,noreferrer'));if(!t.url){paintDesktopRecent();const d=new Date();$('greeting').textContent=d.getHours()<12?'Good morning.':d.getHours()<18?'Good afternoon.':'Good evening.';$('date').textContent=d.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});$('topDate').textContent=d.toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});$('widgetTime').textContent=d.toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'});$('widgetDate').textContent=d.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});$('taskbarClock').textContent=d.toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'});$('homeForm').addEventListener('submit',e=>{e.preventDefault();go($('homeQuery').value)});$('viewport').querySelectorAll('[data-quick]').forEach(b=>b.addEventListener('click',()=>go(quick[+b.dataset.quick][2])));$('taskbarHome').addEventListener('click',toggleStartMenu);$('desktopSettings').addEventListener('click',()=>showSettings());$('dockHome').addEventListener('click',()=>addTab());
