@@ -16,6 +16,65 @@
 .webframe{height:100%;width:100%;border:0;background:#fff}.empty{height:100%;display:grid;place-items:center;color:var(--muted);text-align:center;padding:20px}.empty strong{color:var(--text)}
 @media(max-width:560px){.tabs{padding-left:4px}.tab{min-width:75px;padding:0 7px}.tab .tab-label{font-size:11px}.toolbar{padding:0 5px;gap:2px}.toolbar .iconbtn{width:27px}.addressform{margin:0 2px}.bookmarks{padding:0 6px}.home-brand{left:16px;top:17px}.home-links{gap:7px}.shortcut{width:68px}.greeting{font-size:25px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* NOVA desktop refresh */
+.viewport{background:#17151d}
+.desktop-shell{position:relative;isolation:isolate;height:100%;min-height:420px;overflow:hidden;padding:0 28px 76px;background:radial-gradient(ellipse at 54% 35%,#70528238 0%,transparent 42%),radial-gradient(ellipse at 12% 80%,#3d324b40 0%,transparent 42%),linear-gradient(135deg,#191720 0%,#211a29 52%,#17161f 100%)}
+.desktop-shell:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.2;background-image:linear-gradient(#ffffff05 1px,transparent 1px),linear-gradient(90deg,#ffffff05 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(to bottom,black,transparent 85%)}
+.desktop-topbar{height:58px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff12}
+.desktop-brand,.desktop-top-right{display:flex;align-items:center;gap:11px}.desktop-brand strong{font-size:13px;letter-spacing:.17em}.desktop-divider{height:17px;width:1px;background:#ffffff20;margin:0 3px}.desktop-label,.desktop-top-date{font-size:11px;color:#a99fb2}.desktop-session{display:flex;align-items:center;gap:7px;font-size:10px;color:#bdb3c5;padding:7px 10px;border:1px solid #ffffff17;border-radius:20px;background:#ffffff08}.desktop-session i,.widget-pulse,.tray-dot{width:7px;height:7px;border-radius:50%;background:#8fc8a3;box-shadow:0 0 10px #8fc8a366}
+.desktop-area{height:calc(100% - 58px);max-width:1450px;margin:0 auto;display:grid;grid-template-columns:180px minmax(280px,1fr) 224px;gap:clamp(20px,4vw,62px);align-items:center;padding:22px 0 10px}
+.desktop-icons{align-self:center;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 5px}
+.desktop-section-label{grid-column:1/-1;margin:0 0 9px 7px;color:#92879c;font-size:9px;font-weight:750;letter-spacing:.16em}
+.desktop-app{min-width:0;min-height:82px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;border:1px solid transparent;border-radius:12px;background:transparent;color:#c9c0d0;font-size:10px}
+.desktop-app:hover,.desktop-app:focus-visible{background:#ffffff0c;border-color:#ffffff16;color:#fff}
+.desktop-app-icon{width:39px;height:39px;display:grid;place-items:center;border:1px solid #ffffff16;border-radius:13px;background:linear-gradient(145deg,#44364f,#2a2633);box-shadow:0 7px 18px #0003;color:#e5d7ee;font-size:16px;font-weight:650}
+.desktop-center{width:100%;max-width:690px;justify-self:center;min-width:0}
+.desktop-welcome{text-align:center;margin-bottom:26px}
+.desktop-eyebrow{color:#b99ccc;font-size:9px;font-weight:750;letter-spacing:.22em}
+.desktop-welcome h1{font-size:clamp(30px,4vw,46px);font-weight:620;letter-spacing:-.055em;margin:11px 0 5px;color:#f3edf7}
+.desktop-welcome p{margin:0;color:#a99fb2;font-size:12px}
+.desktop-search{height:54px;display:flex;align-items:center;gap:13px;padding:0 17px;border:1px solid #ffffff25;border-radius:15px;background:#28232fdb;box-shadow:0 14px 40px #0003;backdrop-filter:blur(18px)}
+.desktop-search:focus-within{border-color:#b89acb88;box-shadow:0 0 0 3px #a98abc17,0 14px 40px #0003}
+.desktop-search-icon{font-size:21px;color:#b7a5c4}
+.desktop-search input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:#f4eff7;font-size:13px}
+.desktop-search input::placeholder{color:#93899c}
+.desktop-search kbd{font:10px system-ui;color:#988da2;border:1px solid #ffffff1b;border-radius:6px;padding:5px 7px}
+.desktop-favorites{margin-top:34px}
+.desktop-row-heading{display:flex;align-items:center;justify-content:space-between;margin:0 2px 12px;color:#c8bdcf;font-size:9px;font-weight:750;letter-spacing:.14em}
+.desktop-row-heading span+span{font-size:10px;font-weight:450;letter-spacing:0;color:#82788d}
+.desktop-favorite-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.desktop-favorite{min-width:0;min-height:100px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:7px;padding:12px;border:1px solid #ffffff12;border-radius:13px;background:#ffffff08;color:#eee8f2;text-align:left;transition:background .15s,border-color .15s,transform .15s}
+.desktop-favorite:hover{background:#ffffff11;border-color:#c4a8d544;transform:translateY(-2px)}
+.desktop-favorite>span{width:28px;height:28px;display:grid;place-items:center;border-radius:9px;background:#483752;color:#eadcf2;font-size:13px}
+.desktop-favorite b{font-size:11px;font-weight:650}
+.desktop-favorite small{font-size:9px;color:#9d92a7}
+.desktop-sidepanel{display:flex;flex-direction:column;gap:12px}
+.desktop-widget{padding:18px;border:1px solid #ffffff18;border-radius:16px;background:linear-gradient(145deg,#342a3eeb,#25212ddd);box-shadow:0 16px 40px #0002;backdrop-filter:blur(14px)}
+.widget-kicker{font-size:9px;letter-spacing:.17em;font-weight:750;color:#bca7ca}
+.widget-time{font-size:36px;letter-spacing:-.05em;font-weight:570;margin-top:14px;color:#f3edf7;font-variant-numeric:tabular-nums}
+.widget-date{font-size:11px;color:#b6aabc;margin-top:2px}
+.widget-line{height:1px;background:#ffffff18;margin:17px 0 13px}
+.widget-foot{display:flex;align-items:center;gap:8px;color:#bdb2c5;font-size:10px}
+.widget-pulse{width:6px;height:6px}
+.desktop-tip{display:flex;gap:11px;padding:14px;border:1px solid #ffffff12;border-radius:13px;background:#ffffff07}
+.tip-icon{width:25px;height:25px;display:grid;place-items:center;flex-shrink:0;border-radius:8px;background:#46364f;color:#e1c9ed}
+.desktop-tip b{font-size:10px;color:#e9e0ee}.desktop-tip p{font-size:10px;line-height:1.5;color:#a69aaf;margin:5px 0 0}
+.desktop-taskbar{position:absolute;bottom:14px;left:20px;right:20px;height:48px;display:flex;align-items:center;justify-content:space-between;padding:0 9px;border:1px solid #ffffff20;border-radius:15px;background:#24202bd9;box-shadow:0 12px 38px #0005;backdrop-filter:blur(20px)}
+.taskbar-start{display:flex;align-items:center;gap:8px;padding:5px 9px;border:0;border-radius:9px;background:transparent;color:#ded5e5;font-size:10px;font-weight:700;letter-spacing:.1em}
+.taskbar-start:hover,.dock-app:hover{background:#ffffff14}
+.taskbar-start .brand-mark{width:25px;height:25px;font-size:12px}
+.taskbar-dock{position:absolute;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:5px}
+.dock-app{width:34px;height:34px;display:grid;place-items:center;border:0;border-radius:10px;background:transparent;color:#e2d6eb;font-size:15px}
+.dock-separator{height:21px;width:1px;background:#ffffff24;margin:0 3px}
+.dock-settings{color:#c5b1d1}
+.taskbar-tray{display:flex;align-items:center;gap:8px;color:#a99fb1;font-size:9px;letter-spacing:.08em}
+.taskbar-tray #taskbarClock{font-variant-numeric:tabular-nums;color:#ded5e5;letter-spacing:0}
+@media(max-width:1000px){.desktop-area{grid-template-columns:142px minmax(260px,1fr);gap:22px}.desktop-sidepanel{display:none}.desktop-icons{grid-template-columns:repeat(2,minmax(0,1fr))}.desktop-favorite-grid{gap:7px}}
+@media(max-width:650px){.desktop-shell{padding:0 14px 72px}.desktop-topbar{height:49px}.desktop-area{height:calc(100% - 49px);display:flex;flex-direction:column;justify-content:center;gap:18px;padding:16px 0 4px}.desktop-icons{order:2;width:100%;display:flex;flex-wrap:wrap;justify-content:center;gap:3px}.desktop-section-label{display:none}.desktop-app{min-width:58px;min-height:65px;gap:5px;font-size:9px}.desktop-app-icon{width:32px;height:32px;border-radius:10px;font-size:13px}.desktop-center{order:1}.desktop-favorites{margin-top:22px}.desktop-favorite-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.desktop-favorite{min-height:78px;padding:8px}.desktop-favorite small{display:none}.desktop-favorite>span{width:24px;height:24px}.desktop-welcome{margin-bottom:17px}.desktop-welcome h1{font-size:29px}.desktop-search{height:48px}.desktop-search kbd{display:none}.desktop-top-date{display:none}.desktop-taskbar{left:10px;right:10px;bottom:8px;height:43px}.taskbar-start span+span{display:none}.taskbar-dock{gap:1px}.dock-app{width:31px;height:31px}.taskbar-tray{font-size:8px}}
+@media(max-width:390px){.desktop-favorite-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.desktop-favorite{min-height:65px;flex-direction:row;align-items:center}.desktop-favorite small{display:none}.desktop-welcome h1{font-size:25px}.desktop-session{font-size:9px}}
+@media(prefers-reduced-motion:reduce){.desktop-favorite{transition:none}}
+
 </style></head>
 <body><div class="browser">
 <div class="tabs" id="tabs" role="tablist" aria-label="Browser tabs"></div>
@@ -50,8 +109,23 @@ $('tabs').querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',e
 $('tabs').querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();const i=+b.dataset.close;if(tabs.length===1){tabs[0]={id:nextId++,url:'',title:'New tab',history:[],pos:-1};active=0}else{tabs.splice(i,1);if(active>=tabs.length)active=tabs.length-1;else if(i<active)active--}render()}));
 $('newTab').addEventListener('click',()=>addTab());
 $('address').value=t.url||'';
-$('viewport').innerHTML=t.url?'<iframe class="webframe" id="frame" title="'+esc(t.title)+'" src="'+esc(t.url)+'" referrerpolicy="strict-origin-when-cross-origin"></iframe><div class="framebar"><button id="openWebsite" title="Open in Edge">Open in Edge ↗</button></div>':'<section class="home"><div class="home-brand"><span class="brand-mark">N</span><span>NOVA</span><span class="version">LOCAL · V0.4</span></div><div class="hero"><p class="greeting" id="greeting">Good day.</p><div class="date" id="date"></div><form class="homesearch" id="homeForm"><span>⌕</span><input id="homeQuery" placeholder="Search or enter address" autocomplete="off" spellcheck="false"><span>↵</span></form><div class="home-links">'+quick.map((q,i)=>'<button class="shortcut" data-quick="'+i+'"><span class="shortcut-icon">'+q[1]+'</span><span>'+q[0]+'</span></button>').join('')+'</div></div><div class="home-footer"><span>A quieter way to explore · NOVA</span></div></section>';
-if(t.url)$('openWebsite').addEventListener('click',()=>window.open(t.url,'_blank','noopener,noreferrer'));if(!t.url){const d=new Date();$('greeting').textContent=d.getHours()<12?'Good morning.':d.getHours()<18?'Good afternoon.':'Good evening.';$('date').textContent=d.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});$('homeForm').addEventListener('submit',e=>{e.preventDefault();go($('homeQuery').value)});$('viewport').querySelectorAll('[data-quick]').forEach(b=>b.addEventListener('click',()=>go(quick[+b.dataset.quick][2])));
+$('viewport').innerHTML=t.url?'<iframe class="webframe" id="frame" title="'+esc(t.title)+'" src="'+esc(t.url)+'" referrerpolicy="strict-origin-when-cross-origin"></iframe><div class="framebar"><button id="openWebsite" title="Open in Edge">Open in Edge ↗</button></div>':`<section class="desktop-shell">
+<div class="desktop-topbar"><div class="desktop-brand"><span class="brand-mark">N</span><strong>NOVA</strong><span class="desktop-divider"></span><span class="desktop-label">Workspace</span></div><div class="desktop-top-right"><span class="desktop-session"><i></i> Local session</span><span class="desktop-top-date" id="topDate"></span></div></div>
+<div class="desktop-area">
+<aside class="desktop-icons" aria-label="Apps">
+<div class="desktop-section-label">YOUR APPS</div>`+quick.map((q,i)=>'<button class="desktop-app" data-quick="'+i+'"><span class="desktop-app-icon">'+q[1]+'</span><span>'+q[0]+'</span></button>').join('')+`
+</aside>
+<section class="desktop-center">
+<div class="desktop-welcome"><span class="desktop-eyebrow">YOUR SPACE. YOUR PACE.</span><h1 id="greeting">Good day.</h1><p id="date"></p></div>
+<form class="desktop-search" id="homeForm"><span class="desktop-search-icon">⌕</span><input id="homeQuery" placeholder="Search the web or enter an address" autocomplete="off" spellcheck="false"><kbd>ENTER ↵</kbd></form>
+<div class="desktop-favorites"><div class="desktop-row-heading"><span>QUICK ACCESS</span><span>Open a favorite</span></div><div class="desktop-favorite-grid">`+quick.slice(0,4).map((q,i)=>'<button class="desktop-favorite" data-quick="'+i+'"><span>'+q[1]+'</span><b>'+q[0]+'</b><small>Open '+q[0]+'</small></button>').join('')+`</div></div>
+</section>
+<aside class="desktop-sidepanel"><div class="desktop-widget"><div class="widget-kicker">NOVA / TODAY</div><div class="widget-time" id="widgetTime">--:--</div><div class="widget-date" id="widgetDate"></div><div class="widget-line"></div><div class="widget-foot"><span class="widget-pulse"></span> Ready when you are</div></div><div class="desktop-tip"><span class="tip-icon">✦</span><div><b>Keep it simple</b><p>Your favorite places are one click away. Search anything else from the bar.</p></div></div></aside>
+</div>
+<div class="desktop-taskbar"><button class="taskbar-start" id="taskbarHome"><span class="brand-mark">N</span><span>NOVA</span></button><div class="taskbar-dock">`+quick.slice(0,5).map((q,i)=>'<button class="dock-app" data-quick="'+i+'" title="'+q[0]+'">'+q[1]+'</button>').join('')+`<span class="dock-separator"></span><button class="dock-app dock-settings" id="desktopSettings" title="Settings">⚙</button></div><div class="taskbar-tray"><span class="tray-dot"></span><span>LOCAL</span><span id="taskbarClock"></span></div></div>
+</section>`;
+;
+if(t.url)$('openWebsite').addEventListener('click',()=>window.open(t.url,'_blank','noopener,noreferrer'));if(!t.url){const d=new Date();$('greeting').textContent=d.getHours()<12?'Good morning.':d.getHours()<18?'Good afternoon.':'Good evening.';$('date').textContent=d.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});$('topDate').textContent=d.toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});$('widgetTime').textContent=d.toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'});$('widgetDate').textContent=d.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});$('taskbarClock').textContent=d.toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'});$('homeForm').addEventListener('submit',e=>{e.preventDefault();go($('homeQuery').value)});$('viewport').querySelectorAll('[data-quick]').forEach(b=>b.addEventListener('click',()=>go(quick[+b.dataset.quick][2])));$('taskbarHome').addEventListener('click',()=>{$('homeQuery').focus()});$('desktopSettings').addEventListener('click',()=>showSettings());
 }
 $('bookmarks').innerHTML=bookmarks.length?bookmarks.map((b,i)=>'<button class="bookmark" data-mark="'+i+'">'+esc(b.title)+'</button>').join(''):'<span class="bookmark-empty">Bookmarks for this session appear here</span>';
 $('bookmarks').querySelectorAll('[data-mark]').forEach(b=>b.addEventListener('click',()=>go(bookmarks[+b.dataset.mark].url)));
