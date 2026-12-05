@@ -6,6 +6,32 @@
   const base = new URL("./", scriptUrl || location.href);
   const path = name => new URL(name, base).href;
   const WISP_URL = "wss://wisp.mercurywork.shop/";
+  const FALLBACK_KEY = "nova:wisp-fallback";
+  let activeEndpoint = WISP_URL;
+  function readFallbackEndpoint() {
+    try {
+      const value = localStorage.getItem(FALLBACK_KEY);
+      if (!value) return "";
+      const parsed = new URL(value);
+      return parsed.protocol === "wss:" && parsed.hostname && parsed.href !== WISP_URL ? parsed.href : "";
+    } catch { return ""; }
+  }
+  function saveFallbackEndpoint(value) {
+    const trimmed = String(value || "").trim();
+    if (!trimmed) {
+      try { localStorage.removeItem(FALLBACK_KEY); } catch {}
+      return "";
+    }
+    let parsed;
+    try { parsed = new URL(trimmed); } catch { throw new Error("Enter a valid WSS relay URL."); }
+    if (parsed.protocol !== "wss:" || !parsed.hostname || parsed.username || parsed.password || parsed.search || parsed.hash) {
+      throw new Error("Backup relay must be a secure wss:// URL without credentials, query, or fragment.");
+    }
+    if (!parsed.pathname.endsWith("/")) parsed.pathname += "/";
+    if (parsed.href === WISP_URL) throw new Error("Choose a different relay from the primary.");
+    try { localStorage.setItem(FALLBACK_KEY, parsed.href); } catch { throw new Error("Could not save the backup relay in this browser."); }
+    return parsed.href;
+  }
   let bootPromise = null;
   let controller = null;
   let transport = null;
@@ -44,8 +70,25 @@
       await loadScript("controller/controller.api.js");
       await loadScript("utils/scramjet-utils.js");
       const { default: LibcurlClient } = await import(path("libcurl/index.mjs"));
-      transport = new LibcurlClient({ wisp: WISP_URL });
-      await transport.init();
+      const endpoints = [WISP_URL, readFallbackEndpoint()].filter(Boolean);
+      let lastConnectError = null;
+      for (const endpoint of endpoints) {
+        const candidate = new LibcurlClient({ wisp: endpoint });
+        try {
+          await Promise.race([
+            candidate.init(),
+            new Promise((_, reject) => setTimeout(() => reject(new Error("Wisp connection timed out")), 10000))
+          ]);
+          transport = candidate;
+          activeEndpoint = endpoint;
+          break;
+        } catch (error) {
+          lastConnectError = error;
+          try { candidate.close?.(); } catch {}
+          console.warn("[NOVA Wisp] Relay unavailable:", endpoint, error);
+        }
+      }
+      if (!transport) throw new Error("All configured Wisp relays failed to connect. " + (lastConnectError?.message || ""));
       const originalRequest = transport.request.bind(transport);
       transport.request = async (...args) => {
         try {
@@ -91,7 +134,7 @@
       const ctl = await boot();
       const frame = ctl.createFrame(iframe);
       frame.go(url);
-      if (statusNode) setStatus(statusNode, "Browser ready · waiting for Wisp response…");
+      if (statusNode) setStatus(statusNode, "Connected to " + (activeEndpoint === WISP_URL ? "primary" : "backup") + " Wisp relay · waiting for site response…");
       return frame;
     } catch (error) {
       if (statusNode) setStatus(statusNode, "Browser setup failed: " + error.message);
@@ -101,6 +144,8 @@
   }
   window.NOVAWisp = {
     endpoint: WISP_URL,
+    get fallbackEndpoint() { return readFallbackEndpoint(); },
+    setFallbackEndpoint: saveFallbackEndpoint,
     ready: () => boot(),
     attach,
     get connected() { return Boolean(controller); }
