@@ -75,6 +75,36 @@
 @media(max-width:390px){.desktop-favorite-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.desktop-favorite{min-height:65px;flex-direction:row;align-items:center}.desktop-favorite small{display:none}.desktop-welcome h1{font-size:25px}.desktop-session{font-size:9px}}
 @media(prefers-reduced-motion:reduce){.desktop-favorite{transition:none}}
 
+
+/* Shared component polish: one visual language across NOVA */
+:root{--bg:#17151d;--surface:#211e27;--surface2:#2a2631;--surface3:#37313f;--text:#f0ebf3;--muted:#b2a9ba;--subtle:#898092;--accent:#ad91bf;--line:#ffffff14;--hover:#ffffff0d}
+button{transition:background-color .14s ease,border-color .14s ease,color .14s ease}
+.tabs{background:#15131a;border-color:#ffffff12;padding-left:10px}
+.tab{height:36px;border-radius:9px 9px 0 0;gap:8px}
+.tab.active{background:#211e27;border-color:#ffffff18}
+.tab-x{font-size:15px}
+.toolbar{background:#211e27;border-color:#ffffff12;padding-left:12px;padding-right:12px}
+.toolbar .iconbtn{border-radius:9px;color:#b7adbf}
+.toolbar .iconbtn:hover{background:#ffffff0c;color:#f5eff8}
+.address{height:35px;border-color:#ffffff17;background:#17151d}
+.address:focus{border-color:#a78ab8;background:#1b1821}
+.bookmarks{background:#211e27;border-color:#ffffff12;gap:5px}
+.bookmark{border-radius:7px;padding:0 11px}
+.dropdown,.history-panel,.settings-panel{border-color:#ffffff1b;background:#26222d;box-shadow:0 18px 55px #0008}
+.dropdown button{border-radius:8px;padding:10px 11px}
+.history-entry{border-radius:8px}
+.settings-panel{padding:21px}
+.settings-panel h2{letter-spacing:-.02em}
+.setting-row{padding:14px 0}
+.setting-row select{padding:7px 10px;border:1px solid #ffffff20;border-radius:8px;background:#1b1821;color:#f0ebf3}
+.action-btn{border-radius:9px;background:#765d87}
+.framebar button{border-color:#ffffff24;border-radius:9px;background:#211e27e8}
+.framebar button:hover{background:#44354e}
+.webframe{background:#fff}
+:focus-visible{outline-color:#c5a8d8}
+@media(max-width:560px){.toolbar{padding-left:5px;padding-right:5px}.tabs{padding-left:5px}}
+@media(prefers-reduced-motion:reduce){button{transition:none}}
+
 </style></head>
 <body><div class="browser">
 <div class="tabs" id="tabs" role="tablist" aria-label="Browser tabs"></div>
