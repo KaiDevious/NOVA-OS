@@ -6,6 +6,7 @@
   let bootPromise = null;
   let controller = null;
   let transport = null;
+  const activeStatuses = new Set();
   const loadScript = src => new Promise((resolve, reject) => {
     const script = document.createElement("script");
     script.src = path(src);
@@ -36,6 +37,25 @@
       await loadScript("utils/scramjet-utils.js");
       const { default: LibcurlClient } = await import(path("libcurl/index.mjs"));
       transport = new LibcurlClient({ wisp: WISP_URL });
+      const originalRequest = transport.request.bind(transport);
+      transport.request = async (...args) => {
+        try {
+          const response = await originalRequest(...args);
+          for (const node of activeStatuses) {
+            if (node.isConnected) node.textContent = "Wisp tunnel responding · " + response.status;
+            else activeStatuses.delete(node);
+          }
+          return response;
+        } catch (error) {
+          const message = error && error.message ? error.message : String(error);
+          console.error("[NOVA Wisp] Destination request failed:", error);
+          for (const node of activeStatuses) {
+            if (node.isConnected) node.textContent = "Wisp request failed: " + message;
+            else activeStatuses.delete(node);
+          }
+          throw error;
+        }
+      };
       const api = window.$scramjetController;
       if (!api || !api.Controller) throw new Error("Scramjet controller did not load.");
       controller = new api.Controller({
@@ -56,14 +76,18 @@
   }
   async function attach(iframe, url, statusNode) {
     try {
-      if (statusNode) statusNode.textContent = "Connecting to NOVA Wisp…";
+      if (statusNode) {
+        statusNode.textContent = "Starting NOVA browser…";
+        activeStatuses.add(statusNode);
+      }
       const ctl = await boot();
       const frame = ctl.createFrame(iframe);
       frame.go(url);
-      if (statusNode) statusNode.textContent = "Connected · Wisp browser";
+      if (statusNode) statusNode.textContent = "Browser ready · waiting for Wisp response…";
       return frame;
     } catch (error) {
       if (statusNode) statusNode.textContent = "Browser setup failed: " + error.message;
+      if (statusNode) activeStatuses.delete(statusNode);
       throw error;
     }
   }
