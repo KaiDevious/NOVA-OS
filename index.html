@@ -230,12 +230,16 @@ html,body,.browser{background:#100d1c}.tabs{height:48px;padding:7px 12px 0;backg
 .os-menu-right{gap:15px}
 @media(max-width:650px){.os-workspace{inset:44px 0 68px;padding:12px}.os-welcome-card{padding:18px 8px}.os-welcome-card .desktop-welcome{margin:28px 0 20px}.os-favorite-row{grid-template-columns:repeat(2,minmax(0,1fr))}.os-recent-head{margin-top:26px}.os-dock-wrap{bottom:10px}}
 
+
+/* Keep the top chrome focused on navigation controls; search lives on the desktop */
+.toolbar .navgroup{gap:5px}.toolbar{justify-content:space-between}.toolbar .iconbtn{width:36px;height:36px}
 </style></head>
 <body><div class="browser">
 <div class="tabs" id="tabs" role="tablist" aria-label="Browser tabs"></div>
 <div class="toolbar">
 <div class="navgroup"><button class="iconbtn" id="back" title="Back" aria-label="Back">‹</button><button class="iconbtn" id="forward" title="Forward" aria-label="Forward">›</button><button class="iconbtn" id="reload" title="Reload" aria-label="Reload">↻</button><button class="iconbtn" id="homeBtn" title="Home" aria-label="Home">⌂</button></div>
-<form class="addressform" id="addressForm"><span class="searchglyph">⌕</span><input class="address" id="address" placeholder="Search or enter address" autocomplete="off" spellcheck="false"><span class="secureglyph">◈</span></form>
+<div hidden aria-hidden="true"><form class="addressform" id="addressForm"><span class="searchglyph">⌕</span><input class="address" id="address" placeholder="Search or enter address" autocomplete="off" spellcheck="false"><span class="secureglyph">◈</span></form></div>
+
 <div class="navgroup"><button class="iconbtn" id="bookmarkCurrent" title="Bookmark page" aria-label="Bookmark page">☆</button><div class="menu-wrap"><button class="iconbtn" id="menuButton" title="Menu" aria-label="Menu">⋮</button><div class="dropdown" id="menu" hidden><button id="newTabMenu">＋ New tab</button><button id="commandMenu">⌕ Command palette <span style="float:right;color:var(--subtle)">Ctrl K</span></button><button id="showHistory">◷ Recent pages</button><button id="openOutside">↗ Open current page outside</button><button id="clearSession">✕ Clear session tabs</button><button id="openSettings">⚙ Settings</button><button id="about">ⓘ About NOVA</button></div></div></div>
 </div>
 <div class="bookmarks" id="bookmarks"><span class="bookmark-empty">Bookmarks for this session appear here</span></div>
