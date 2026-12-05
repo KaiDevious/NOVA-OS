@@ -8,6 +8,7 @@ on:
       - "fern.html"
       - "sw.js"
       - "wisp-browser.js"
+      - ".nojekyll"
       - ".github/workflows/deploy-pages.yml"
   workflow_dispatch:
 
@@ -62,3 +63,22 @@ jobs:
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
+      - name: Verify deployed Scramjet assets
+        env:
+          PAGE_URL: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          set -e
+          for asset in scram/scramjet.js scram/scramjet.wasm controller/controller.api.js controller/controller.inject.js utils/scramjet-utils.js libcurl/index.mjs; do
+            echo "Checking ${PAGE_URL}${asset}"
+            success=0
+            for attempt in $(seq 1 12); do
+              code=$(curl -L -sS -o /dev/null -w "%{http_code}" "${PAGE_URL}${asset}?deploy-check=${GITHUB_SHA}" || true)
+              if [ "$code" = "200" ]; then success=1; break; fi
+              echo "Attempt $attempt returned HTTP $code; retrying..."
+              sleep 5
+            done
+            if [ "$success" -ne 1 ]; then
+              echo "::error::Published asset did not return HTTP 200: ${asset}"
+              exit 1
+            fi
+          done
