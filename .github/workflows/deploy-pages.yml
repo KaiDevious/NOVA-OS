@@ -6,6 +6,8 @@ on:
     paths:
       - "index.html"
       - "fern.html"
+      - "sw.js"
+      - "wisp-browser.js"
       - ".github/workflows/deploy-pages.yml"
   workflow_dispatch:
 
@@ -27,6 +29,30 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Build pinned Scramjet browser assets
+        run: |
+          npm install --prefix .build --no-save --no-package-lock \
+            @mercuryworkshop/scramjet@2.0.67-alpha.2 \
+            @mercuryworkshop/scramjet-controller@0.0.14 \
+            @mercuryworkshop/scramjet-utils@0.0.3 \
+            @mercuryworkshop/libcurl-transport@2.0.5
+          mkdir -p scram controller utils libcurl
+          find .build/node_modules/@mercuryworkshop/scramjet -type f \( -name "scramjet.js" -o -name "scramjet.wasm" \) -exec cp {} scram/ \;
+          find .build/node_modules/@mercuryworkshop/scramjet-controller -type f \( -name "controller.api.js" -o -name "controller.inject.js" -o -name "controller.sw.js" \) -exec cp {} controller/ \;
+          find .build/node_modules/@mercuryworkshop/scramjet-utils -type f -name "scramjet-utils.js" -exec cp {} utils/ \;
+          find .build/node_modules/@mercuryworkshop/libcurl-transport -type f -name "index.mjs" -exec cp {} libcurl/ \;
+          test -s scram/scramjet.js
+          test -s scram/scramjet.wasm
+          test -s controller/controller.api.js
+          test -s controller/controller.inject.js
+          test -s controller/controller.sw.js
+          test -s utils/scramjet-utils.js
+          test -s libcurl/index.mjs
+          rm -rf .build
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload site
