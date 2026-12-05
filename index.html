@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#19151d"><meta name="description" content="kOS Everywhere — your kOS apps, services, and web in one workspace, powered by NOVA.">
+<meta name="theme-color" content="#04070b"><meta name="description" content="kOS Everywhere — your kOS apps, services, and web in one workspace, powered by NOVA.">
 <title>kOS Everywhere · NOVA</title>
 <style>
 :root{color-scheme:dark;--bg:#19151d;--surface:#242029;--surface2:#2d2833;--surface3:#39313f;--text:#eee9f1;--muted:#aaa1b0;--subtle:#817889;--line:#ffffff16;--accent:#a78ab8;--hover:#ffffff12}
@@ -442,6 +442,128 @@ html,body,.browser{background:#100d1c}.tabs{height:48px;padding:7px 12px 0;backg
 :root[data-theme="kos-glass"] .galaxy-desktop{background:radial-gradient(ellipse at 18% 15%,#ffffff20,transparent 35%),radial-gradient(ellipse at 80% 75%,#9da8bb30,transparent 42%),linear-gradient(145deg,#16181c,#252a31 55%,#14161a)}
 :root[data-theme="kos-glass"] .os-welcome-card,:root[data-theme="kos-glass"] .os-favorite,:root[data-theme="kos-glass"] .os-dock{backdrop-filter:blur(18px)}
 
+
+/* ── kOS Everywhere · premium interface refinement ── */
+:root{--kos-blue:#86c8ff;--kos-blue-strong:#4d9ee8;--kos-border:rgba(134,200,255,.17);--kos-glow:0 0 0 1px rgba(134,200,255,.12),0 18px 60px rgba(0,0,0,.32);--kos-radius:15px}
+html{scroll-behavior:smooth}
+body{font-feature-settings:"ss01" on,"cv11" on;font-kerning:normal;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+button,input,textarea,select{transition:background-color .18s ease,border-color .18s ease,color .18s ease,box-shadow .18s ease,transform .18s ease}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--kos-blue)!important;outline-offset:3px!important}
+::selection{background:#3989cb66;color:#fff}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:#05080d}
+::-webkit-scrollbar-thumb{background:#263b52;border:2px solid #05080d;border-radius:99px}
+::-webkit-scrollbar-thumb:hover{background:#3c6388}
+.tabs{height:46px;padding:6px 10px 0;gap:5px;background:linear-gradient(180deg,#070a0f,#05080c);border-bottom-color:#86c8ff18}
+.tab{height:39px;min-width:112px;padding:0 13px;border-radius:10px 10px 0 0;font-size:12px;letter-spacing:.01em}
+.tab.active{background:linear-gradient(180deg,#111a27,#0a1019);border-color:#86c8ff25;box-shadow:inset 0 1px #ffffff0b}
+.tab:not(.active):hover{background:#ffffff08;color:#d9e7f7}
+.tab-x{display:grid;place-items:center;width:20px;height:20px;font-size:15px}
+.toolbar{height:50px;padding:0 13px;background:linear-gradient(180deg,#0c121b,#080d14);border-bottom-color:#86c8ff1c}
+.iconbtn{width:35px;height:34px;border:1px solid transparent;border-radius:9px;color:#91a3b8}
+.iconbtn:hover{background:#86c8ff12;border-color:#86c8ff1c;color:#e6f3ff;transform:translateY(-1px)}
+.iconbtn:active{transform:translateY(0) scale(.96)}
+.bookmarks{min-height:34px;padding:3px 13px;background:#070b11;border-bottom:1px solid #86c8ff14}
+.bookmark-empty{font-size:11px;color:#65778d}
+.viewport{position:relative;background:#05080d}
+.galaxy-desktop{isolation:isolate;overflow:hidden}
+.galaxy-desktop:after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 50% 42%,transparent 25%,#02050a66 100%)}
+.os-menubar{height:54px;padding:0 clamp(16px,3vw,42px);box-shadow:0 8px 28px #0003}
+.os-menu-left{gap:12px}
+.os-logo{display:grid;place-items:center;transition:transform .2s ease,box-shadow .2s ease}
+.os-logo:hover{transform:translateY(-1px);box-shadow:0 5px 22px #3d8dcc33}
+.os-appname{font-size:12px;font-weight:750;letter-spacing:.18em}
+.os-menulabel{font-size:10px;font-weight:650;letter-spacing:.14em;text-transform:uppercase;padding:6px 10px;border:1px solid #86c8ff18;border-radius:99px}
+.os-menu-right{gap:17px}
+.os-live{font-size:9px;letter-spacing:.12em;font-weight:750;padding:6px 10px;border-radius:99px}
+.os-live i{width:6px;height:6px;border-radius:50%;display:inline-block;margin-right:6px}
+.os-clock{font-size:12px;font-variant-numeric:tabular-nums;font-weight:650;letter-spacing:.03em}
+.os-workspace{min-height:0}
+.os-center-stage{width:min(100%,1050px);padding:clamp(26px,6vh,76px) 26px 108px;margin:auto}
+.os-welcome-card{width:min(100%,790px);margin:0 auto;padding:clamp(22px,4vw,42px);border:1px solid #86c8ff16;border-radius:24px;background:linear-gradient(145deg,#0b111bd9,#070b12e8);box-shadow:0 26px 90px #0005,inset 0 1px #ffffff0b;backdrop-filter:blur(20px)}
+.os-welcome-brand{display:flex;align-items:center;gap:12px;font-size:11px;font-weight:800}
+.os-welcome-brand .kos-logo{box-shadow:0 0 25px #4d9ee822}
+.os-build-tag{font-size:9px;font-weight:700;letter-spacing:.1em;padding:6px 9px;border:1px solid;border-radius:99px}
+.desktop-welcome{margin:clamp(30px,5vh,54px) 0 26px}
+.desktop-eyebrow{font-size:10px;font-weight:800;display:block;margin-bottom:12px}
+.desktop-welcome h1{font-size:clamp(32px,5vw,52px);font-weight:650;letter-spacing:-.055em;line-height:1.06;margin:0}
+.desktop-welcome p{font-size:14px;line-height:1.7;margin:12px 0 0;max-width:560px}
+.os-search{height:58px;border-radius:15px;padding:0 17px;gap:13px}
+.os-search .desktop-search-icon{font-size:23px}
+.os-search input{font-size:14px;font-weight:500;min-width:0}
+.os-search kbd{font-size:9px;font-weight:750;letter-spacing:.06em;border-radius:7px;padding:6px 8px;background:#86c8ff09}
+.os-recent-head{display:flex;align-items:center;justify-content:space-between;margin:34px 0 13px;font-size:10px;font-weight:800;letter-spacing:.15em}
+.os-favorite-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}
+.os-favorite{min-height:88px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:11px;padding:14px 16px;border-radius:14px;text-align:left;box-shadow:inset 0 1px #ffffff06}
+.os-favorite:hover{transform:translateY(-3px);box-shadow:0 12px 30px #0004,inset 0 1px #ffffff0b}
+.os-favorite:active{transform:translateY(-1px) scale(.99)}
+.os-favorite span{width:31px;height:31px;display:grid;place-items:center;border-radius:9px;font-size:16px}
+.os-favorite b{font-size:12px;font-weight:650;letter-spacing:.005em}
+.os-dock-wrap{height:72px;padding:9px 18px max(9px,env(safe-area-inset-bottom));box-shadow:0 -12px 40px #0003}
+.os-dock{height:52px;gap:9px;padding:0 12px}
+.os-dock-app,.os-dock-launch{width:43px;height:43px;display:grid;place-items:center;border-radius:13px;font-size:18px}
+.os-dock-app:hover{transform:translateY(-4px)}
+.os-dock-app:active{transform:translateY(-1px) scale(.96)}
+.os-dock-launch{font-size:23px;border-radius:13px}
+.start-menu{border-radius:19px;padding:15px;box-shadow:0 30px 100px #000d,0 0 0 1px #86c8ff14;backdrop-filter:blur(26px)}
+.start-menu-head{padding:5px 5px 15px;font-size:11px;font-weight:800}
+.start-menu-app{min-height:76px;border-radius:12px;transition:transform .18s ease,background .18s ease}
+.start-menu-app:hover{transform:translateY(-2px)}
+.start-menu-app span{width:34px;height:34px;border-radius:10px}
+.nova-window{border-radius:16px;overflow:hidden;box-shadow:0 30px 100px #000b,0 0 0 1px #86c8ff10}
+.nova-titlebar{min-height:45px;padding:0 12px}
+.nova-win-controls button{width:34px;height:30px;border-radius:8px}
+.nova-win-controls button:hover{background:#86c8ff17}
+.nova-win-controls button.close:hover{background:#b94b5a;color:white}
+.nova-window-body{padding:20px}
+.nova-app-heading{font-size:22px;letter-spacing:-.035em;font-weight:680}
+.nova-app-sub{font-size:12px;line-height:1.6}
+.nova-app-tile{border-radius:12px;padding:14px;transition:transform .18s ease,border-color .18s ease,background .18s ease}
+.nova-app-tile:hover{transform:translateY(-2px)}
+.nova-field,.nova-notes{border-radius:10px;padding:11px 13px}
+.nova-primary{border-radius:10px;padding:10px 15px;font-size:12px;font-weight:700}
+.nova-notes{line-height:1.7;resize:vertical}
+.nova-app-frame{border:1px solid #86c8ff1b;border-radius:11px;background:#03060a}
+.main-wisp-view{background:#03060a}
+.main-wisp-status{min-height:39px;padding:5px 12px;font-size:11px;letter-spacing:.01em}
+.main-wisp-dismiss{min-height:27px;border-radius:8px;font-size:10px;font-weight:700}
+.framebar{padding:8px 12px;background:#080d14;border-top:1px solid #86c8ff16}
+.framebar button,.nova-fullscreen{min-height:32px;padding:0 12px;border-radius:9px;font-size:11px;font-weight:650}
+.dropdown,.history-panel,.settings-panel,.command-box{border:1px solid #86c8ff26;border-radius:15px;box-shadow:0 24px 80px #000b,0 0 0 1px #ffffff05;backdrop-filter:blur(24px)}
+.dropdown button{border-radius:8px;margin:2px 4px}
+.panel-head{min-height:48px}
+.history-entry{border-radius:10px}
+.setting-row{padding:13px 0;border-bottom:1px solid #ffffff0d}
+.setting-row select{border:1px solid #86c8ff2a;border-radius:9px;background:#0a1420;padding:8px 10px}
+.action-btn{border-radius:9px;font-weight:650}
+.command-input-wrap input{font-size:15px}
+.command-result{border-radius:10px}
+:root[data-theme="kos-light"] .os-welcome-card{background:linear-gradient(145deg,#303741f2,#242b34f2);border-color:#b9d9f522}
+:root[data-theme="kos-lamplight"] .os-welcome-card{background:linear-gradient(145deg,#24190ff2,#130f0af2);border-color:#f3c98824}
+:root[data-theme="kos-glass"] .os-welcome-card{background:linear-gradient(145deg,#ffffff17,#ffffff08);border-color:#ffffff24}
+@media(max-width:700px){
+ .os-menubar{height:49px;padding:0 13px}
+ .os-menulabel{display:none}
+ .os-menu-right{gap:8px}
+ .os-live{font-size:8px;padding:5px 7px}
+ .os-center-stage{padding:34px 14px 95px}
+ .os-welcome-card{padding:22px 17px;border-radius:18px}
+ .desktop-welcome{margin:32px 0 22px}
+ .desktop-welcome h1{font-size:35px}
+ .desktop-welcome p{font-size:12px}
+ .os-search{height:52px;padding:0 12px}
+ .os-search kbd{display:none}
+ .os-favorite-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .os-favorite{min-height:76px;padding:12px}
+ .os-dock-wrap{height:66px}
+ .os-dock{gap:5px;padding:0 4px}
+ .os-dock-app,.os-dock-launch{width:39px;height:39px}
+ .os-build-tag{font-size:8px;padding:5px 7px}
+ .nova-window{width:min(94vw,640px)!important;height:min(78dvh,620px)!important;left:50%!important;top:50%!important}
+}
+@media(max-width:380px){.os-clock{font-size:10px}.os-favorite b{font-size:11px}.os-welcome-brand{font-size:9px;gap:8px}.os-build-tag{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
 </style></head>
 <body><div class="browser">
 <div class="tabs" id="tabs" role="tablist" aria-label="Browser tabs"></div>
@@ -449,7 +571,7 @@ html,body,.browser{background:#100d1c}.tabs{height:48px;padding:7px 12px 0;backg
 <div class="navgroup"><button class="iconbtn" id="back" title="Back" aria-label="Back">‹</button><button class="iconbtn" id="forward" title="Forward" aria-label="Forward">›</button><button class="iconbtn" id="reload" title="Reload" aria-label="Reload">↻</button><button class="iconbtn" id="homeBtn" title="Home" aria-label="Home">⌂</button></div>
 <div hidden aria-hidden="true"><form class="addressform" id="addressForm"><span class="searchglyph">⌕</span><input class="address" id="address" placeholder="Search or enter address" autocomplete="off" spellcheck="false"><span class="secureglyph">◈</span></form></div>
 
-<div class="navgroup"><button class="iconbtn" id="bookmarkCurrent" title="Bookmark page" aria-label="Bookmark page">☆</button><div class="menu-wrap"><button class="iconbtn" id="menuButton" title="Menu" aria-label="Menu">⋮</button><div class="dropdown" id="menu" hidden><button id="newTabMenu">＋ New tab</button><button id="commandMenu">⌕ Command palette <span style="float:right;color:var(--subtle)">Ctrl K</span></button><button id="showHistory">◷ Recent pages</button><button id="openOutside">↗ Open current page outside</button><button id="clearSession">✕ Clear session tabs</button><button id="openSettings">⚙ Settings</button><button id="about">ⓘ About NOVA</button></div></div></div>
+<div class="navgroup"><button class="iconbtn" id="bookmarkCurrent" title="Bookmark page" aria-label="Bookmark page">☆</button><div class="menu-wrap"><button class="iconbtn" id="menuButton" title="Menu" aria-label="Menu">⋮</button><div class="dropdown" id="menu" hidden><button id="newTabMenu">＋ New tab</button><button id="commandMenu">⌕ Command palette <span style="float:right;color:var(--subtle)">Ctrl K</span></button><button id="showHistory">◷ Recent pages</button><button id="openOutside">↗ Open current page outside</button><button id="clearSession">✕ Clear session tabs</button><button id="openSettings">⚙ Settings</button><button id="about">ⓘ About kOS Everywhere</button></div></div></div>
 </div>
 <div class="bookmarks" id="bookmarks"><span class="bookmark-empty">Bookmarks for this session appear here</span></div>
 <main class="viewport" id="viewport"></main>
@@ -608,7 +730,7 @@ function showCommandPalette(){
 }
 function showSettings(){const old=$('settingsPanel');if(old){old.remove();return}const panel=document.createElement('section');panel.id='settingsPanel';panel.className='settings-panel';panel.innerHTML='<div class="panel-head"><h2>Settings</h2><button class="iconbtn" id="closeSettings" aria-label="Close settings">×</button></div><p>kOS Everywhere is a browser-based workspace powered by NOVA. Sites that block iframe embedding may need to open in Edge.</p><div class="setting-row"><span><strong>Private session</strong><small>Do not save browsing history on this device</small></span><input id="privateToggle" type="checkbox" '+(privateMode?'checked':'')+'></div><div class="setting-row"><span><strong>Appearance</strong><small>Choose the kOS appearance</small></span><select id="themeChoice"><option value="kos-dark" '+(theme==='kos-dark'?'selected':'')+'>kOS Dark</option><option value="kos-light" '+(theme==='kos-light'?'selected':'')+'>kOS Light</option><option value="kos-lamplight" '+(theme==='kos-lamplight'?'selected':'')+'>Lamplight</option><option value="kos-glass" '+(theme==='kos-glass'?'selected':'')+'>Liquid Glass</option></select></div><div class="setting-row"><span><strong>Clear saved history</strong><small>Remove NOVA&#39;s locally stored history</small></span><button class="action-btn" id="clearHistory" style="padding:7px 12px">Clear</button></div>';$('viewport').appendChild(panel);$('closeSettings').addEventListener('click',()=>panel.remove());$('privateToggle').addEventListener('change',e=>{privateMode=e.target.checked;writeStore('privateMode',privateMode);if(privateMode){visited=[];try{localStorage.removeItem('nova:history')}catch{}}else saveHistory()});$('themeChoice').addEventListener('change',e=>{theme=e.target.value;applyTheme()});$('clearHistory').addEventListener('click',()=>{visited=[];try{localStorage.removeItem('nova:history')}catch{}panel.remove();showHistory()})}
 $('commandMenu').addEventListener('click',()=>{$('menu').hidden=true;showCommandPalette()});
-$('about').addEventListener('click',()=>{alert('kOS Everywhere is the kOS ecosystem workspace, powered by NOVA Browser. It does not proxy traffic or bypass network restrictions.')});
+$('about').addEventListener('click',()=>{alert('kOS Everywhere brings your kOS apps and services into one workspace. NOVA provides the browser experience and Wisp transport.')});
 document.addEventListener('click',e=>{if(!e.target.closest('.menu-wrap'))$('menu').hidden=true});
 document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='l'){const q=$('homeQuery');if(q){q.focus();q.select()}else $('menuButton').click();e.preventDefault()}if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='t'){addTab();e.preventDefault()}if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='h'){showHistory();e.preventDefault()}if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){showCommandPalette();e.preventDefault()}if(e.key==='Escape'){const sm=$('startMenu');if(sm)sm.remove();$('taskbarHome')?.setAttribute('aria-expanded','false');$('menu').hidden=true;const p=$('settingsPanel');if(p)p.remove()}});
 bookmarks=readStore('bookmarks',[]);visited=privateMode?[]:readStore('history',[]);applyTheme();addTab();
