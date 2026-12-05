@@ -564,6 +564,26 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 @media(max-width:380px){.os-clock{font-size:10px}.os-favorite b{font-size:11px}.os-welcome-brand{font-size:9px;gap:8px}.os-build-tag{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 
+
+/* Performance pass: avoid continuously composited blur layers on slower devices. */
+@media (prefers-reduced-motion: no-preference) {
+  .desktop-search,.desktop-widget,.desktop-taskbar,.homesearch,
+  .dropdown,.history-panel,.settings-panel,.nova-window,
+  .nova-titlebar,.nova-app-panel,.os-dock,.os-welcome-card {
+    -webkit-backdrop-filter:none!important;
+    backdrop-filter:none!important;
+  }
+}
+.desktop-shell:before{opacity:.11}
+.desktop-search,.desktop-widget,.desktop-taskbar,.homesearch,
+.dropdown,.history-panel,.settings-panel,.nova-window {
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+}
+button,.desktop-favorite,.shortcut,.desktop-app {
+  transition-duration:.08s!important;
+}
+
 </style></head>
 <body><div class="browser">
 <div class="tabs" id="tabs" role="tablist" aria-label="Browser tabs"></div>
@@ -633,7 +653,7 @@ function appBody(app){
  if(app.kind==='calendar'){const d=new Date();return '<h2 class="nova-app-heading">'+d.toLocaleDateString(undefined,{month:'long',year:'numeric'})+'</h2><p class="nova-app-sub">Today is '+d.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'})+'.</p><div class="nova-app-grid">'+Array.from({length: new Date(d.getFullYear(),d.getMonth(),1).getDay()},()=>'<div></div>').join('')+Array.from({length:new Date(d.getFullYear(),d.getMonth()+1,0).getDate()},(_,i)=>'<div class="nova-app-tile" style="justify-content:center;'+(i+1===d.getDate()?'background:#526fa9':'')+'">'+(i+1)+'</div>').join('')+'</div>'}
  if(app.kind==='settings')return '<h2 class="nova-app-heading">System settings</h2><p class="nova-app-sub">Personalize your NOVA workspace.</p><div class="nova-app-grid"><button class="nova-app-tile" data-settings-action="appearance"><i>🎨</i>Appearance</button><button class="nova-app-tile" data-settings-action="privacy"><i>🔒</i>Privacy</button><button class="nova-app-tile" data-settings-action="about"><i>ⓘ</i>About NOVA</button></div>';
  if(app.kind==='browser')return '<h2 class="nova-app-heading">Browser</h2><p class="nova-app-sub">NOVA Browser · Wisp transport</p><form id="novaBrowserForm" style="display:flex;gap:8px"><input class="nova-field" id="novaBrowserAddress" placeholder="Search or enter a website" autocomplete="off"><button class="nova-primary">Go</button></form><div data-wisp-status style="font-size:11px;color:#9eacc2;margin:8px 0">Wisp browser starts when you navigate.</div><div id="novaBrowserResult" style="height:calc(100% - 100px);margin-top:8px"><div class="nova-app-grid">'+appCatalog.filter(a=>a.kind==='web').map(a=>'<button class="nova-app-tile" data-launch-web="'+a.id+'"><i>'+a.icon+'</i>'+a.name+'</button>').join('')+'</div></div>';
- if(app.kind==='web')return '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px"><div><h2 class="nova-app-heading">'+app.name+'</h2><p class="nova-app-sub" style="margin:3px 0">'+(app.source?'Project repository':'kOS service')+' · opened through NOVA Browser</p></div><div class="nova-frame-actions"><button class="nova-fullscreen" data-fullscreen type="button">⛶ Full screen</button><button class="nova-primary" data-open-edge>Open in Edge ↗</button></div></div><div data-wisp-status style="display:flex;align-items:center;gap:8px;font-size:11px;color:#9eacc2;margin:5px 0"><span class="wisp-status-message" style="flex:1">Starting Wisp browser…</span><button class="main-wisp-dismiss" data-dismiss-status type="button" aria-label="Close Wisp message" title="Close message">× Close</button></div><iframe class="nova-app-frame" src="about:blank" title="'+app.name+'" loading="eager" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; clipboard-write; fullscreen" allowfullscreen></iframe>';
+ if(app.kind==='web')return '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px"><div><h2 class="nova-app-heading">'+app.name+'</h2><p class="nova-app-sub" style="margin:3px 0">'+(app.source?'Project repository':'kOS service')+' · opened through NOVA Browser</p></div><div class="nova-frame-actions"><button class="nova-fullscreen" data-fullscreen type="button">⛶ Full screen</button><button class="nova-primary" data-open-edge>Open in Edge ↗</button></div></div><div data-wisp-status style="display:flex;align-items:center;gap:8px;font-size:11px;color:#9eacc2;margin:5px 0"><span class="wisp-status-message" style="flex:1">Starting Wisp browser…</span><button class="main-wisp-dismiss" data-dismiss-status type="button" aria-label="Close Wisp message" title="Close message">× Close</button></div><iframe class="nova-app-frame" loading="lazy" src="about:blank" title="'+app.name+'" loading="eager" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; clipboard-write; fullscreen" allowfullscreen></iframe>';
  return '';
 }
 function focusWindow(win){document.querySelectorAll('.nova-window').forEach(w=>w.classList.remove('focused'));win.classList.add('focused');win.style.zIndex=++windowZ}
@@ -734,7 +754,7 @@ $('about').addEventListener('click',()=>{alert('NOVA is a kOS side project provi
 document.addEventListener('click',e=>{if(!e.target.closest('.menu-wrap'))$('menu').hidden=true});
 document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='l'){const q=$('homeQuery');if(q){q.focus();q.select()}else $('menuButton').click();e.preventDefault()}if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='t'){addTab();e.preventDefault()}if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='h'){showHistory();e.preventDefault()}if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){showCommandPalette();e.preventDefault()}if(e.key==='Escape'){const sm=$('startMenu');if(sm)sm.remove();$('taskbarHome')?.setAttribute('aria-expanded','false');$('menu').hidden=true;const p=$('settingsPanel');if(p)p.remove()}});
 bookmarks=readStore('bookmarks',[]);visited=privateMode?[]:readStore('history',[]);applyTheme();addTab();
-setInterval(()=>{const d=new Date();const clock=$('taskbarClock');if(clock)clock.textContent=d.toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'});const top=$('topDate');if(top)top.textContent=d.toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});},15000);
+setInterval(()=>{const d=new Date();const clock=$('taskbarClock');if(clock)clock.textContent=d.toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'});const top=$('topDate');if(top)top.textContent=d.toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});},60000);
 })();
 </script><!-- NOVA main browser surface: dismissible Wisp status and full-height page -->
 </body></html>
