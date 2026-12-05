@@ -78,7 +78,6 @@
         }
       });
       await controller.wait();
-      setInterval(() => navigator.serviceWorker.controller?.postMessage("keepalive"), 15000);
       return controller;
     })().catch(error => { bootPromise = null; throw error; });
     return bootPromise;
