@@ -672,8 +672,26 @@ button:focus-visible,input:focus-visible{outline:2px solid #c8a6ff;outline-offse
 }
 @media(prefers-reduced-motion:reduce){button{transition:none!important}}
 
+
+/* NOVA boot experience */
+#novaBoot{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 43%,#241139 0%,#100a19 42%,#060509 100%);color:#f7f0ff;opacity:1;visibility:visible;transition:opacity .65s ease,visibility .65s ease}
+#novaBoot::before,#novaBoot::after{content:"";position:absolute;width:min(72vw,620px);aspect-ratio:1;border:1px solid #a879ff18;border-radius:50%;animation:novaOrbit 18s linear infinite}
+#novaBoot::after{width:min(52vw,430px);border-color:#c6a0ff20;animation-direction:reverse;animation-duration:24s}
+#novaBoot.is-leaving{opacity:0;visibility:hidden;pointer-events:none}
+.nova-boot-content{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:17px;text-align:center;padding:28px}
+.nova-boot-mark{width:76px;height:76px;display:grid;place-items:center;border:1px solid #b78aff70;border-radius:24px;background:linear-gradient(145deg,#2a1741,#100b19);box-shadow:0 0 55px #914cff42,inset 0 1px #fff2;animation:novaMarkIn .8s cubic-bezier(.2,.8,.2,1) both}
+.nova-boot-mark span{font-size:36px;font-weight:750;letter-spacing:-4px;background:linear-gradient(145deg,#fff,#c7a4ff 72%);background-clip:text;-webkit-background-clip:text;color:transparent}
+.nova-boot-name{font-size:clamp(26px,5vw,34px);font-weight:700;letter-spacing:.27em;padding-left:.27em}
+.nova-boot-sub{font-size:10px;letter-spacing:.28em;color:#bba6d2;text-transform:uppercase}
+.nova-boot-track{width:150px;height:2px;margin-top:14px;overflow:hidden;border-radius:5px;background:#ffffff16}
+.nova-boot-track span{display:block;width:42%;height:100%;border-radius:5px;background:linear-gradient(90deg,#8a45d6,#d1b4ff);box-shadow:0 0 12px #a879ff;animation:novaBootLoad 1.35s ease-in-out infinite}
+.nova-boot-status{font-size:9px;letter-spacing:.2em;color:#87769a;text-transform:uppercase}
+@keyframes novaOrbit{to{transform:rotate(360deg)}}
+@keyframes novaMarkIn{from{opacity:0;transform:translateY(12px) scale(.86)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes novaBootLoad{0%{transform:translateX(-110%)}100%{transform:translateX(350%)}}
+@media(prefers-reduced-motion:reduce){#novaBoot::before,#novaBoot::after,.nova-boot-mark,.nova-boot-track span{animation:none!important}#novaBoot{transition:none}}
 </style></head>
-<body><div class="browser">
+<body><div id="novaBoot" role="status" aria-label="NOVA is starting"><div class="nova-boot-content"><div class="nova-boot-mark"><span>N</span></div><div class="nova-boot-name">NOVA</div><div class="nova-boot-sub">kOS side project</div><div class="nova-boot-track"><span></span></div><div class="nova-boot-status">Initializing workspace</div></div></div><div class="browser">
 <div class="tabs" id="tabs" role="tablist" aria-label="Browser tabs"></div>
 <div class="toolbar">
 <div class="navgroup"><button class="iconbtn" id="back" title="Back" aria-label="Back">‹</button><button class="iconbtn" id="forward" title="Forward" aria-label="Forward">›</button><button class="iconbtn" id="reload" title="Reload" aria-label="Reload">↻</button><button class="iconbtn" id="homeBtn" title="Home" aria-label="Home">⌂</button></div>
@@ -921,4 +939,8 @@ bookmarks=readStore('bookmarks',[]);visited=privateMode?[]:readStore('history',[
 setInterval(()=>{const d=new Date();const clock=$('taskbarClock');if(clock)clock.textContent=d.toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'});const top=$('topDate');if(top)top.textContent=d.toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});},60000);
 })();
 </script><!-- NOVA main browser surface: dismissible Wisp status and full-height page -->
+
+<script>
+(()=>{const boot=document.getElementById('novaBoot');if(!boot)return;const finish=()=>{boot.classList.add('is-leaving');setTimeout(()=>boot.remove(),700)};if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches){finish();return}window.addEventListener('load',()=>setTimeout(finish,950),{once:true});setTimeout(finish,2600)})();
+</script>
 </body></html>
