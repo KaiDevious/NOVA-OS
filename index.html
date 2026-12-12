@@ -588,6 +588,90 @@ button,.desktop-favorite,.shortcut,.desktop-app {
 /* NOVA Gaming */
 .nova-extra-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;max-width:380px;margin:14px auto}.nova-extra-tile{aspect-ratio:1;border:1px solid #ffffff20;border-radius:10px;background:#ffffff10;color:#f3eaf7;font-size:clamp(17px,3vw,25px)}.nova-extra-tile:hover{background:#ffffff20}.nova-extra-keys{display:flex;flex-wrap:wrap;justify-content:center;gap:5px}.nova-extra-keys button{width:30px;height:32px;border:1px solid #ffffff20;border-radius:6px;background:#ffffff10;color:#f2eaf5}.nova-extra-keys button:disabled{opacity:.3}.light-tile.lit{background:#c5a34b;color:#241d2b;box-shadow:0 0 15px #d9b95c55}.simon-grid{display:grid;grid-template-columns:repeat(2,85px);gap:8px;justify-content:center;margin:18px}.simon-pad{height:85px;border:0;border-radius:14px;opacity:.7}.simon-pad.red{background:#a34f64}.simon-pad.blue{background:#526f9f}.simon-pad.green{background:#54896b}.simon-pad.gold{background:#b28b4e}.simon-pad.flash{opacity:1;filter:brightness(1.7);box-shadow:0 0 22px currentColor}.mine-grid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:3px;max-width:350px;margin:12px auto}.mine-grid button{aspect-ratio:1;min-width:0;padding:0;border:1px solid #ffffff1c;border-radius:4px;background:#54475e;color:#fff;font-size:12px}.mine-grid button.revealed{background:#211e27}.snake-grid{display:grid;grid-template-columns:repeat(10,1fr);gap:2px;width:min(300px,100%);aspect-ratio:1;margin:12px auto;padding:5px;border-radius:9px;background:#17151d}.snake-grid span{border-radius:3px;background:#ffffff0c}.snake-grid span.snake-body{background:#91b77f}.snake-grid span.snake-food{background:#d58a9a;border-radius:50%}
 .nova-game-hub{color:#f2edf5}.nova-game-hero{padding:20px;border:1px solid #ffffff20;border-radius:16px;background:radial-gradient(circle at 90% 0%,#74558b55,transparent 48%),linear-gradient(135deg,#302638,#211d28);margin-bottom:16px}.nova-game-kicker{font-size:9px;letter-spacing:.18em;color:#c7a8d8;font-weight:800}.nova-game-hero h2{font-size:24px;margin:8px 0 5px}.nova-game-hero p,.nova-game-muted{font-size:11px;color:#b8acbf}.nova-game-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px}.nova-game-card{border:1px solid #ffffff1c;border-radius:13px;background:#ffffff09;padding:14px;text-align:left;color:inherit;min-height:125px}.nova-game-card:hover{background:#ffffff15;border-color:#c4a3d855}.nova-game-card i{font-style:normal;font-size:25px;display:block;margin-bottom:10px}.nova-game-card b{display:block;font-size:12px}.nova-game-card small{display:block;color:#a99eaf;font-size:10px;margin-top:5px}.nova-game-panel{padding:14px;border:1px solid #ffffff1b;border-radius:14px;background:#ffffff08}.nova-game-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}.nova-game-board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;max-width:360px;margin:12px auto}.nova-game-cell{aspect-ratio:1;display:grid;place-items:center;border-radius:8px;background:#ffffff12;font-size:clamp(14px,3vw,22px);font-weight:800;color:#f5edf8}.nova-game-cell[data-value="2"]{background:#776584}.nova-game-cell[data-value="4"]{background:#8d719e}.nova-game-cell[data-value="8"]{background:#a17bb0}.nova-game-cell[data-value="16"],.nova-game-cell[data-value="32"]{background:#9166a6}.nova-game-cell[data-value="64"],.nova-game-cell[data-value="128"],.nova-game-cell[data-value="256"],.nova-game-cell[data-value="512"],.nova-game-cell[data-value="1024"],.nova-game-cell[data-value="2048"]{background:#b28ac4;color:#211927}.nova-game-controls{display:flex;justify-content:center;gap:6px;flex-wrap:wrap}.nova-game-controls button,.nova-game-action{border:1px solid #ffffff24;border-radius:9px;background:#ffffff12;padding:9px 13px;color:#f4edf7}.nova-game-action{background:#87699a;border-color:#a98cba}.nova-ttt{display:grid;grid-template-columns:repeat(3, minmax(65px,90px));gap:7px;justify-content:center;margin:18px auto}.nova-ttt button{aspect-ratio:1;border:1px solid #ffffff20;border-radius:12px;background:#ffffff0d;font-size:32px;color:#e9d7f2}.nova-game-status{text-align:center;color:#c6b5ce;font-size:12px;min-height:20px;margin:10px 0}
+
+/* NOVA BLACKOUT PURPLE DESIGN SYSTEM */
+:root{
+ color-scheme:dark;
+ --bg:#08060d;--surface:#100c18;--surface2:#171020;--surface3:#21152f;
+ --text:#f7f2ff;--muted:#b9adc9;--subtle:#897b9d;
+ --accent:#a879ff;--line:#b58aff26;--hover:#a879ff16;
+ --nova-purple:#9b5cff;--nova-violet:#7138d4;--nova-lilac:#d2b5ff;
+}
+html,body,.browser{background:var(--bg);color:var(--text)}
+body{background:radial-gradient(ellipse at 50% -25%,#32145b66,transparent 58%),#08060d}
+.tabs{background:#09070f;border-color:#a879ff25}
+.tab{color:#a99bb9}
+.tab.active{background:#151020;border-color:#9b5cff55;color:#fff;box-shadow:inset 0 2px 0 #a879ff}
+.toolbar,.bookmarks{background:#100c18;border-color:#a879ff25}
+.toolbar .iconbtn,.iconbtn{color:#b9a9d0}
+.toolbar .iconbtn:hover,.iconbtn:hover{background:#9b5cff20;color:#fff}
+.address,.homesearch,.desktop-search{background:#0d0915;border-color:#a879ff40;color:#fff}
+.address:focus,.homesearch:focus-within{border-color:#b88aff;box-shadow:0 0 0 3px #9b5cff20,0 10px 35px #0008}
+.address::placeholder,.homesearch input::placeholder{color:#857695}
+.viewport{background:#08060d}
+.home,.blocked-card{background:radial-gradient(ellipse at 50% 38%,#5721a833,transparent 48%),radial-gradient(ellipse at 8% 90%,#32105c30,transparent 38%),#08060d}
+.home-brand{color:#f5edff}
+.brand-mark,.shortcut-icon,.blocked-icon,.desktop-app-icon,.tip-icon{background:linear-gradient(145deg,#54258b,#241438);border:1px solid #c49aff40;color:#f1e4ff;box-shadow:0 8px 28px #6c32b544}
+.version,.api-status,.desktop-session{background:#140d20;border-color:#a879ff30;color:#c9b6e8}
+.greeting,.desktop-welcome h1{color:#fbf7ff;text-shadow:0 0 38px #9b5cff25}
+.date,.desktop-welcome p,.desktop-label,.desktop-top-date{color:#a99ab9}
+.homesearch,.desktop-search{box-shadow:0 14px 42px #0008,0 0 35px #7b38c51a}
+.shortcut{color:#c9bdd8}
+.shortcut:hover{background:#9b5cff18;border-color:#a879ff40;color:#fff}
+.home-footer{color:#8d7e9e}
+.action-btn,.nova-primary{background:linear-gradient(135deg,#8b45e8,#5925a7);border:1px solid #c59aff70;color:#fff;box-shadow:0 7px 24px #682cb344}
+.action-btn:hover,.nova-primary:hover{background:linear-gradient(135deg,#a568ff,#7138c7)}
+.dropdown,.history-panel,.settings-panel,.command-box,.start-menu{background:#120d1b;border-color:#a879ff45;box-shadow:0 24px 80px #000b,0 0 40px #6d36a51c}
+.dropdown button,.history-entry{color:#d4c7e4}
+.dropdown button:hover,.history-entry:hover{background:#9b5cff1b;color:#fff}
+.setting-row{border-color:#a879ff20}
+.setting-row select,.setting-row input[type="url"],.setting-row input:not([type]){background:#0b0811;color:#f6efff;border-color:#a879ff40}
+.framebar button{background:#120d1beF;border-color:#a879ff55;color:#f3eaff}
+.framebar button:hover{background:#43216b}
+.desktop-shell{
+ background:
+ radial-gradient(ellipse at 52% 36%,#55218a40 0%,transparent 43%),
+ radial-gradient(ellipse at 8% 88%,#32105242 0%,transparent 43%),
+ radial-gradient(ellipse at 100% 0%,#25104a40 0%,transparent 38%),
+ linear-gradient(135deg,#08060d 0%,#100a19 52%,#090710 100%);
+}
+.desktop-shell:before{opacity:.23;background-image:linear-gradient(#b58aff08 1px,transparent 1px),linear-gradient(90deg,#b58aff08 1px,transparent 1px)}
+.desktop-topbar{border-color:#a879ff20}
+.desktop-eyebrow,.widget-kicker{color:#c19bff}
+.desktop-welcome h1{letter-spacing:-.06em}
+.desktop-search{border-color:#a879ff40;background:#100b19e8}
+.desktop-search:focus-within{border-color:#b78bff;box-shadow:0 0 0 3px #9b5cff25,0 16px 44px #0009}
+.desktop-favorite,.desktop-tip{background:#130d1dcc;border-color:#a879ff25}
+.desktop-favorite:hover{background:#28143d;border-color:#b78bff88;box-shadow:0 12px 30px #0006,0 0 24px #8d43df20}
+.desktop-favorite>span{background:linear-gradient(145deg,#51258a,#241338);color:#f3e7ff}
+.desktop-widget{background:linear-gradient(145deg,#211331f2,#100c18ed);border-color:#a879ff35;box-shadow:0 18px 50px #0008,0 0 28px #8b43d51a}
+.desktop-taskbar,.os-dock{background:#100b19eF;border-color:#a879ff50;box-shadow:0 15px 48px #000b,0 0 30px #7d38bd20}
+.taskbar-start:hover,.dock-app:hover,.os-dock-app:hover{background:#9b5cff24;color:#fff}
+.desktop-app:hover,.desktop-app:focus-visible{background:#9b5cff18;border-color:#a879ff40}
+.desktop-session i,.widget-pulse,.tray-dot{background:#b58aff;box-shadow:0 0 10px #a879ff99}
+.nova-window{background:#100b19;border:1px solid #a879ff55;box-shadow:0 28px 90px #000c,0 0 42px #6f35a522;border-radius:16px;overflow:hidden}
+.nova-titlebar{background:linear-gradient(90deg,#211331,#120d1b);border-bottom:1px solid #a879ff30;color:#f6efff}
+.nova-window-body,.nova-app-panel{background:#0d0914;color:#f4edff}
+.nova-game-hero{background:radial-gradient(circle at 90% 0%,#8a4bcb45,transparent 48%),linear-gradient(135deg,#21112f,#100b19);border-color:#a879ff45}
+.nova-game-panel,.nova-game-card{background:#160f20;border-color:#a879ff35}
+.nova-game-card:hover{background:#28153c;border-color:#bd91ff99;box-shadow:0 10px 28px #0007,0 0 24px #8b43d51c}
+.nova-game-action,.nova-game-controls button{background:#2a1740;border-color:#a879ff55;color:#f6edff}
+.nova-game-action:hover,.nova-game-controls button:hover{background:#54288a;border-color:#c9a7ff}
+.nova-extra-tile,.nova-ttt button{background:#21152f;border-color:#a879ff35;color:#f7f0ff}
+.nova-extra-tile:hover,.nova-ttt button:hover{background:#382052}
+.nova-game-status{color:#cbb9df}
+.command-result{border-color:transparent}
+.command-result:hover,.command-result.selected{background:#29173d;border-color:#a879ff45}
+.start-menu-app:hover{background:#28163b}
+button{transition:background-color .16s ease,border-color .16s ease,color .16s ease,box-shadow .16s ease,transform .16s ease}
+button:focus-visible,input:focus-visible{outline:2px solid #c8a6ff;outline-offset:3px}
+::selection{background:#7c3dcc88;color:#fff}
+@media(max-width:650px){
+ .desktop-shell{background:radial-gradient(ellipse at 50% 30%,#55218a38,transparent 50%),linear-gradient(160deg,#08060d,#110a1c 65%,#08060d)}
+ .desktop-taskbar{background:#100b19f2}
+}
+@media(prefers-reduced-motion:reduce){button{transition:none!important}}
+
 </style></head>
 <body><div class="browser">
 <div class="tabs" id="tabs" role="tablist" aria-label="Browser tabs"></div>
