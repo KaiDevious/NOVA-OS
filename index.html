@@ -673,25 +673,23 @@ button:focus-visible,input:focus-visible{outline:2px solid #c8a6ff;outline-offse
 @media(prefers-reduced-motion:reduce){button{transition:none!important}}
 
 
-/* NOVA boot experience */
-#novaBoot{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 43%,#241139 0%,#100a19 42%,#060509 100%);color:#f7f0ff;opacity:1;visibility:visible;transition:opacity .65s ease,visibility .65s ease}
-#novaBoot::before,#novaBoot::after{content:"";position:absolute;width:min(72vw,620px);aspect-ratio:1;border:1px solid #a879ff18;border-radius:50%;animation:novaOrbit 18s linear infinite}
-#novaBoot::after{width:min(52vw,430px);border-color:#c6a0ff20;animation-direction:reverse;animation-duration:24s}
-#novaBoot.is-leaving{opacity:0;visibility:hidden;pointer-events:none}
-.nova-boot-content{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:17px;text-align:center;padding:28px}
-.nova-boot-mark{width:76px;height:76px;display:grid;place-items:center;border:1px solid #b78aff70;border-radius:24px;background:linear-gradient(145deg,#2a1741,#100b19);box-shadow:0 0 55px #914cff42,inset 0 1px #fff2;animation:novaMarkIn .8s cubic-bezier(.2,.8,.2,1) both}
-.nova-boot-mark span{font-size:36px;font-weight:750;letter-spacing:-4px;background:linear-gradient(145deg,#fff,#c7a4ff 72%);background-clip:text;-webkit-background-clip:text;color:transparent}
-.nova-boot-name{font-size:clamp(26px,5vw,34px);font-weight:700;letter-spacing:.27em;padding-left:.27em}
-.nova-boot-sub{font-size:10px;letter-spacing:.28em;color:#bba6d2;text-transform:uppercase}
-.nova-boot-track{width:150px;height:2px;margin-top:14px;overflow:hidden;border-radius:5px;background:#ffffff16}
-.nova-boot-track span{display:block;width:42%;height:100%;border-radius:5px;background:linear-gradient(90deg,#8a45d6,#d1b4ff);box-shadow:0 0 12px #a879ff;animation:novaBootLoad 1.35s ease-in-out infinite}
-.nova-boot-status{font-size:9px;letter-spacing:.2em;color:#87769a;text-transform:uppercase}
-@keyframes novaOrbit{to{transform:rotate(360deg)}}
-@keyframes novaMarkIn{from{opacity:0;transform:translateY(12px) scale(.86)}to{opacity:1;transform:translateY(0) scale(1)}}
-@keyframes novaBootLoad{0%{transform:translateX(-110%)}100%{transform:translateX(350%)}}
-@media(prefers-reduced-motion:reduce){#novaBoot::before,#novaBoot::after,.nova-boot-mark,.nova-boot-track span{animation:none!important}#novaBoot{transition:none}}
+/* NOVA boot console — modeled on the kOS full-screen boot sequence */
+#novaBoot{position:fixed;inset:0;z-index:2147483000;display:none;flex-direction:column;overflow:hidden;padding:24px clamp(16px,5vw,64px);background:#050408;color:#d9d1e5;font:13px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace}
+html.nova-booting #novaBoot{display:flex}html.nova-booting{overflow:hidden}
+#novaBoot.leave{animation:novaBootOut .5s ease forwards}
+@keyframes novaBootOut{to{opacity:0;filter:brightness(2.4) blur(3px);transform:scale(1.015)}}
+.nova-boot-log{flex:1;overflow:hidden;white-space:pre-wrap;overflow-wrap:anywhere;mask-image:linear-gradient(to bottom,transparent,#000 40px)}
+.nova-boot-log .ok{color:#65df9a}.nova-boot-log .warn{color:#f3c76d}.nova-boot-log .hd{color:#bd91ff;font-weight:700}.nova-boot-log .dim{color:#756b84}
+.nova-boot-log .cur{display:inline-block;width:8px;background:#d9d1e5;animation:novaCursorBlink 1s steps(1) infinite;color:transparent}
+.nova-boot-foot{display:flex;align-items:center;gap:16px;padding-top:14px}
+.nova-boot-bar{flex:1;height:3px;border-radius:3px;background:#21182c;overflow:hidden}
+.nova-boot-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#b88aff,#7136bd);box-shadow:0 0 12px #9b5cff66;transition:width .25s ease}
+.nova-boot-skip{color:#756b84;font-size:11.5px;letter-spacing:.04em}
+@keyframes novaCursorBlink{50%{opacity:0}}
+@media(max-width:600px){#novaBoot{padding:18px 14px;font-size:11px}.nova-boot-foot{gap:10px}.nova-boot-skip{font-size:10px}}
+@media(prefers-reduced-motion:reduce){#novaBoot.leave{animation:none;opacity:0}.nova-boot-log .cur{animation:none}}
 </style></head>
-<body><div id="novaBoot" role="status" aria-label="NOVA is starting"><div class="nova-boot-content"><div class="nova-boot-mark"><span>N</span></div><div class="nova-boot-name">NOVA</div><div class="nova-boot-sub">kOS side project</div><div class="nova-boot-track"><span></span></div><div class="nova-boot-status">Initializing workspace</div></div></div><div class="browser">
+<body><div id="novaBoot" aria-hidden="true"><div class="nova-boot-log" id="novaBootLog"></div><div class="nova-boot-foot"><div class="nova-boot-bar"><i id="novaBootFill"></i></div><span class="nova-boot-skip">press any key to skip</span></div></div><div class="browser">
 <div class="tabs" id="tabs" role="tablist" aria-label="Browser tabs"></div>
 <div class="toolbar">
 <div class="navgroup"><button class="iconbtn" id="back" title="Back" aria-label="Back">‹</button><button class="iconbtn" id="forward" title="Forward" aria-label="Forward">›</button><button class="iconbtn" id="reload" title="Reload" aria-label="Reload">↻</button><button class="iconbtn" id="homeBtn" title="Home" aria-label="Home">⌂</button></div>
@@ -941,6 +939,52 @@ setInterval(()=>{const d=new Date();const clock=$('taskbarClock');if(clock)clock
 </script><!-- NOVA main browser surface: dismissible Wisp status and full-height page -->
 
 <script>
-(()=>{const boot=document.getElementById('novaBoot');if(!boot)return;const finish=()=>{boot.classList.add('is-leaving');setTimeout(()=>boot.remove(),700)};if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches){finish();return}window.addEventListener('load',()=>setTimeout(finish,950),{once:true});setTimeout(finish,2600)})();
+(function(){
+  var root=document.documentElement,screen=document.getElementById('novaBoot'),log=document.getElementById('novaBootLog'),fill=document.getElementById('novaBootFill');
+  if(!screen||!log||!fill)return;
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches,seen=false;
+  try{seen=sessionStorage.getItem('nova-booted')==='1';sessionStorage.setItem('nova-booted','1')}catch(e){}
+  if(seen||reduced)return;
+  root.classList.add('nova-booting');
+  var ok='[  <span class="ok">OK</span>  ] ',L=[
+    ['<span class="hd">NOVA OS</span> — browser workspace startup',260],
+    ['',120],
+    ['<span class="dim">[    0.000000]</span> NOVA kernel interface initializing',90],
+    ['<span class="dim">[    0.004211]</span> Runtime: browser-native session',90],
+    ['<span class="dim">[    0.118900]</span> Checking local workspace state',100],
+    [ok+'Loaded <span class="hd">NOVA core services</span>',110],
+    [ok+'Mounted <span class="hd">/workspace</span>',90],
+    [ok+'Initialized window manager',110],
+    [ok+'Started display compositor',100],
+    [ok+'Loaded <span class="hd">black / purple</span> visual system',120],
+    [ok+'Initialized theme and accent palette',100],
+    [ok+'Restored browser session',120],
+    ['         checking saved tabs ........ <span class="ok">done</span>',180],
+    [ok+'Started navigation service',100],
+    [ok+'Initialized Wisp connection manager',120],
+    ['         checking primary relay ...... <span class="ok">ready</span>',220],
+    [ok+'Loaded NOVA Gaming services',100],
+    [ok+'Registered workspace applications',110],
+    [ok+'Started notifications and system UI',100],
+    [ok+'Loaded user preferences',110],
+    ['<span class="warn">[  WAIT  ]</span> Waiting for workspace compositor ...',420],
+    [ok+'Compositor ready',130],
+    [ok+'Reached target <span class="hd">Interactive Workspace</span>',240],
+    ['',120],
+    ['Starting <span class="hd">NOVA desktop</span> ...',400],
+    ['         rendering workspace ......... <span class="ok">done</span>',180],
+    ['         mounting app surfaces ...... <span class="ok">done</span>',180],
+    ['         checking startup state ...... <span class="ok">done</span>',220],
+    ['',140],
+    ['<span class="ok">welcome to NOVA.</span>',600]
+  ];
+  var i=0,killed=false,timer=null;
+  function cleanup(){document.removeEventListener('keydown',skip);document.removeEventListener('pointerdown',skip);document.removeEventListener('touchstart',skip)}
+  function done(){if(killed)return;killed=true;if(timer)clearTimeout(timer);screen.classList.add('leave');setTimeout(function(){root.classList.remove('nova-booting');screen.remove();cleanup()},460)}
+  function skip(){done()}
+  document.addEventListener('keydown',skip);document.addEventListener('pointerdown',skip);document.addEventListener('touchstart',skip);
+  function next(){if(killed)return;if(i<L.length){log.innerHTML+=(i?'\n':'')+L[i][0];fill.style.width=Math.round((i+1)/L.length*100)+'%';log.scrollTop=log.scrollHeight;timer=setTimeout(next,L[i++][1])}else{log.innerHTML+='\n<span class="cur">_</span>';timer=setTimeout(done,700)}}
+  next();
+})();
 </script>
 </body></html>
