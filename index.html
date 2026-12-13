@@ -688,7 +688,16 @@ html.nova-booting #novaBoot{display:flex}html.nova-booting{overflow:hidden}
 @keyframes novaCursorBlink{50%{opacity:0}}
 @media(max-width:600px){#novaBoot{padding:18px 14px;font-size:11px}.nova-boot-foot{gap:10px}.nova-boot-skip{font-size:10px}}
 @media(prefers-reduced-motion:reduce){#novaBoot.leave{animation:none;opacity:0}.nova-boot-log .cur{animation:none}}
-</style></head>
+</style><style id="nova-broadcast-styles">
+#novaBroadcastMotd{position:fixed;z-index:10000;top:100px;left:50%;transform:translateX(-50%);width:min(720px,calc(100vw - 28px));display:none;align-items:center;gap:12px;padding:12px 15px;border:1px solid #a98ad655;border-radius:12px;background:rgba(30,23,39,.96);box-shadow:0 15px 45px #0008;backdrop-filter:blur(18px);color:#f3eafa;font:13px/1.45 system-ui,sans-serif}
+#novaBroadcastMotd.visible{display:flex}#novaBroadcastMotd b{flex:none;color:#c9a9e8;font:700 10px ui-monospace,monospace;letter-spacing:.12em}#novaBroadcastMotd span{overflow-wrap:anywhere}
+#novaBroadcastNotifs{position:fixed;z-index:10001;top:108px;right:16px;width:min(350px,calc(100vw - 32px));display:grid;gap:9px;pointer-events:none}
+.nova-broadcast-toast{pointer-events:auto;display:flex;gap:11px;align-items:flex-start;padding:14px;border:1px solid #b99bd655;border-radius:12px;background:rgba(32,25,42,.97);box-shadow:0 16px 45px #0009;color:#f3eafa;font:13px/1.45 system-ui,sans-serif;animation:novaToastIn .22s ease-out}
+.nova-broadcast-toast b{display:block;margin-bottom:4px;color:#d5b6f1;font-size:10px;letter-spacing:.1em}.nova-broadcast-toast span{flex:1;overflow-wrap:anywhere}.nova-broadcast-toast button{border:0;background:none;color:#b8a8c4;font-size:18px;cursor:pointer}
+@keyframes novaToastIn{from{opacity:0;transform:translateY(-7px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:560px){#novaBroadcastMotd{top:94px;font-size:12px}#novaBroadcastNotifs{top:98px;right:10px;width:calc(100vw - 20px)}}
+@media(prefers-reduced-motion:reduce){.nova-broadcast-toast{animation:none}}
+</style>\n</head>
 <body><div id="novaBoot" aria-hidden="true"><div class="nova-boot-log" id="novaBootLog"></div><div class="nova-boot-foot"><div class="nova-boot-bar"><i id="novaBootFill"></i></div><span class="nova-boot-skip">press any key to skip</span></div></div><div class="browser">
 <div class="tabs" id="tabs" role="tablist" aria-label="Browser tabs"></div>
 <div class="toolbar">
@@ -987,4 +996,30 @@ setInterval(()=>{const d=new Date();const clock=$('taskbarClock');if(clock)clock
   next();
 })();
 </script>
-</body></html>
+<script>
+/* NOVA MOTD + notification broadcaster */
+(function(){
+  var base='https://raw.githubusercontent.com/KaiDevious/NOVA-motd-notifs/refs/heads/main/';
+  var motd=document.createElement('div');motd.id='novaBroadcastMotd';motd.setAttribute('role','status');
+  var label=document.createElement('b');label.textContent='NOVA / MOTD';
+  var message=document.createElement('span');motd.appendChild(label);motd.appendChild(message);
+  var notices=document.createElement('div');notices.id='novaBroadcastNotifs';notices.setAttribute('aria-live','polite');
+  document.body.appendChild(motd);document.body.appendChild(notices);
+  var seen=null;
+  function fetchText(file){return fetch(base+file+'?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw Error('Feed unavailable');return r.text()})}
+  function refreshMotd(){fetchText('message.txt').then(function(t){t=(t||'').trim();message.textContent=t;motd.classList.toggle('visible',!!t)}).catch(function(){});}
+  function notify(text){
+    var card=document.createElement('div');card.className='nova-broadcast-toast';
+    var mark=document.createElement('b');mark.textContent='✦';
+    var body=document.createElement('span'),title=document.createElement('b'),copy=document.createElement('span');
+    title.textContent='NOVA NOTIFICATION';copy.textContent=text;body.appendChild(title);body.appendChild(copy);
+    var close=document.createElement('button');close.type='button';close.setAttribute('aria-label','Dismiss notification');close.textContent='×';
+    card.appendChild(mark);card.appendChild(body);card.appendChild(close);notices.appendChild(card);
+    var timer=setTimeout(remove,8500);function remove(){clearTimeout(timer);if(card.parentNode)card.remove()}
+    close.addEventListener('click',remove);
+  }
+  function refreshNotice(){fetchText('notify.txt').then(function(t){t=(t||'').trim();if(!t){seen='';return}if(t!==seen){seen=t;notify(t)}}).catch(function(){});}
+  refreshMotd();refreshNotice();setInterval(refreshMotd,60000);setInterval(refreshNotice,15000);
+  document.addEventListener('visibilitychange',function(){if(!document.hidden){refreshMotd();refreshNotice()}});
+})();
+</script>\n</body></html>
