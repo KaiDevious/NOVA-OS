@@ -793,6 +793,30 @@ html.nova-booting #novaBoot{display:flex}html.nova-booting{overflow:hidden}
 @keyframes nova-oobe-scan{0%{transform:translateX(-130%)}100%{transform:translateX(330%)}}
 @keyframes nova-oobe-rise{to{opacity:1;transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){#nova-update-oobe *,#nova-update-oobe *:before,#nova-update-oobe *:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}}
+
+/* NOVA first-run setup */
+#nova-first-setup{position:fixed;inset:0;z-index:100000;display:grid;place-items:center;padding:20px;background:radial-gradient(ellipse at 50% 35%,#342248 0%,#15101f 55%,#08070d 100%);color:#f8f3ff;opacity:0;visibility:hidden;transition:opacity .35s ease,visibility .35s ease;font-family:inherit}
+#nova-first-setup.visible{opacity:1;visibility:visible}
+#nova-first-setup .setup-card{width:min(590px,100%);padding:clamp(22px,5vw,38px);border:1px solid #ffffff20;border-radius:24px;background:#17121feF;box-shadow:0 28px 100px #0009;backdrop-filter:blur(24px)}
+#nova-first-setup .setup-top{display:flex;align-items:center;justify-content:space-between;gap:12px;color:#bda6d1;font-size:10px;font-weight:750;letter-spacing:.2em}
+#nova-first-setup .setup-progress{height:3px;margin:20px 0 28px;background:#ffffff16;border-radius:9px;overflow:hidden}
+#nova-first-setup .setup-progress span{display:block;width:33.333%;height:100%;background:linear-gradient(90deg,#8962c8,#d6baff);transition:width .3s ease}
+#nova-first-setup h1{margin:0 0 9px;font-size:clamp(27px,6vw,39px);letter-spacing:-.045em}
+#nova-first-setup .setup-copy{margin:0 0 25px;color:#b9adca;font-size:13px;line-height:1.65}
+#nova-first-setup .setup-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#nova-first-setup .setup-choice{min-height:72px;padding:14px;text-align:left;border:1px solid #ffffff20;border-radius:13px;background:#ffffff08;color:#f7f0ff;cursor:pointer}
+#nova-first-setup .setup-choice.selected{border-color:#b99aff;background:#9b76df24;box-shadow:0 0 0 2px #a987e522}
+#nova-first-setup .setup-choice strong{display:block;font-size:13px}
+#nova-first-setup .setup-choice small{display:block;margin-top:5px;color:#b7a9c6;font-size:11px}
+#nova-first-setup .setup-check{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:15px 0;border-top:1px solid #ffffff16;font-size:13px}
+#nova-first-setup .setup-check small{display:block;color:#a99bb8;font-size:11px;margin-top:4px}
+#nova-first-setup input[type=checkbox]{width:19px;height:19px;accent-color:#a987e5}
+#nova-first-setup .setup-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:30px}
+#nova-first-setup button.setup-primary{padding:11px 23px;border:0;border-radius:999px;background:linear-gradient(135deg,#a17be9,#6845b7);color:#fff;font-weight:750;cursor:pointer}
+#nova-first-setup button.setup-secondary{padding:10px 14px;border:1px solid #ffffff22;border-radius:999px;background:transparent;color:#d4c8df;cursor:pointer}
+#nova-first-setup button:focus-visible{outline:2px solid #d4baff;outline-offset:3px}
+@media(max-width:480px){#nova-first-setup .setup-choices{grid-template-columns:1fr}#nova-first-setup .setup-card{padding:22px}}
+@media(prefers-reduced-motion:reduce){#nova-first-setup,#nova-first-setup *{transition:none!important}}
 </style>
 </head>
 <body><div id="novaBoot" aria-hidden="true"><div class="nova-boot-log" id="novaBootLog"></div><div class="nova-boot-foot"><div class="nova-boot-bar"><i id="novaBootFill"></i></div><span class="nova-boot-skip">press any key to skip</span></div></div><div class="browser">
@@ -1164,10 +1188,10 @@ function showCommandPalette(){
  panel.addEventListener('click',e=>{if(e.target===panel)panel.remove()});
  paint();input.focus();
 }
-function showSettings(){const old=$('settingsPanel');if(old){old.remove();return}const panel=document.createElement('section');panel.id='settingsPanel';panel.className='settings-panel';panel.innerHTML='<div class="panel-head"><h2>Settings</h2><button class="iconbtn" id="closeSettings" aria-label="Close settings">×</button></div><p>NOVA is a kOS side project. Sites that block iframe embedding may need to open in Edge.</p><div class="setting-row"><span><strong>Private session</strong><small>Do not save browsing history on this device</small></span><input id="privateToggle" type="checkbox" '+(privateMode?'checked':'')+'></div><div class="setting-row"><span><strong>Appearance</strong><small>Choose the kOS appearance</small></span><select id="themeChoice"><option value="kos-dark" '+(theme==='kos-dark'?'selected':'')+'>kOS Dark</option><option value="kos-light" '+(theme==='kos-light'?'selected':'')+'>kOS Light</option><option value="kos-lamplight" '+(theme==='kos-lamplight'?'selected':'')+'>Lamplight</option><option value="kos-glass" '+(theme==='kos-glass'?'selected':'')+'>Liquid Glass</option></select></div><div class="setting-row"><span><strong>Notifications</strong><small>Show NOVA broadcast notifications</small></span><input id="notificationsToggle" type="checkbox"></div><div class="setting-row"><span><strong>Software updates</strong><small id="updateStatus">Automatically checking for NOVA updates</small></span><button class="update-check-btn" id="novaUpdateButton" type="button">✓ Check update</button></div><div class="setting-row"><span><strong>Update animation</strong><small>Replay the NOVA startup animation</small></span><button class="action-btn" id="replayUpdateOobe" type="button" style="padding:7px 12px">Preview</button></div><div class="setting-row"><span><strong>Clear saved history</strong><small>Remove NOVA&#39;s locally stored history</small></span><button class="action-btn" id="clearHistory" style="padding:7px 12px">Clear</button></div><div class="setting-row" style="display:block"><strong>Backup Wisp relay</strong><small>Used only if the primary relay cannot connect. Use a relay you trust.</small><div style="display:flex;gap:7px;margin-top:9px"><input id="wispFallbackEndpoint" type="url" value="'+(window.NOVAWisp?.fallbackEndpoint||'')+'" placeholder="wss://your-relay.example/" autocomplete="off" spellcheck="false" style="flex:1;min-width:0;padding:9px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--text)"><button class="action-btn" id="saveWispFallback" style="padding:7px 12px">Save</button></div><small id="wispFallbackStatus">The relay can see destination hostnames and connection metadata. Changes apply on the next browser start.</small></div>';$('viewport').appendChild(panel);$('closeSettings').addEventListener('click',()=>panel.remove());
+function showSettings(){const old=$('settingsPanel');if(old){old.remove();return}const panel=document.createElement('section');panel.id='settingsPanel';panel.className='settings-panel';panel.innerHTML='<div class="panel-head"><h2>Settings</h2><button class="iconbtn" id="closeSettings" aria-label="Close settings">×</button></div><p>NOVA is a kOS side project. Sites that block iframe embedding may need to open in Edge.</p><div class="setting-row"><span><strong>Private session</strong><small>Do not save browsing history on this device</small></span><input id="privateToggle" type="checkbox" '+(privateMode?'checked':'')+'></div><div class="setting-row"><span><strong>Appearance</strong><small>Choose the kOS appearance</small></span><select id="themeChoice"><option value="kos-dark" '+(theme==='kos-dark'?'selected':'')+'>kOS Dark</option><option value="kos-light" '+(theme==='kos-light'?'selected':'')+'>kOS Light</option><option value="kos-lamplight" '+(theme==='kos-lamplight'?'selected':'')+'>Lamplight</option><option value="kos-glass" '+(theme==='kos-glass'?'selected':'')+'>Liquid Glass</option></select></div><div class="setting-row"><span><strong>Notifications</strong><small>Show NOVA broadcast notifications</small></span><input id="notificationsToggle" type="checkbox"></div><div class="setting-row"><span><strong>Software updates</strong><small id="updateStatus">Automatically checking for NOVA updates</small></span><button class="update-check-btn" id="novaUpdateButton" type="button">✓ Check update</button></div><div class="setting-row"><span><strong>Update animation</strong><small>Replay the NOVA startup animation</small></span><button class="action-btn" id="replayUpdateOobe" type="button" style="padding:7px 12px">Preview</button></div><div class="setting-row"><span><strong>Setup assistant</strong><small>Run the first-time setup again</small></span><button class="action-btn" id="replayFirstSetup" type="button" style="padding:7px 12px">Open</button></div><div class="setting-row"><span><strong>Clear saved history</strong><small>Remove NOVA&#39;s locally stored history</small></span><button class="action-btn" id="clearHistory" style="padding:7px 12px">Clear</button></div><div class="setting-row" style="display:block"><strong>Backup Wisp relay</strong><small>Used only if the primary relay cannot connect. Use a relay you trust.</small><div style="display:flex;gap:7px;margin-top:9px"><input id="wispFallbackEndpoint" type="url" value="'+(window.NOVAWisp?.fallbackEndpoint||'')+'" placeholder="wss://your-relay.example/" autocomplete="off" spellcheck="false" style="flex:1;min-width:0;padding:9px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--text)"><button class="action-btn" id="saveWispFallback" style="padding:7px 12px">Save</button></div><small id="wispFallbackStatus">The relay can see destination hostnames and connection metadata. Changes apply on the next browser start.</small></div>';$('viewport').appendChild(panel);$('closeSettings').addEventListener('click',()=>panel.remove());
 const updateButton=$('novaUpdateButton'),updateStatus=$('updateStatus');
 $('replayUpdateOobe').addEventListener('click',function(){if(typeof window.showNovaUpdateOobe==='function')window.showNovaUpdateOobe();});
-const NOVA_BUILD_PARENT='b436f471cb883517fb9d5462c2dc416fa58abb7d';
+const NOVA_BUILD_PARENT='f07ecf9aa93d1cdbeac686b927fec8db9b80b062';
 let updateAvailable=false,updateCheckBusy=false;
 async function checkNOVAUpdate(){
  if(updateCheckBusy)return;updateCheckBusy=true;updateButton.disabled=true;updateButton.textContent='Checking…';
@@ -1295,6 +1319,42 @@ setInterval(()=>{const d=new Date();const clock=$('taskbarClock');if(clock)clock
   let pending=false;
   try{pending=sessionStorage.getItem('nova:update-oobe')==='1';if(pending)sessionStorage.removeItem('nova:update-oobe')}catch(e){}
   if(pending){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',show,{once:true});else show();}
+})();
+</script>
+
+<script>
+(function(){
+  const key='nova:setup-complete';
+  const themes=[['kos-dark','NOVA Dark','The signature deep-purple desktop'],['kos-light','NOVA Light','A brighter, clean workspace'],['kos-lamplight','Lamplight','Warm, softer contrast'],['kos-glass','Liquid Glass','Translucent layered surfaces']];
+  function readTheme(){try{return JSON.parse(localStorage.getItem('nova:theme'))||'kos-dark'}catch(e){return 'kos-dark'}}
+  function saveTheme(v){try{localStorage.setItem('nova:theme',JSON.stringify(v));document.documentElement.dataset.theme=v}catch(e){}}
+  function showSetup(){
+    if(document.getElementById('nova-first-setup'))return;
+    let step=0,chosenTheme=readTheme(),notify=true,privateMode=true;
+    try{notify=localStorage.getItem('nova:notifications')!=='off';privateMode=JSON.parse(localStorage.getItem('nova:privateMode'))!==false}catch(e){}
+    const overlay=document.createElement('div');overlay.id='nova-first-setup';overlay.setAttribute('role','dialog');overlay.setAttribute('aria-modal','true');overlay.setAttribute('aria-label','NOVA first-time setup');
+    overlay.innerHTML='<section class="setup-card"><div class="setup-top"><span>NOVA SETUP</span><span id="novaSetupStepLabel">01 / 03</span></div><div class="setup-progress"><span id="novaSetupProgress"></span></div><div id="novaSetupContent"></div><div class="setup-actions"><button class="setup-secondary" id="novaSetupBack" type="button">Back</button><div style="display:flex;gap:9px"><button class="setup-secondary" id="novaSetupSkip" type="button">Skip</button><button class="setup-primary" id="novaSetupNext" type="button">Continue</button></div></div></section>';
+    document.body.appendChild(overlay);
+    const content=overlay.querySelector('#novaSetupContent'),next=overlay.querySelector('#novaSetupNext'),back=overlay.querySelector('#novaSetupBack'),skip=overlay.querySelector('#novaSetupSkip');
+    function finish(){try{localStorage.setItem(key,'1')}catch(e){}overlay.classList.remove('visible');setTimeout(()=>overlay.remove(),350)}
+    function render(){
+      overlay.querySelector('#novaSetupStepLabel').textContent=String(step+1).padStart(2,'0')+' / 03';
+      overlay.querySelector('#novaSetupProgress').style.width=((step+1)/3*100)+'%';
+      back.style.visibility=step===0?'hidden':'visible';
+      if(step===0){content.innerHTML='<h1>Welcome to NOVA.</h1><p class="setup-copy">A calmer space for browsing, creating and getting things done. Let’s get your workspace ready.</p><div style="padding:18px;border:1px solid #ffffff18;border-radius:15px;background:linear-gradient(135deg,#9b76df22,#ffffff05)"><div style="font-size:22px;letter-spacing:.2em;font-weight:850">N<span style="color:#b89aff">O</span>VA</div><p style="margin:8px 0 0;color:#b9adca;font-size:12px">Your space. Your way.</p></div>';next.textContent='Get started'}
+      else if(step===1){content.innerHTML='<h1>Choose your look.</h1><p class="setup-copy">You can change this anytime in Settings.</p><div class="setup-choices">'+themes.map(t=>'<button type="button" class="setup-choice '+(chosenTheme===t[0]?'selected':'')+'" data-theme-choice="'+t[0]+'"><strong>'+t[1]+'</strong><small>'+t[2]+'</small></button>').join('')+'</div>';content.querySelectorAll('[data-theme-choice]').forEach(b=>b.addEventListener('click',()=>{chosenTheme=b.dataset.themeChoice;render()}));next.textContent='Continue'}
+      else{content.innerHTML='<h1>Make NOVA yours.</h1><p class="setup-copy">Choose a couple of preferences. You can change them later.</p><label class="setup-check"><span><strong>Notifications</strong><small>Allow NOVA announcements and alerts</small></span><input id="novaSetupNotifications" type="checkbox" '+(notify?'checked':'')+'></label><label class="setup-check"><span><strong>Private browsing</strong><small>Keep browsing history only for this session</small></span><input id="novaSetupPrivate" type="checkbox" '+(privateMode?'checked':'')+'></label>';content.querySelector('#novaSetupNotifications').addEventListener('change',e=>notify=e.target.checked);content.querySelector('#novaSetupPrivate').addEventListener('change',e=>privateMode=e.target.checked);next.textContent='Finish setup'}
+    }
+    next.addEventListener('click',()=>{if(step<2){step++;render();return}saveTheme(chosenTheme);try{localStorage.setItem('nova:notifications',notify?'on':'off');localStorage.setItem('nova:privateMode',JSON.stringify(privateMode))}catch(e){}window.dispatchEvent(new Event('nova-notifications-change'));finish()});
+    back.addEventListener('click',()=>{if(step>0){step--;render()}});
+    skip.addEventListener('click',finish);
+    render();requestAnimationFrame(()=>overlay.classList.add('visible'));
+    next.focus();
+  }
+  window.showNovaFirstSetup=showSetup;
+  document.addEventListener('click',e=>{if(e.target&&e.target.id==='replayFirstSetup')showSetup()});
+  let completed=false;try{completed=localStorage.getItem(key)==='1'}catch(e){completed=true}
+  if(!completed){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',showSetup,{once:true});else setTimeout(showSetup,500)}
 })();
 </script>
 </body></html>
