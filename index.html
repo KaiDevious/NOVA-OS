@@ -1564,7 +1564,7 @@ function showSettings(){
  $('clearHistory').addEventListener('click',()=>{if(!confirm('Clear NOVA browsing history?'))return;visited=[];try{localStorage.removeItem('nova:history')}catch{}});
  $('resetPreferences').addEventListener('click',()=>{if(!confirm('Reset optional NOVA preferences to their defaults?'))return;Object.keys(defaults).forEach(k=>{try{localStorage.removeItem('nova:pref:'+k)}catch{}});panel.remove();showSettings()});
  $('saveWispFallback').addEventListener('click',()=>{const status=$('wispFallbackStatus');try{const saved=window.NOVAWisp.setFallbackEndpoint($('wispFallbackEndpoint').value);$('wispFallbackEndpoint').value=saved;status.textContent=saved?'Backup relay saved. It will be tried only if the primary cannot connect.':'Backup relay cleared. Only the primary will be used.';status.style.color='var(--muted)'}catch(error){status.textContent=error.message;status.style.color='#e49b9b'}});
- const updateButton=$('novaUpdateButton'),updateStatus=$('updateStatus'),NOVA_BUILD_PARENT='5cb25b682292050a69fb89f15dba9019cf0ca719';
+ const updateButton=$('novaUpdateButton'),updateStatus=$('updateStatus'),NOVA_BUILD_PARENT='5d96ca191801fb2fd58e4f3fc8ab9c1934a21f89';
  let updateAvailable=false,updateCheckBusy=false;
  async function checkNOVAUpdate(){if(updateCheckBusy||!panel.isConnected)return;updateCheckBusy=true;updateButton.disabled=true;updateButton.textContent='Checking…';try{const response=await fetch('https://api.github.com/repos/KaiDevious/NOVA-OS/commits?path=index.html&per_page=1&t='+Date.now(),{cache:'no-store',headers:{'Accept':'application/vnd.github+json'}});if(!response.ok)throw Error('Update check unavailable');const commits=await response.json(),latest=commits&&commits[0];if(!latest?.parents?.[0])throw Error('Could not read version');updateAvailable=latest.parents[0].sha!==NOVA_BUILD_PARENT;updateButton.classList.toggle('ready',updateAvailable);updateButton.textContent=updateAvailable?'↻ Update':'✓ Check update';updateStatus.textContent=updateAvailable?'A newer NOVA file is available. Select Update to reload.':'NOVA is up to date.'}catch(e){updateStatus.textContent='Could not check right now. Try again.';updateButton.textContent='✓ Check update'}finally{updateCheckBusy=false;updateButton.disabled=false}}
  updateButton.addEventListener('click',async()=>{if(!updateAvailable){checkNOVAUpdate();return}try{const response=await fetch('https://api.github.com/repos/KaiDevious/NOVA-OS/commits?path=index.html&per_page=1&t='+Date.now(),{cache:'no-store',headers:{'Accept':'application/vnd.github+json'}});if(!response.ok)throw Error('Could not confirm update version');const commits=await response.json(),latest=commits&&commits[0];if(!latest?.parents?.[0]?.sha)throw Error('Could not read update version');document.cookie='Version='+encodeURIComponent(latest.parents[0].sha)+'; Path=/; Max-Age=31536000; SameSite=Lax';document.cookie='VersionStart=0; Path=/; Max-Age=31536000; SameSite=Lax';location.reload()}catch(e){updateStatus.textContent='Update could not be prepared. Check again and retry.'}});
@@ -1687,10 +1687,14 @@ setInterval(()=>{const d=new Date();const clock=$('taskbarClock');if(clock)clock
 
 <script>
 (function(){
-  const RELEASE_VERSION='5cb25b682292050a69fb89f15dba9019cf0ca719';
+  const RELEASE_VERSION='5d96ca191801fb2fd58e4f3fc8ab9c1934a21f89';
   function cookie(name){const item=document.cookie.split('; ').find(part=>part.startsWith(name+'='));return item?decodeURIComponent(item.slice(name.length+1)):''}
   function show(){
     if(document.getElementById('nova-update-oobe'))return;
+    if(document.getElementById('nova-startup-intro')){
+      document.addEventListener('nova-startup-finished',show,{once:true});
+      return;
+    }
     const overlay=document.createElement('div');overlay.id='nova-update-oobe';overlay.setAttribute('role','dialog');overlay.setAttribute('aria-modal','true');overlay.setAttribute('aria-label','NOVA updated');
     overlay.innerHTML='<div class="oobe-inner"><div class="oobe-brand" aria-label="NOVA"><span>N</span><span class="oobe-o">O</span><span>V</span><span>A</span></div><div class="oobe-line"></div><h1>Updated!</h1><p>NOVA is ready. Your space, refreshed.</p><button type="button" id="nova-update-continue">Continue</button></div>';
     document.body.appendChild(overlay);
@@ -1722,7 +1726,7 @@ setInterval(()=>{const d=new Date();const clock=$('taskbarClock');if(clock)clock
     intro.innerHTML='<div class="startup-topline"><span class="startup-mini-mark">✦</span><span>NOVA SYSTEMS</span><span class="startup-topline-state">INITIALIZING</span></div><div class="startup-stage"><div class="startup-orb"></div><div class="startup-particles">'+particles+'</div><div class="startup-icon-orbit">'+orbitIcons+'</div><div class="startup-logo"><span class="startup-letter startup-n">N</span><span class="startup-letter startup-o">O</span><span class="startup-letter startup-v">V</span><span class="startup-letter startup-a">A</span></div></div><div class="startup-caption">YOUR SPACE. YOUR WAY.</div><div class="startup-bottomline"><span>PREPARING YOUR WORKSPACE</span><span class="startup-ready">READY WHEN YOU ARE</span><i><b></b></i></div><button class="startup-skip" type="button">SKIP INTRO <span>↗</span></button>';
     document.body.appendChild(intro);
     requestAnimationFrame(()=>intro.classList.add('play'));
-    let finished=false;function finish(){if(finished)return;finished=true;intro.classList.add('fade');setTimeout(()=>{intro.remove();done()},420)}
+    let finished=false;function finish(){if(finished)return;finished=true;intro.classList.add('fade');setTimeout(()=>{intro.remove();done();window.dispatchEvent(new Event('nova-startup-finished'))},420)}
     const timer=setTimeout(finish,6200);
     intro.addEventListener('click',()=>{clearTimeout(timer);finish()},{once:true});
     const keySkip=e=>{if(e.key==='Escape'||e.key==='Enter'||e.key===' '){clearTimeout(timer);finish();document.removeEventListener('keydown',keySkip)}};
