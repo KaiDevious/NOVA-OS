@@ -774,7 +774,26 @@ html.nova-booting #novaBoot{display:flex}html.nova-booting{overflow:hidden}
 .terminal-screen{flex:1;min-height:0;overflow:auto;padding:14px 15px;white-space:pre-wrap;overflow-wrap:anywhere}
 .terminal-line{margin:0 0 5px;color:#e8e1f3}.terminal-line.terminal-muted{color:#9b87b3}.terminal-line.terminal-error{color:#ff8e9a}.terminal-line.terminal-success{color:#a7e7bd}.terminal-line.terminal-secret{color:#d9a8ff;text-shadow:0 0 12px #a65cff77}
 .terminal-input-row{flex:none;display:flex;align-items:center;gap:8px;padding:10px 14px;border-top:1px solid #ffffff18;background:#100c17}.terminal-input-row label{color:#bd9af2;white-space:nowrap}.terminal-input-row input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:#fff;font:inherit}.terminal-input-row button{border:1px solid #9b68d8;border-radius:7px;background:#7444a8;color:#fff;padding:6px 10px;font-size:10px}.terminal-foot{flex:none;padding:5px 14px;color:#77658d;background:#0c0911;font:8px system-ui,sans-serif;letter-spacing:.13em}
-.terminal-glyph{background:linear-gradient(145deg,#393047,#171020);font-family:ui-monospace,monospace}</style>
+.terminal-glyph{background:linear-gradient(145deg,#393047,#171020);font-family:ui-monospace,monospace}
+/* NOVA update OOBE */
+#nova-update-oobe{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 42%,#302044 0%,#130f1d 48%,#08070d 100%);color:#f7f1ff;opacity:0;visibility:hidden;transition:opacity .45s ease,visibility .45s ease;font-family:inherit}
+#nova-update-oobe.visible{opacity:1;visibility:visible}
+#nova-update-oobe .oobe-inner{width:min(560px,calc(100% - 40px));text-align:center}
+#nova-update-oobe .oobe-brand{font-size:clamp(32px,8vw,58px);font-weight:800;letter-spacing:.22em;margin-left:.22em;display:flex;align-items:center;justify-content:center;gap:0}
+#nova-update-oobe .oobe-o{position:relative;display:inline-grid;place-items:center;width:1em;height:1em;margin:0 .015em;color:transparent}
+#nova-update-oobe .oobe-o:before{content:"";position:absolute;inset:12%;border:4px solid #a98bff;border-radius:50%;box-shadow:0 0 18px #9b76ff88,inset 0 0 12px #9b76ff44}
+#nova-update-oobe .oobe-o:after{content:"";position:absolute;inset:12%;border:4px solid transparent;border-top-color:#fff;border-right-color:#d8c8ff;border-radius:50%;filter:drop-shadow(0 0 8px #c5a5ff);animation:nova-oobe-orbit 1.25s cubic-bezier(.5,.05,.35,1) 2}
+#nova-update-oobe .oobe-line{height:2px;width:min(300px,75%);margin:26px auto 0;background:#ffffff18;overflow:hidden;border-radius:4px}
+#nova-update-oobe .oobe-line:after{content:"";display:block;height:100%;width:40%;background:linear-gradient(90deg,transparent,#c5a5ff,#fff,transparent);animation:nova-oobe-scan 1.8s ease-in-out infinite}
+#nova-update-oobe h1{font-size:clamp(28px,6vw,42px);letter-spacing:-.04em;margin:34px 0 8px;opacity:0;transform:translateY(12px);animation:nova-oobe-rise .65s ease .85s forwards}
+#nova-update-oobe p{font-size:14px;color:#bcb0ca;margin:0;opacity:0;animation:nova-oobe-rise .65s ease 1.05s forwards}
+#nova-update-oobe button{margin-top:34px;padding:12px 30px;border:1px solid #c5a5ff66;border-radius:999px;background:linear-gradient(135deg,#9b79ec,#6844b7);color:white;font-size:14px;font-weight:700;box-shadow:0 8px 30px #8a62e944;cursor:pointer;opacity:0;transform:translateY(10px);animation:nova-oobe-rise .65s ease 1.3s forwards}
+#nova-update-oobe button:hover{filter:brightness(1.13);transform:translateY(-1px)}
+@keyframes nova-oobe-orbit{0%{transform:rotate(-150deg) scale(.75);opacity:0}35%{opacity:1}100%{transform:rotate(570deg) scale(1);opacity:1}}
+@keyframes nova-oobe-scan{0%{transform:translateX(-130%)}100%{transform:translateX(330%)}}
+@keyframes nova-oobe-rise{to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){#nova-update-oobe *,#nova-update-oobe *:before,#nova-update-oobe *:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}}
+</style>
 </head>
 <body><div id="novaBoot" aria-hidden="true"><div class="nova-boot-log" id="novaBootLog"></div><div class="nova-boot-foot"><div class="nova-boot-bar"><i id="novaBootFill"></i></div><span class="nova-boot-skip">press any key to skip</span></div></div><div class="browser">
 <div class="tabs" id="tabs" role="tablist" aria-label="Browser tabs"></div>
@@ -1147,7 +1166,7 @@ function showCommandPalette(){
 }
 function showSettings(){const old=$('settingsPanel');if(old){old.remove();return}const panel=document.createElement('section');panel.id='settingsPanel';panel.className='settings-panel';panel.innerHTML='<div class="panel-head"><h2>Settings</h2><button class="iconbtn" id="closeSettings" aria-label="Close settings">×</button></div><p>NOVA is a kOS side project. Sites that block iframe embedding may need to open in Edge.</p><div class="setting-row"><span><strong>Private session</strong><small>Do not save browsing history on this device</small></span><input id="privateToggle" type="checkbox" '+(privateMode?'checked':'')+'></div><div class="setting-row"><span><strong>Appearance</strong><small>Choose the kOS appearance</small></span><select id="themeChoice"><option value="kos-dark" '+(theme==='kos-dark'?'selected':'')+'>kOS Dark</option><option value="kos-light" '+(theme==='kos-light'?'selected':'')+'>kOS Light</option><option value="kos-lamplight" '+(theme==='kos-lamplight'?'selected':'')+'>Lamplight</option><option value="kos-glass" '+(theme==='kos-glass'?'selected':'')+'>Liquid Glass</option></select></div><div class="setting-row"><span><strong>Notifications</strong><small>Show NOVA broadcast notifications</small></span><input id="notificationsToggle" type="checkbox"></div><div class="setting-row"><span><strong>Software updates</strong><small id="updateStatus">Automatically checking for NOVA updates</small></span><button class="update-check-btn" id="novaUpdateButton" type="button">✓ Check update</button></div><div class="setting-row"><span><strong>Clear saved history</strong><small>Remove NOVA&#39;s locally stored history</small></span><button class="action-btn" id="clearHistory" style="padding:7px 12px">Clear</button></div><div class="setting-row" style="display:block"><strong>Backup Wisp relay</strong><small>Used only if the primary relay cannot connect. Use a relay you trust.</small><div style="display:flex;gap:7px;margin-top:9px"><input id="wispFallbackEndpoint" type="url" value="'+(window.NOVAWisp?.fallbackEndpoint||'')+'" placeholder="wss://your-relay.example/" autocomplete="off" spellcheck="false" style="flex:1;min-width:0;padding:9px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--text)"><button class="action-btn" id="saveWispFallback" style="padding:7px 12px">Save</button></div><small id="wispFallbackStatus">The relay can see destination hostnames and connection metadata. Changes apply on the next browser start.</small></div>';$('viewport').appendChild(panel);$('closeSettings').addEventListener('click',()=>panel.remove());
 const updateButton=$('novaUpdateButton'),updateStatus=$('updateStatus');
-const NOVA_BUILD_PARENT='08218e097cca9ff1c7a6947225fc1dfd5e02b72d';
+const NOVA_BUILD_PARENT='b436f471cb883517fb9d5462c2dc416fa58abb7d';
 let updateAvailable=false,updateCheckBusy=false;
 async function checkNOVAUpdate(){
  if(updateCheckBusy)return;updateCheckBusy=true;updateButton.disabled=true;updateButton.textContent='Checking…';
@@ -1260,4 +1279,21 @@ setInterval(()=>{const d=new Date();const clock=$('taskbarClock');if(clock)clock
 })();
 </script>
 <!-- NOVA updater test update: detection check -->
+
+<script>
+(function(){
+  let pending=false;
+  try{pending=sessionStorage.getItem('nova:update-oobe')==='1';if(pending)sessionStorage.removeItem('nova:update-oobe')}catch(e){}
+  if(!pending)return;
+  function show(){
+    if(document.getElementById('nova-update-oobe'))return;
+    const overlay=document.createElement('div');overlay.id='nova-update-oobe';overlay.setAttribute('role','dialog');overlay.setAttribute('aria-modal','true');overlay.setAttribute('aria-label','NOVA updated');
+    overlay.innerHTML='<div class="oobe-inner"><div class="oobe-brand" aria-label="NOVA"><span>N</span><span class="oobe-o">O</span><span>V</span><span>A</span></div><div class="oobe-line"></div><h1>Updated!</h1><p>NOVA is ready. Your space, refreshed.</p><button type="button" id="nova-update-continue">Continue</button></div>';
+    document.body.appendChild(overlay);
+    requestAnimationFrame(()=>overlay.classList.add('visible'));
+    document.getElementById('nova-update-continue').addEventListener('click',()=>{overlay.classList.remove('visible');setTimeout(()=>overlay.remove(),450)});
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',show,{once:true});else show();
+})();
+</script>
 </body></html>
