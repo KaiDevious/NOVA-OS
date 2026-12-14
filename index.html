@@ -940,6 +940,58 @@ html[data-reduce-motion="true"] *,html[data-reduce-motion="true"] *::before,html
 #nova-first-setup .setup-choice{transition:border-color .2s,background .2s}
 @media(prefers-reduced-motion:reduce){#nova-startup-intro,#nova-startup-intro *{animation:none!important;transition:none!important}#nova-startup-intro .startup-orb{opacity:0}#nova-startup-intro .startup-o,#nova-startup-intro .startup-n,#nova-startup-intro .startup-v,#nova-startup-intro .startup-a{opacity:1}#nova-startup-intro .startup-n{transform:translateX(-1.55em)}#nova-startup-intro .startup-v{transform:translateX(1.55em)}#nova-startup-intro .startup-a{transform:translateX(3.05em)}}
 </style>
+<style id="nova-visual-polish">
+/* NOVA visual refresh: deeper midnight palette, ambient motion, and tactile surfaces */
+:root{--bg:#080610;--surface:#120d1d;--surface2:#1b1229;--surface3:#28183b;--text:#f7f1ff;--muted:#b9a9cc;--subtle:#8d7b9f;--line:#d8bdff20;--accent:#ad7cff;--hover:#b98cff18}
+html,body,.browser{background:#080610}
+.nova-macos{isolation:isolate;background:
+ radial-gradient(ellipse at 50% 115%,#57228b52,transparent 46%),
+ radial-gradient(ellipse at 82% 18%,#8048d33d,transparent 38%),
+ radial-gradient(ellipse at 12% 28%,#33205f55,transparent 42%),
+ linear-gradient(145deg,#090611 0%,#10091c 48%,#080610 100%)!important}
+.nova-macos:after{content:"";position:absolute;z-index:0;inset:-25%;pointer-events:none;opacity:.5;background:
+ radial-gradient(ellipse at 22% 40%,#8b4de51b 0%,transparent 30%),
+ radial-gradient(ellipse at 76% 65%,#5d3cc51c 0%,transparent 34%);
+ filter:blur(35px);animation:nova-aurora-drift 24s ease-in-out infinite alternate}
+.nova-macos>*{z-index:1}
+.nova-macos .os-menubar{background:#0d0819c9;border-bottom-color:#d7b8ff20;box-shadow:0 8px 28px #0002}
+.nova-desktop-welcome{position:relative;isolation:isolate;overflow:hidden;border-color:#c7a1ff32;background:linear-gradient(145deg,#ffffff16,#b78aff08 55%,#ffffff05);box-shadow:0 30px 100px #0008,inset 0 1px #ffffff28,0 0 55px #8b4de510;backdrop-filter:blur(26px);animation:nova-card-arrive .8s cubic-bezier(.2,.8,.2,1) both}
+.nova-desktop-welcome:before{content:"";position:absolute;z-index:-1;inset:-1px;pointer-events:none;background:linear-gradient(112deg,transparent 18%,#ffffff0b 38%,#d7b8ff16 50%,transparent 68%);transform:translateX(-120%);animation:nova-card-sheen 1.8s .55s ease-out both}
+.nova-desktop-orb{position:relative;animation:nova-orb-float 5.5s ease-in-out infinite;box-shadow:0 0 24px #a36cff55,0 0 75px #8849d53d,inset 0 1px #ffffff70}
+.nova-desktop-orb:after{content:"";position:absolute;inset:-9px;border:1px solid #c9a8ff38;border-radius:25px;animation:nova-orb-ring 4s ease-out infinite}
+.nova-desktop-welcome h1{background:linear-gradient(100deg,#fff 15%,#e8d5ff 48%,#c49aff 82%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 8px 36px #a66bff18}
+.nova-widget{border-color:#c6a1ff28;background:linear-gradient(145deg,#1b102bd9,#100b1bd9);box-shadow:0 14px 38px #0005,inset 0 1px #ffffff12;transition:transform .28s ease,border-color .28s ease,background .28s ease}
+.nova-widget:nth-child(2){animation:nova-widget-arrive .65s .16s both}
+.nova-widget:hover{transform:translateY(-3px);border-color:#c39aff70;background:linear-gradient(145deg,#25153bdc,#130d20e8)}
+.nova-widget-mark{box-shadow:0 0 24px #a66aff25}
+.nova-desktop-icon{transition:transform .2s ease,background .2s ease,border-color .2s ease}
+.nova-desktop-icon:hover{transform:translateY(-3px) scale(1.035);background:#b98cff16;border-color:#c7a1ff35}
+.nova-desktop-glyph{box-shadow:0 9px 24px #0007,inset 0 1px #ffffff70,0 0 0 1px #c9a7ff12;transition:box-shadow .22s ease,filter .22s ease}
+.nova-desktop-icon:hover .nova-desktop-glyph{filter:brightness(1.13);box-shadow:0 12px 30px #0008,0 0 25px #a879ff38,inset 0 1px #ffffff80}
+.nova-dock{background:#100a1bdc;border-color:#d6baff45;box-shadow:0 18px 55px #000b,inset 0 1px #ffffff2b,0 0 35px #8e55d51a}
+.nova-dock .os-dock-app,.nova-dock .os-dock-launch{transition:transform .24s cubic-bezier(.2,.8,.2,1),box-shadow .24s ease,filter .24s ease}
+.nova-dock .os-dock-app:active,.nova-dock .os-dock-launch:active{transform:translateY(-2px) scale(.94)}
+.nova-macos .nova-window{background:linear-gradient(145deg,#171023f7,#0e0a17fa);border-color:#d4b3ff42;box-shadow:0 32px 110px #000c,0 0 0 1px #b58aff18,0 0 45px #8b4de510;backdrop-filter:blur(32px) saturate(1.25)}
+.nova-macos .nova-titlebar{background:linear-gradient(180deg,#2a1b40,#171020)}
+.nova-macos .nova-win-controls button{transition:filter .18s ease,transform .18s ease}
+.nova-macos .nova-win-controls button:hover{transform:scale(1.12)}
+.nova-settings-panel,.settings-panel{box-shadow:0 35px 110px #000c,0 0 55px #8b4de51c}
+.nova-settings-page .setting-row{transition:background .2s ease,border-color .2s ease,transform .2s ease}
+.nova-settings-page .setting-row:hover{background:#a879ff0c;border-color:#c39aff35;transform:translateX(2px)}
+button,.action-btn,.update-check-btn{transition:filter .18s ease,box-shadow .2s ease,transform .2s ease}
+button:active:not(:disabled),.action-btn:active:not(:disabled){filter:brightness(1.12);transform:scale(.975)}
+.nova-files-app,.nova-calendar-app{color:#f7f1ff}
+.nova-file-entry,.nova-calendar-events,.nova-cal-day{border-color:#d6baff20;background:linear-gradient(145deg,#ffffff0d,#ffffff05);transition:background .2s ease,border-color .2s ease,transform .2s ease}
+.nova-file-entry:hover,.nova-cal-day:hover{transform:translateY(-2px);border-color:#bd91eb75;background:#9b69c52a}
+@keyframes nova-aurora-drift{from{transform:translate3d(-2%,1%,0) rotate(-3deg) scale(.98)}to{transform:translate3d(3%,-2%,0) rotate(4deg) scale(1.05)}}
+@keyframes nova-card-arrive{from{opacity:0;transform:translateY(16px) scale(.985);filter:blur(7px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
+@keyframes nova-card-sheen{0%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+@keyframes nova-orb-float{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-7px) rotate(3deg)}}
+@keyframes nova-orb-ring{0%{transform:scale(.82);opacity:.65}80%,100%{transform:scale(1.5);opacity:0}}
+@keyframes nova-widget-arrive{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:850px){.nova-macos:after{opacity:.28}.nova-desktop-welcome{backdrop-filter:blur(18px)}}
+@media(prefers-reduced-motion:reduce){.nova-macos:after,.nova-desktop-welcome,.nova-desktop-welcome:before,.nova-desktop-orb,.nova-desktop-orb:after,.nova-widget:nth-child(2){animation:none!important}.nova-widget,.nova-desktop-icon,.nova-desktop-glyph,.nova-dock .os-dock-app,.nova-dock .os-dock-launch,.nova-settings-page .setting-row,button{transition:none!important}}
+</style>
 </head>
 <body><div id="novaBoot" aria-hidden="true"><div class="nova-boot-log" id="novaBootLog"></div><div class="nova-boot-foot"><div class="nova-boot-bar"><i id="novaBootFill"></i></div><span class="nova-boot-skip">press any key to skip</span></div></div><div class="browser">
 <div class="tabs" id="tabs" role="tablist" aria-label="Browser tabs"></div>
@@ -1458,7 +1510,7 @@ function showSettings(){
  $('clearHistory').addEventListener('click',()=>{if(!confirm('Clear NOVA browsing history?'))return;visited=[];try{localStorage.removeItem('nova:history')}catch{}});
  $('resetPreferences').addEventListener('click',()=>{if(!confirm('Reset optional NOVA preferences to their defaults?'))return;Object.keys(defaults).forEach(k=>{try{localStorage.removeItem('nova:pref:'+k)}catch{}});panel.remove();showSettings()});
  $('saveWispFallback').addEventListener('click',()=>{const status=$('wispFallbackStatus');try{const saved=window.NOVAWisp.setFallbackEndpoint($('wispFallbackEndpoint').value);$('wispFallbackEndpoint').value=saved;status.textContent=saved?'Backup relay saved. It will be tried only if the primary cannot connect.':'Backup relay cleared. Only the primary will be used.';status.style.color='var(--muted)'}catch(error){status.textContent=error.message;status.style.color='#e49b9b'}});
- const updateButton=$('novaUpdateButton'),updateStatus=$('updateStatus'),NOVA_BUILD_PARENT='5965a17173856b2f73887e16fea439421ea399b3';
+ const updateButton=$('novaUpdateButton'),updateStatus=$('updateStatus'),NOVA_BUILD_PARENT='2446f5be1551aefa87e6cd1155ac32ee0896348c';
  let updateAvailable=false,updateCheckBusy=false;
  async function checkNOVAUpdate(){if(updateCheckBusy||!panel.isConnected)return;updateCheckBusy=true;updateButton.disabled=true;updateButton.textContent='Checking…';try{const response=await fetch('https://api.github.com/repos/KaiDevious/NOVA-OS/commits?path=index.html&per_page=1&t='+Date.now(),{cache:'no-store',headers:{'Accept':'application/vnd.github+json'}});if(!response.ok)throw Error('Update check unavailable');const commits=await response.json(),latest=commits&&commits[0];if(!latest?.parents?.[0])throw Error('Could not read version');updateAvailable=latest.parents[0].sha!==NOVA_BUILD_PARENT;updateButton.classList.toggle('ready',updateAvailable);updateButton.textContent=updateAvailable?'↻ Update':'✓ Check update';updateStatus.textContent=updateAvailable?'A newer NOVA file is available. Select Update to reload.':'NOVA is up to date.'}catch(e){updateStatus.textContent='Could not check right now. Try again.';updateButton.textContent='✓ Check update'}finally{updateCheckBusy=false;updateButton.disabled=false}}
  updateButton.addEventListener('click',async()=>{if(!updateAvailable){checkNOVAUpdate();return}try{const response=await fetch('https://api.github.com/repos/KaiDevious/NOVA-OS/commits?path=index.html&per_page=1&t='+Date.now(),{cache:'no-store',headers:{'Accept':'application/vnd.github+json'}});if(!response.ok)throw Error('Could not confirm update version');const commits=await response.json(),latest=commits&&commits[0];if(!latest?.parents?.[0]?.sha)throw Error('Could not read update version');document.cookie='Version='+encodeURIComponent(latest.parents[0].sha)+'; Path=/; Max-Age=31536000; SameSite=Lax';document.cookie='VersionStart=0; Path=/; Max-Age=31536000; SameSite=Lax';location.reload()}catch(e){updateStatus.textContent='Update could not be prepared. Check again and retry.'}});
@@ -1581,7 +1633,7 @@ setInterval(()=>{const d=new Date();const clock=$('taskbarClock');if(clock)clock
 
 <script>
 (function(){
-  const RELEASE_VERSION='5965a17173856b2f73887e16fea439421ea399b3';
+  const RELEASE_VERSION='2446f5be1551aefa87e6cd1155ac32ee0896348c';
   function cookie(name){const item=document.cookie.split('; ').find(part=>part.startsWith(name+'='));return item?decodeURIComponent(item.slice(name.length+1)):''}
   function show(){
     if(document.getElementById('nova-update-oobe'))return;
