@@ -757,6 +757,13 @@ html.nova-booting #novaBoot{display:flex}html.nova-booting{overflow:hidden}
 #startMenu{background:#171020f2;border-color:#ffffff35;border-radius:17px;backdrop-filter:blur(28px)}
 @media(max-width:850px){.nova-macos .os-workspace{grid-template-columns:90px minmax(0,1fr);padding:17px 12px}.nova-desktop-side{display:none}.nova-desktop-welcome{padding:26px 20px}.nova-desktop-icons{grid-template-columns:1fr;grid-auto-rows:76px}.nova-desktop-glyph{width:40px;height:40px}}
 @media(max-width:560px){.nova-macos .os-menubar{padding:0 9px}.nova-macos .os-menu-action,.nova-macos .os-status-icon,.nova-macos .os-battery,.nova-macos .desktop-top-date{display:none}.nova-macos .os-workspace{inset:34px 0 68px;display:block;padding:10px}.nova-desktop-icons{display:none}.nova-desktop-center{height:100%}.nova-desktop-welcome{padding:24px 16px}.nova-dock{gap:4px;padding:6px}.nova-dock .os-dock-app,.nova-dock .os-dock-launch{width:37px;height:38px;font-size:18px}.nova-macos .os-dock-wrap{bottom:8px}}
+
+.nova-macos .nova-titlebar{position:relative}
+.nova-macos .nova-win-controls button{flex:none}
+.nova-macos .nova-win-controls button:nth-child(1){background:#ff6058}
+.nova-macos .nova-win-controls button:nth-child(2){background:#ffbd2e}
+.nova-macos .nova-win-controls button:nth-child(3){background:#28c840}
+.nova-start-mark{display:grid;place-items:center;width:25px;height:25px;border-radius:8px;background:linear-gradient(145deg,#a879ff,#6332aa);color:#fff;font-size:15px;box-shadow:0 2px 12px #9b5cff55}
 </style>
 </head>
 <body><div id="novaBoot" aria-hidden="true"><div class="nova-boot-log" id="novaBootLog"></div><div class="nova-boot-foot"><div class="nova-boot-bar"><i id="novaBootFill"></i></div><span class="nova-boot-skip">press any key to skip</span></div></div><div class="browser">
@@ -839,7 +846,7 @@ function openApp(id){
  const layer=$('windowLayer')||(()=>{const x=document.createElement('div');x.id='windowLayer';$('viewport').appendChild(x);return x})();
  const win=document.createElement('section');win.className='nova-window focused';win.dataset.app=id;win.style.zIndex=++windowZ;
  const offset=(windowCount++%6)*22;win.style.left='calc(50% + '+offset+'px)';win.style.top='calc(50% + '+offset+'px)';win.style.transform='translate(-50%,-50%)';
- win.innerHTML='<header class="nova-titlebar"><span class="nova-win-icon">'+app.icon+'</span><span class="nova-title">'+app.name+'</span><div class="nova-win-controls"><button data-win="min" title="Minimize">—</button><button data-win="max" title="Maximize">□</button><button class="close" data-win="close" title="Close">×</button></div></header><div class="nova-window-body">'+appBody(app)+'</div>';
+ win.innerHTML='<header class="nova-titlebar"><span class="nova-win-icon">'+app.icon+'</span><span class="nova-title">'+app.name+'</span><div class="nova-win-controls"><button class="close" data-win="close" title="Close" aria-label="Close">×</button><button data-win="min" title="Minimize" aria-label="Minimize">—</button><button data-win="max" title="Zoom" aria-label="Zoom">□</button></div></header><div class="nova-window-body">'+appBody(app)+'</div>';
  layer.appendChild(win);focusWindow(win);win.querySelectorAll('[data-fullscreen]').forEach(b=>b.addEventListener('click',()=>{const f=b.closest('.nova-window').querySelector('iframe');if(f&&f.requestFullscreen)f.requestFullscreen().catch(()=>{});else if(f&&f.webkitRequestFullscreen)f.webkitRequestFullscreen()}));win.querySelectorAll('[data-dismiss-status]').forEach(b=>b.addEventListener('click',()=>{const st=b.closest('[data-wisp-status]');if(st)st.hidden=true}));
  win.addEventListener('pointerdown',()=>focusWindow(win));
  win.querySelectorAll('[data-win]').forEach(b=>b.addEventListener('click',()=>{
@@ -986,6 +993,11 @@ $('viewport').innerHTML=t.url?'<div class="main-wisp-view"><div class="main-wisp
 </div></div></section>`
 ;
 if(t.url){$('openWebsite').addEventListener('click',()=>window.open(t.url,'_blank','noopener,noreferrer'));const mainFrame=$('frame'),mainStatus=$('mainWispStatus');$('dismissMainWispStatus').addEventListener('click',()=>{mainStatus.hidden=true;});$('mainFullscreen').addEventListener('click',()=>{if(mainFrame.requestFullscreen)mainFrame.requestFullscreen().catch(()=>{});else if(mainFrame.webkitRequestFullscreen)mainFrame.webkitRequestFullscreen();});if(window.NOVAWisp&&mainFrame){window.NOVAWisp.attach(mainFrame,t.url,mainStatus).catch(err=>{if(mainStatus){const msg=mainStatus.querySelector('.wisp-status-message');if(msg)msg.textContent='Wisp error: '+err.message;else mainStatus.textContent='Wisp error: '+err.message}})}else if(mainStatus){const msg=mainStatus.querySelector('.wisp-status-message');if(msg)msg.textContent='NOVA Wisp runtime is unavailable. Refresh NOVA and try again.';else mainStatus.textContent='NOVA Wisp runtime is unavailable. Refresh NOVA and try again.'}}if(!t.url){paintDesktopRecent();const d=new Date();$('novaWidgetDay').textContent=d.toLocaleDateString(undefined,{day:'numeric'});$('novaWidgetDate').textContent=d.toLocaleDateString(undefined,{weekday:'long',month:'long',year:'numeric'});$('greeting').textContent=d.getHours()<12?'Good morning.':d.getHours()<18?'Good afternoon.':'Good evening.';$('date').textContent=d.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});$('topDate').textContent=d.toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});$('taskbarClock').textContent=d.toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'});$('homeForm').addEventListener('submit',e=>{e.preventDefault();const query=$('homeQuery').value.trim();if(query)go(query)});$('viewport').querySelectorAll('[data-quick]').forEach(b=>b.addEventListener('click',()=>go(quick[+b.dataset.quick][2])));$('viewport').querySelectorAll('[data-app]').forEach(b=>b.addEventListener('click',()=>openApp(b.dataset.app)));$('taskbarHome').addEventListener('click',toggleStartMenu);$('desktopSettings').addEventListener('click',()=>showSettings());$('dockHome').addEventListener('click',()=>addTab());
+$('osFileMenu').addEventListener('click',()=>addTab());
+$('osEditMenu').addEventListener('click',showCommandPalette);
+$('osViewMenu').addEventListener('click',showHistory);
+$('osWindowMenu').addEventListener('click',()=>{const wins=[...document.querySelectorAll('.nova-window')];if(wins.length)focusWindow(wins[wins.length-1]);else toggleStartMenu()});
+$('osHelpMenu').addEventListener('click',()=>alert('NOVA is a browser-based desktop environment with apps, windows, and a built-in browser.'));
 }
 $('bookmarks').innerHTML=bookmarks.length?bookmarks.map((b,i)=>'<button class="bookmark" data-mark="'+i+'">'+esc(b.title)+'</button>').join(''):'<span class="bookmark-empty">Bookmarks for this session appear here</span>';
 $('bookmarks').querySelectorAll('[data-mark]').forEach(b=>b.addEventListener('click',()=>go(bookmarks[+b.dataset.mark].url)));
