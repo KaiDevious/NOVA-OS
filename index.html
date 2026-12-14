@@ -914,14 +914,19 @@ html[data-reduce-motion="true"] *,html[data-reduce-motion="true"] *::before,html
 #nova-startup-intro .startup-orb{position:absolute;width:82px;height:82px;border-radius:50%;opacity:0;background:radial-gradient(circle at 34% 28%,#fff 0%,#e4d5ff 8%,#a987ff 24%,#6534bd 52%,#20103e 75%,#090611 100%);box-shadow:0 0 24px #a77aff,0 0 75px #8b4fff99,0 0 150px #6e36c966;animation:nova-orb-form 1.35s cubic-bezier(.18,.75,.25,1) .25s forwards,nova-orb-collapse .55s ease-in 1.45s forwards}
 #nova-startup-intro .startup-particles{position:absolute;inset:0;display:grid;place-items:center}
 #nova-startup-intro .startup-particles i{position:absolute;width:7px;height:7px;border-radius:50%;background:#d9c4ff;box-shadow:0 0 14px 4px #9b6cff;opacity:0;animation:nova-orb-burst 1s ease-out 1.35s both;animation-delay:calc(1.35s + var(--delay))}
+#nova-startup-intro .startup-icon-orbit{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
+#nova-startup-intro .startup-app-icon{position:absolute;width:62px;height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:1px solid #d9c0ff55;border-radius:13px;background:linear-gradient(145deg,#302047ed,#130d20ed);box-shadow:0 8px 28px #0008,0 0 22px #9c68ff55,inset 0 1px #ffffff38;opacity:0;animation:nova-icon-return 1.75s cubic-bezier(.18,.75,.2,1) calc(1.25s + var(--icon-delay)) both}
+#nova-startup-intro .startup-app-icon b{font-size:21px;line-height:1;color:#f2e7ff;text-shadow:0 0 12px #b78aff}
+#nova-startup-intro .startup-app-icon small{font-size:7px;letter-spacing:.02em;color:#d0bce8}
 #nova-startup-intro .startup-logo{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:clamp(64px,15vw,112px);font-weight:850;letter-spacing:.025em}
 #nova-startup-intro .startup-letter{position:absolute;opacity:0;text-shadow:0 0 26px #9e79ff99}
-#nova-startup-intro .startup-o{color:#f3eaff;opacity:0;transform:scale(.2);animation:nova-o-form .8s cubic-bezier(.2,.8,.2,1) 2.15s forwards}
+#nova-startup-intro .startup-o{color:#f3eaff;opacity:0;transform:scale(.2);animation:nova-o-form .8s cubic-bezier(.2,.8,.2,1) 3.35s forwards}
 #nova-startup-intro .startup-n,#nova-startup-intro .startup-v,#nova-startup-intro .startup-a{color:#fff}
-#nova-startup-intro .startup-n{animation:nova-letter-n .75s cubic-bezier(.15,.8,.2,1) 2.75s forwards}
-#nova-startup-intro .startup-v{animation:nova-letter-v .75s cubic-bezier(.15,.8,.2,1) 2.85s forwards}
-#nova-startup-intro .startup-a{animation:nova-letter-a .75s cubic-bezier(.15,.8,.2,1) 2.95s forwards}
-#nova-startup-intro .startup-caption{position:absolute;top:calc(50% + 130px);width:100%;text-align:center;font-size:10px;letter-spacing:.38em;color:#bba9d7;opacity:0;animation:nova-caption-in .6s ease 3.3s forwards}
+#nova-startup-intro .startup-n{animation:nova-letter-n .75s cubic-bezier(.15,.8,.2,1) 3.95s forwards}
+#nova-startup-intro .startup-v{animation:nova-letter-v .75s cubic-bezier(.15,.8,.2,1) 4.05s forwards}
+#nova-startup-intro .startup-a{animation:nova-letter-a .75s cubic-bezier(.15,.8,.2,1) 4.15s forwards}
+#nova-startup-intro .startup-caption{position:absolute;top:calc(50% + 130px);width:100%;text-align:center;font-size:10px;letter-spacing:.38em;color:#bba9d7;opacity:0;animation:nova-caption-in .6s ease 4.55s forwards}
+@keyframes nova-icon-return{0%{opacity:0;transform:translate(0,0) scale(.12) rotate(0)}12%{opacity:1;transform:translate(0,0) scale(.62) rotate(-8deg)}48%{opacity:1;transform:translate(var(--dx),var(--dy)) scale(1) rotate(0)}65%{opacity:1;transform:translate(var(--dx),var(--dy)) scale(1) rotate(0)}88%{opacity:1;transform:translate(0,0) scale(.58) rotate(8deg)}100%{opacity:0;transform:translate(0,0) scale(.08) rotate(0)}}
 @keyframes nova-orb-form{0%{opacity:0;transform:scale(.12)}25%{opacity:1;transform:scale(1.12)}65%{transform:scale(1)}100%{opacity:1;transform:scale(1)}}
 @keyframes nova-orb-collapse{to{opacity:0;transform:scale(1.7);filter:blur(18px)}}
 @keyframes nova-orb-burst{0%{opacity:1;transform:translate(0,0) scale(1.3)}75%{opacity:.9}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.08)}}
@@ -1510,7 +1515,7 @@ function showSettings(){
  $('clearHistory').addEventListener('click',()=>{if(!confirm('Clear NOVA browsing history?'))return;visited=[];try{localStorage.removeItem('nova:history')}catch{}});
  $('resetPreferences').addEventListener('click',()=>{if(!confirm('Reset optional NOVA preferences to their defaults?'))return;Object.keys(defaults).forEach(k=>{try{localStorage.removeItem('nova:pref:'+k)}catch{}});panel.remove();showSettings()});
  $('saveWispFallback').addEventListener('click',()=>{const status=$('wispFallbackStatus');try{const saved=window.NOVAWisp.setFallbackEndpoint($('wispFallbackEndpoint').value);$('wispFallbackEndpoint').value=saved;status.textContent=saved?'Backup relay saved. It will be tried only if the primary cannot connect.':'Backup relay cleared. Only the primary will be used.';status.style.color='var(--muted)'}catch(error){status.textContent=error.message;status.style.color='#e49b9b'}});
- const updateButton=$('novaUpdateButton'),updateStatus=$('updateStatus'),NOVA_BUILD_PARENT='2446f5be1551aefa87e6cd1155ac32ee0896348c';
+ const updateButton=$('novaUpdateButton'),updateStatus=$('updateStatus'),NOVA_BUILD_PARENT='71abc9d8286bfd7648b7db17b7304a63190eaab9';
  let updateAvailable=false,updateCheckBusy=false;
  async function checkNOVAUpdate(){if(updateCheckBusy||!panel.isConnected)return;updateCheckBusy=true;updateButton.disabled=true;updateButton.textContent='Checking…';try{const response=await fetch('https://api.github.com/repos/KaiDevious/NOVA-OS/commits?path=index.html&per_page=1&t='+Date.now(),{cache:'no-store',headers:{'Accept':'application/vnd.github+json'}});if(!response.ok)throw Error('Update check unavailable');const commits=await response.json(),latest=commits&&commits[0];if(!latest?.parents?.[0])throw Error('Could not read version');updateAvailable=latest.parents[0].sha!==NOVA_BUILD_PARENT;updateButton.classList.toggle('ready',updateAvailable);updateButton.textContent=updateAvailable?'↻ Update':'✓ Check update';updateStatus.textContent=updateAvailable?'A newer NOVA file is available. Select Update to reload.':'NOVA is up to date.'}catch(e){updateStatus.textContent='Could not check right now. Try again.';updateButton.textContent='✓ Check update'}finally{updateCheckBusy=false;updateButton.disabled=false}}
  updateButton.addEventListener('click',async()=>{if(!updateAvailable){checkNOVAUpdate();return}try{const response=await fetch('https://api.github.com/repos/KaiDevious/NOVA-OS/commits?path=index.html&per_page=1&t='+Date.now(),{cache:'no-store',headers:{'Accept':'application/vnd.github+json'}});if(!response.ok)throw Error('Could not confirm update version');const commits=await response.json(),latest=commits&&commits[0];if(!latest?.parents?.[0]?.sha)throw Error('Could not read update version');document.cookie='Version='+encodeURIComponent(latest.parents[0].sha)+'; Path=/; Max-Age=31536000; SameSite=Lax';document.cookie='VersionStart=0; Path=/; Max-Age=31536000; SameSite=Lax';location.reload()}catch(e){updateStatus.textContent='Update could not be prepared. Check again and retry.'}});
@@ -1633,7 +1638,7 @@ setInterval(()=>{const d=new Date();const clock=$('taskbarClock');if(clock)clock
 
 <script>
 (function(){
-  const RELEASE_VERSION='2446f5be1551aefa87e6cd1155ac32ee0896348c';
+  const RELEASE_VERSION='71abc9d8286bfd7648b7db17b7304a63190eaab9';
   function cookie(name){const item=document.cookie.split('; ').find(part=>part.startsWith(name+'='));return item?decodeURIComponent(item.slice(name.length+1)):''}
   function show(){
     if(document.getElementById('nova-update-oobe'))return;
@@ -1663,11 +1668,13 @@ setInterval(()=>{const d=new Date();const clock=$('taskbarClock');if(clock)clock
     if(reduced){done();return}
     const intro=document.createElement('div');intro.id='nova-startup-intro';intro.setAttribute('aria-label','NOVA startup animation');
     const particles=Array.from({length:22},(_,i)=>{const angle=(Math.PI*2*i)/22,dist=75+(i%4)*15;return '<i style="--dx:'+Math.cos(angle)*dist+'px;--dy:'+Math.sin(angle)*dist+'px;--delay:'+(i%5)*.025+'s"></i>'}).join('');
-    intro.innerHTML='<div class="startup-stage"><div class="startup-orb"></div><div class="startup-particles">'+particles+'</div><div class="startup-logo"><span class="startup-letter startup-n">N</span><span class="startup-letter startup-o">O</span><span class="startup-letter startup-v">V</span><span class="startup-letter startup-a">A</span></div></div><div class="startup-caption">YOUR SPACE. YOUR WAY.</div>';
+    const appIcons=[['◉','Browser'],['▣','Gaming'],['▤','Files'],['✎','Notes'],['▦','Calendar'],['⌗','Calculator'],['>_','Terminal'],['♫','Music']];
+    const orbitIcons=appIcons.map((item,i)=>{const angle=(-Math.PI/2)+(Math.PI*2*i/appIcons.length),dist=112+(i%2)*22;return '<span class="startup-app-icon" aria-hidden="true" style="--dx:'+Math.cos(angle)*dist+'px;--dy:'+Math.sin(angle)*dist+'px;--icon-delay:'+(i*.075)+'s"><b>'+item[0]+'</b><small>'+item[1]+'</small></span>'}).join('');
+    intro.innerHTML='<div class="startup-stage"><div class="startup-orb"></div><div class="startup-particles">'+particles+'</div><div class="startup-icon-orbit">'+orbitIcons+'</div><div class="startup-logo"><span class="startup-letter startup-n">N</span><span class="startup-letter startup-o">O</span><span class="startup-letter startup-v">V</span><span class="startup-letter startup-a">A</span></div></div><div class="startup-caption">YOUR SPACE. YOUR WAY.</div>';
     document.body.appendChild(intro);
     requestAnimationFrame(()=>intro.classList.add('play'));
     let finished=false;function finish(){if(finished)return;finished=true;intro.classList.add('fade');setTimeout(()=>{intro.remove();done()},420)}
-    const timer=setTimeout(finish,3900);
+    const timer=setTimeout(finish,5600);
     intro.addEventListener('click',()=>{clearTimeout(timer);finish()},{once:true});
     const keySkip=e=>{if(e.key==='Escape'||e.key==='Enter'||e.key===' '){clearTimeout(timer);finish();document.removeEventListener('keydown',keySkip)}};
     document.addEventListener('keydown',keySkip);
