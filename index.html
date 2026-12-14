@@ -948,7 +948,7 @@ function openApp(id){
  if(id==='terminal'){
   const screen=win.querySelector('#terminalScreen'),form=win.querySelector('#terminalForm'),input=win.querySelector('#terminalInput');
   const fs=readStore('terminalFiles',{"/":{"type":"dir"},"/readme.txt":{type:"file",data:"Welcome to NOVA Terminal. This is a virtual file system."},"/home":{"type":"dir"},"/home/nova":{"type":"dir"},"/home/nova/welcome.txt":{type:"file",data:"Hello, NOVA explorer. Try the hidden commands."},"/home/nova/notes.txt":{type:"file",data:"Your terminal files live only in this browser."}});
-  let cwd='/home/nova',history=[],historyIndex=0;
+  let cwd='/home/nova',history=readStore('terminalHistory',[]),historyIndex=0;
   const pathOf=p=>{if(!p)return cwd;let raw=p.startsWith('/')?p:cwd+'/'+p,parts=[];raw.split('/').forEach(x=>{if(!x||x==='.')return;if(x==='..')parts.pop();else parts.push(x)});return '/'+parts.join('/')};
   const print=(text,kind='')=>{const line=document.createElement('div');line.className='terminal-line'+(kind?' '+kind:'');line.textContent=String(text);screen.appendChild(line);screen.scrollTop=screen.scrollHeight};
   const prompt=()=>cwd.replace('/home/nova','~')+'$ ';
@@ -992,7 +992,7 @@ function openApp(id){
     case 'neofetch':case 'sysinfo':print('      ✦ NOVA\n   ─────────────\n OS: NOVA BrowserOS 1.0\n Host: Browser sandbox\n Shell: nova-sh 1.0\n Theme: Black / Purple\n Apps: '+appCatalog.length+' registered\n Storage: Local browser storage\n Device access: None');break;
     case 'apps':print(appCatalog.map(a=>a.icon+' '+a.name+' ['+a.id+']').join('\n'));break;
     case 'open':if(!p)print('Usage: open <app-id>','terminal-error');else{const a=appCatalog.find(x=>x.id===p||x.name.toLowerCase()===args.join(' ').toLowerCase());if(a){print('Launching '+a.name+'…','terminal-success');openApp(a.id)}else print('App not found. Run apps.','terminal-error')}break;
-    case 'close':{const w=document.querySelector('.nova-window.focused');if(w&&w!==win){w.remove();print('Closed focused app window','terminal-success')}else print('No other focused app window');break}
+    case 'close':{const target=args[0],w=target?document.querySelector('.nova-window[data-app="'+CSS.escape(target)+'"]'):document.querySelectorAll('.nova-window:not([data-app="terminal"])');const chosen=target?w:(w.length?w[w.length-1]:null);if(chosen){chosen.remove();print('Closed '+(target||'most recent app window'),'terminal-success')}else print('No matching app window');break}
     case 'theme':case 'themes':print('Available themes: kos-dark, kos-light, kos-lamplight, kos-glass');break;
     case 'get':print('theme = '+theme+'\nprivateMode = '+privateMode);break;
     case 'set':if(args[0]==='theme'&&['kos-dark','kos-light','kos-lamplight','kos-glass'].includes(args[1])){theme=args[1];applyTheme();print('Theme set to '+theme,'terminal-success')}else print('Usage: set theme <kos-dark|kos-light|kos-lamplight|kos-glass>','terminal-error');break;
