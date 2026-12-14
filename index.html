@@ -764,7 +764,16 @@ html.nova-booting #novaBoot{display:flex}html.nova-booting{overflow:hidden}
 .nova-macos .nova-win-controls button:nth-child(2){background:#ffbd2e}
 .nova-macos .nova-win-controls button:nth-child(3){background:#28c840}
 .nova-start-mark{display:grid;place-items:center;width:25px;height:25px;border-radius:8px;background:linear-gradient(145deg,#a879ff,#6332aa);color:#fff;font-size:15px;box-shadow:0 2px 12px #9b5cff55}
-</style>
+
+/* NOVA Terminal */
+.nova-terminal{height:100%;min-height:300px;display:flex;flex-direction:column;margin:-17px;background:#08070d;color:#e8e1f3;font:12px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace}
+.terminal-toolbar{height:36px;flex:none;display:flex;align-items:center;justify-content:center;position:relative;border-bottom:1px solid #ffffff18;background:#171020;color:#cdbbe2;font:10px system-ui,sans-serif}
+.terminal-lights{position:absolute;left:12px;display:flex;gap:6px}.terminal-lights i{width:9px;height:9px;border-radius:50%;background:#ff6058}.terminal-lights i:nth-child(2){background:#ffbd2e}.terminal-lights i:nth-child(3){background:#28c840}
+.terminal-toolbar button{position:absolute;right:10px;border:1px solid #ffffff25;border-radius:6px;background:#ffffff0c;color:#d9c8ea;padding:4px 8px;font-size:10px}
+.terminal-screen{flex:1;min-height:0;overflow:auto;padding:14px 15px;white-space:pre-wrap;overflow-wrap:anywhere}
+.terminal-line{margin:0 0 5px;color:#e8e1f3}.terminal-line.terminal-muted{color:#9b87b3}.terminal-line.terminal-error{color:#ff8e9a}.terminal-line.terminal-success{color:#a7e7bd}.terminal-line.terminal-secret{color:#d9a8ff;text-shadow:0 0 12px #a65cff77}
+.terminal-input-row{flex:none;display:flex;align-items:center;gap:8px;padding:10px 14px;border-top:1px solid #ffffff18;background:#100c17}.terminal-input-row label{color:#bd9af2;white-space:nowrap}.terminal-input-row input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:#fff;font:inherit}.terminal-input-row button{border:1px solid #9b68d8;border-radius:7px;background:#7444a8;color:#fff;padding:6px 10px;font-size:10px}.terminal-foot{flex:none;padding:5px 14px;color:#77658d;background:#0c0911;font:8px system-ui,sans-serif;letter-spacing:.13em}
+.terminal-glyph{background:linear-gradient(145deg,#393047,#171020);font-family:ui-monospace,monospace}</style>
 </head>
 <body><div id="novaBoot" aria-hidden="true"><div class="nova-boot-log" id="novaBootLog"></div><div class="nova-boot-foot"><div class="nova-boot-bar"><i id="novaBootFill"></i></div><span class="nova-boot-skip">press any key to skip</span></div></div><div class="browser">
 <div class="tabs" id="tabs" role="tablist" aria-label="Browser tabs"></div>
@@ -819,6 +828,7 @@ const appCatalog=[
  {id:'files',name:'Files',icon:'📁',kind:'files'},
  {id:'notes',name:'Notes',icon:'📝',kind:'notes'},
  {id:'calculator',name:'Calculator',icon:'🧮',kind:'calculator'},
+ {id:'terminal',name:'Terminal',icon:'⌘',kind:'terminal'},
  {id:'calendar',name:'Calendar',icon:'📅',kind:'calendar'},
  {id:'settings',name:'Settings',icon:'⚙',kind:'settings'},
  {id:'fern',name:'Fern',icon:'❧',kind:'web',url:'https://kaidevious.github.io/NOVA-OS/fern.html'},
@@ -830,6 +840,7 @@ const appCatalog=[
 let windowZ=20,windowCount=0;
 function appBody(app){
  if(app.kind==='gaming')return '<div class="nova-game-hub"><section class="nova-game-hero"><div class="nova-game-kicker">NOVA ARCADE</div><h2>Play something.</h2><p>A small collection of games, built into NOVA. Your scores stay in this session.</p></section><div id="novaGameLibrary" class="nova-game-cards"><button class="nova-game-card" data-game="2048"><i>🔢</i><b>2048</b><small>Slide, merge, and reach 2048</small></button><button class="nova-game-card" data-game="ttt"><i>⭕</i><b>Tic-Tac-Toe</b><small>Classic Xs and Os against a friend</small></button><button class="nova-game-card" data-game="memory"><i>🧠</i><b>Memory Match</b><small>Find all matching pairs</small></button><button class="nova-game-card" data-game="rps"><i>✊</i><b>Rock Paper Scissors</b><small>Challenge the computer</small></button><button class="nova-game-card" data-game="guess"><i>🔍</i><b>Number Guess</b><small>Find the hidden number</small></button><button class="nova-game-card" data-game="hangman"><i>🔤</i><b>Hangman</b><small>Guess the secret word</small></button><button class="nova-game-card" data-game="lights"><i>💡</i><b>Lights Out</b><small>Turn every light off</small></button><button class="nova-game-card" data-game="reaction"><i>⚡</i><b>Reaction Test</b><small>Test your response time</small></button><button class="nova-game-card" data-game="simon"><i>🎵</i><b>Simon Says</b><small>Repeat the growing pattern</small></button><button class="nova-game-card" data-game="mines"><i>💣</i><b>Minesweeper</b><small>Clear the board safely</small></button><button class="nova-game-card" data-game="snake"><i>🐍</i><b>Snake</b><small>Eat, grow, and avoid yourself</small></button><button class="nova-game-card" data-game="mole"><i>🔨</i><b>Whack-a-Mole</b><small>Hit as many as you can</small></button></div><div id="novaGameStage" style="margin-top:14px"><p class="nova-game-muted">Choose a game to start playing.</p></div></div>';
+ if(app.kind==='terminal')return '<div class="nova-terminal"><div class="terminal-toolbar"><span class="terminal-lights"><i></i><i></i><i></i></span><span>nova@desktop — Terminal</span><button type="button" id="terminalClear">Clear</button></div><div class="terminal-screen" id="terminalScreen" role="log" aria-live="polite"><div class="terminal-line terminal-muted">NOVA Terminal 1.0 · Browser sandbox</div><div class="terminal-line">Type <b>help</b> to see 70+ commands. Try <b>secrets</b> to find hidden surprises.</div></div><form class="terminal-input-row" id="terminalForm"><label for="terminalInput">nova@desktop:~$</label><input id="terminalInput" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Terminal command"><button type="submit">Run</button></form><div class="terminal-foot">SIMULATED SHELL · LOCAL VIRTUAL FILES · NO DEVICE ACCESS</div></div>';
  if(app.kind==='files')return '<h2 class="nova-app-heading">Home</h2><p class="nova-app-sub">Your NOVA workspace</p><div class="nova-app-grid">'+[['Desktop','🖥'],['Documents','📄'],['Downloads','⬇'],['Pictures','🖼'],['Music','♫'],['Apps','▦']].map(x=>'<div class="nova-app-tile"><i>'+x[1]+'</i>'+x[0]+'</div>').join('')+'</div><p class="nova-app-sub" style="margin-top:18px">This is kOS local app space. It does not have access to your device files from a normal webpage.</p>';
  if(app.kind==='notes')return '<h2 class="nova-app-heading">Notes</h2><p class="nova-app-sub">Saved locally in this browser on this device.</p><textarea class="nova-notes" id="novaNotes" placeholder="Write something…"></textarea><div style="font-size:10px;color:#9eacc2;margin-top:7px" id="notesSaved">Saved automatically</div>';
  if(app.kind==='calculator')return '<div class="nova-calc"><output id="calcOutput">0</output>'+['7','8','9','÷','4','5','6','×','1','2','3','−','C','0','.','+','='].map(x=>'<button data-calc="'+x+'">'+x+'</button>').join('')+'</div>';
@@ -933,6 +944,97 @@ function openApp(id){
   }
   library.addEventListener('click',e=>{const g=e.target.closest('[data-game]')?.dataset.game;if(g==='2048')start2048();else if(g==='ttt')startTTT();else if(g)startExtra(g)});
  }
+
+ if(id==='terminal'){
+  const screen=win.querySelector('#terminalScreen'),form=win.querySelector('#terminalForm'),input=win.querySelector('#terminalInput');
+  const fs=readStore('terminalFiles',{"/":{"type":"dir"},"/readme.txt":{type:"file",data:"Welcome to NOVA Terminal. This is a virtual file system."},"/home":{"type":"dir"},"/home/nova":{"type":"dir"},"/home/nova/welcome.txt":{type:"file",data:"Hello, NOVA explorer. Try the hidden commands."},"/home/nova/notes.txt":{type:"file",data:"Your terminal files live only in this browser."}});
+  let cwd='/home/nova',history=[],historyIndex=0;
+  const pathOf=p=>{if(!p)return cwd;let raw=p.startsWith('/')?p:cwd+'/'+p,parts=[];raw.split('/').forEach(x=>{if(!x||x==='.')return;if(x==='..')parts.pop();else parts.push(x)});return '/'+parts.join('/')};
+  const print=(text,kind='')=>{const line=document.createElement('div');line.className='terminal-line'+(kind?' '+kind:'');line.textContent=String(text);screen.appendChild(line);screen.scrollTop=screen.scrollHeight};
+  const prompt=()=>cwd.replace('/home/nova','~')+'$ ';
+  const files=()=>Object.keys(fs).sort();
+  const helpNames=['help','clear','cls','echo','pwd','ls','dir','cd','cat','touch','mkdir','write','append','rm','mv','cp','tree','find','grep','head','tail','wc','stat','file','date','time','whoami','hostname','uname','uptime','ver','neofetch','sysinfo','apps','open','close','theme','themes','get','set','env','history','man','which','whereis','calc','random','coin','dice','uuid','ping','curl','ip','netstat','ps','top','df','free','reboot','shutdown','logout','sudo','su','chmod','nano','vim','about','motd','fortune','matrix','konami','secret','secrets','easteregg','root','hack','banner','colors','weather','calendar','exit','reset'];
+  const helpText=helpNames.join('  ');
+  const secrets=['matrix','konami','secret','secrets','easteregg','sudo','hack','root','fortune'];
+  const run=(raw)=>{
+   const trimmed=raw.trim();if(!trimmed)return;
+   print('nova@desktop:'+prompt()+trimmed,'terminal-muted');
+   history.push(trimmed);historyIndex=history.length;writeStore('terminalHistory',history.slice(-100));
+   const split=trimmed.match(/(?:[^\s"]+|"[^"]*")+/g)||[],cmd=(split.shift()||'').toLowerCase(),args=split.map(x=>x.replace(/^"|"$/g,'')),arg=args.join(' '),p=args[0];
+   const exists=x=>Object.prototype.hasOwnProperty.call(fs,x);
+   const requireFile=x=>{const q=pathOf(x);if(!exists(q)){print('No such file or directory: '+x,'terminal-error');return null}return q};
+   const listDir=x=>{const base=pathOf(x||'.').replace(/\/$/,'')||'/',prefix=base==='/'?'/':base+'/';return files().filter(f=>f!==base&&f.startsWith(prefix)&&!f.slice(prefix.length).includes('/')).map(f=>f.slice(prefix.length)+(fs[f].type==='dir'?'/':''))};
+   switch(cmd){
+    case 'help':print('NOVA TERMINAL COMMANDS (built-in sandbox)\n'+helpText);print('Tip: use man <command> for help. Hidden commands: '+secrets.join(', '));break;
+    case 'clear':case 'cls':screen.innerHTML='';break;
+    case 'echo':print(arg);break;
+    case 'pwd':print(cwd);break;
+    case 'ls':case 'dir':print(listDir(p).join('   ')||'(empty directory)');break;
+    case 'cd':{const q=pathOf(p||'/home/nova');if(exists(q)&&fs[q].type==='dir')cwd=q;else print('Not a directory: '+(p||''),'terminal-error');break}
+    case 'cat':{const q=requireFile(p);if(q&&fs[q].type==='file')print(fs[q].data);else if(q)print('Is a directory: '+p,'terminal-error');break}
+    case 'touch':case 'nano':case 'vim':{const q=pathOf(p||'untitled.txt');if(!exists(q))fs[q]={type:'file',data:''};writeStore('terminalFiles',fs);print('Ready: '+q+' (use write or append to edit)','terminal-success');break}
+    case 'mkdir':{const q=pathOf(p||'');if(!p)print('Usage: mkdir <name>','terminal-error');else if(exists(q))print('Already exists: '+q,'terminal-error');else{fs[q]={type:'dir'};writeStore('terminalFiles',fs);print('Created '+q,'terminal-success')}break}
+    case 'write':case 'append':{const q=pathOf(p||'');if(!p)print('Usage: '+cmd+' <file> <text>','terminal-error');else{if(!exists(q))fs[q]={type:'file',data:''};if(fs[q].type!=='file')print('Not a file','terminal-error');else{fs[q].data=cmd==='append'?fs[q].data+args.slice(1).join(' '):args.slice(1).join(' ');writeStore('terminalFiles',fs);print('Saved '+q,'terminal-success')}}break}
+    case 'rm':{const q=pathOf(p||'');if(!p)print('Usage: rm <virtual-file>','terminal-error');else if(!exists(q))print('Not found: '+q,'terminal-error');else if(q==='/')print('Cannot remove virtual root','terminal-error');else{Object.keys(fs).filter(f=>f===q||f.startsWith(q+'/')).forEach(f=>delete fs[f]);writeStore('terminalFiles',fs);print('Removed virtual path '+q,'terminal-success')}break}
+    case 'mv':case 'cp':{const a=pathOf(p||''),b=pathOf(args[1]||'');if(!p||!args[1]||!exists(a))print('Usage: '+cmd+' <source> <destination>','terminal-error');else{fs[b]=cmd==='cp'?JSON.parse(JSON.stringify(fs[a])):fs[a];if(cmd==='mv')delete fs[a];writeStore('terminalFiles',fs);print(cmd+' complete: '+b,'terminal-success')}break}
+    case 'tree':print('/\n'+files().map(f=>'  '+f).join('\n'));break;
+    case 'find':{const q=(p||'').toLowerCase();print(files().filter(f=>f.toLowerCase().includes(q||'.')).join('\n')||'No matches');break}
+    case 'grep':{const q=requireFile(args[1]);if(q&&fs[q].type==='file')print(fs[q].data.split('\n').filter(l=>l.includes(p||'')).join('\n')||'No matching lines');break}
+    case 'head':case 'tail':case 'wc':{const q=requireFile(p);if(q&&fs[q].type==='file'){const lines=fs[q].data.split('\n');print(cmd==='head'?lines.slice(0,10).join('\n'):cmd==='tail'?lines.slice(-10).join('\n'):lines.length+' lines · '+fs[q].data.length+' characters')}break}
+    case 'stat':case 'file':{const q=requireFile(p);if(q)print(q+' · '+fs[q].type+(fs[q].type==='file'?' · '+fs[q].data.length+' bytes':''));break}
+    case 'date':print(new Date().toString());break;
+    case 'time':print(new Date().toLocaleTimeString());break;
+    case 'whoami':print('nova');break;
+    case 'hostname':print('nova-desktop');break;
+    case 'uname':print('NOVA BrowserOS 1.0.0 WebRuntime x86_64 (simulated)');break;
+    case 'uptime':print('Session uptime: '+Math.floor(performance.now()/1000)+' seconds');break;
+    case 'ver':case 'about':print('NOVA OS · Browser Desktop 1.0.0\nA kOS side project. Terminal runtime: sandboxed JavaScript.');break;
+    case 'neofetch':case 'sysinfo':print('      ✦ NOVA\n   ─────────────\n OS: NOVA BrowserOS 1.0\n Host: Browser sandbox\n Shell: nova-sh 1.0\n Theme: Black / Purple\n Apps: '+appCatalog.length+' registered\n Storage: Local browser storage\n Device access: None');break;
+    case 'apps':print(appCatalog.map(a=>a.icon+' '+a.name+' ['+a.id+']').join('\n'));break;
+    case 'open':if(!p)print('Usage: open <app-id>','terminal-error');else{const a=appCatalog.find(x=>x.id===p||x.name.toLowerCase()===args.join(' ').toLowerCase());if(a){print('Launching '+a.name+'…','terminal-success');openApp(a.id)}else print('App not found. Run apps.','terminal-error')}break;
+    case 'close':{const w=document.querySelector('.nova-window.focused');if(w&&w!==win){w.remove();print('Closed focused app window','terminal-success')}else print('No other focused app window');break}
+    case 'theme':case 'themes':print('Available themes: kos-dark, kos-light, kos-lamplight, kos-glass');break;
+    case 'get':print('theme = '+theme+'\nprivateMode = '+privateMode);break;
+    case 'set':if(args[0]==='theme'&&['kos-dark','kos-light','kos-lamplight','kos-glass'].includes(args[1])){theme=args[1];applyTheme();print('Theme set to '+theme,'terminal-success')}else print('Usage: set theme <kos-dark|kos-light|kos-lamplight|kos-glass>','terminal-error');break;
+    case 'env':print('SHELL=nova-sh\nHOME=/home/nova\nUSER=nova\nTERM=nova-256color\nNOVA_SANDBOX=1');break;
+    case 'history':print(history.map((h,i)=>(i+1)+'  '+h).join('\n')||'No history');break;
+    case 'man':print(p?('Manual: '+p+'\n'+(helpNames.includes(p)?'Built-in NOVA sandbox command. Run '+p+' --help for usage where supported.':'No manual entry.')):'Usage: man <command>');break;
+    case 'which':case 'whereis':print(helpNames.includes(p)?'/nova/bin/'+p:'Command not found: '+p);break;
+    case 'calc':{const ex=arg;if(!/^[0-9+*/().% -]+$/.test(ex))print('Only basic arithmetic is supported.','terminal-error');else try{const v=Function('"use strict";return ('+ex+')')();print(Number.isFinite(v)?String(v):'Invalid result')}catch(e){print('Invalid expression','terminal-error')}break}
+    case 'random':print(String(Math.floor(Math.random()*1000000)));break;
+    case 'coin':print(Math.random()<.5?'Heads':'Tails');break;
+    case 'dice':print('🎲 '+(Math.floor(Math.random()*6)+1));break;
+    case 'uuid':print(crypto.randomUUID?crypto.randomUUID():'nova-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2));break;
+    case 'ping':print('Pinging NOVA local runtime…\nReply: sandbox online · 0 ms (simulated)');break;
+    case 'curl':print('Network access is disabled in the terminal sandbox. Use NOVA Browser for websites.');break;
+    case 'ip':case 'netstat':print('Network details are hidden by the browser sandbox.');break;
+    case 'ps':case 'top':print('PID   PROCESS\n001   nova-desktop\n002   nova-window-manager\n003   nova-terminal\n004   nova-browser (on demand)');break;
+    case 'df':case 'free':print('Virtual storage: browser-managed · quota controlled by your browser.');break;
+    case 'reboot':print('Restarting NOVA workspace…','terminal-success');setTimeout(()=>{screen.innerHTML='';print('NOVA terminal session restarted.','terminal-success')},500);break;
+    case 'shutdown':case 'logout':print('Shutdown is simulated only. Close this terminal window to exit.');break;
+    case 'sudo':case 'su':print('Permission denied: elevated system access is not available in NOVA.','terminal-error');break;
+    case 'chmod':print('Permissions are not implemented in the virtual file system.');break;
+    case 'motd':print('Welcome to NOVA. Your space, your way.');break;
+    case 'fortune':print(['The best interface is the one that gets out of your way.','Somewhere, a pixel is perfectly aligned.','Keep exploring. The next idea is one command away.','A quiet system can still do extraordinary things.'][Math.floor(Math.random()*4)],'terminal-secret');break;
+    case 'matrix':print('Wake up, NOVA user…','terminal-secret');print('01001110 01001111 01010110 01000001','terminal-secret');print('The purple rabbit has been found.','terminal-secret');break;
+    case 'konami':print('↑ ↑ ↓ ↓ ← → ← → B A · Cheat code accepted. You found the arcade ghost.','terminal-secret');break;
+    case 'secret':case 'secrets':case 'easteregg':print('✦ HIDDEN NOVA FILES ✦\nTry: matrix, konami, fortune, sudo, hack, root, banner, colors\nThere may be more than one secret…','terminal-secret');break;
+    case 'hack':print('ACCESSING NOVA MAINFRAME…\n[██████████] 100%\nJust kidding. This is a harmless terminal animation.','terminal-secret');break;
+    case 'root':print('Nice try. NOVA has no root account. Try the secrets command.','terminal-secret');break;
+    case 'banner':print('███╗   ██╗ ██████╗ ██╗   ██╗ █████╗\n████╗  ██║██╔═══██╗██║   ██║██╔══██╗\n██╔██╗ ██║██║   ██║██║   ██║███████║\n██║╚██╗██║██║   ██║╚██╗ ██╔╝██╔══██║\n██║ ╚████║╚██████╔╝ ╚████╔╝ ██║  ██║\n╚═╝  ╚═══╝ ╚═════╝   ╚═══╝  ╚═╝  ╚═╝','terminal-secret');break;
+    case 'colors':print('NOVA palette: #08060d · #24133f · #9c5cff · #d8baff');break;
+    case 'weather':print('Weather is not connected. Open a weather site in NOVA Browser.');break;
+    case 'calendar':print(new Date().toLocaleDateString(undefined,{dateStyle:'full'}));break;
+    case 'exit':print('Use the red window control to close Terminal.');break;
+    case 'reset':print('Virtual files restored only after clearing terminal storage in browser settings.');break;
+    default:print('Command not found: '+cmd+'. Type help.','terminal-error');
+   }
+  };
+  form.addEventListener('submit',e=>{e.preventDefault();run(input.value);input.value='';});
+  input.addEventListener('keydown',e=>{if(e.key==='ArrowUp'){input.value=history[--historyIndex]||'';e.preventDefault()}else if(e.key==='ArrowDown'){input.value=history[++historyIndex]||'';e.preventDefault()}else if(e.key==='Tab'){e.preventDefault();const q=input.value.trim();const match=helpNames.find(x=>x.startsWith(q));if(match)input.value=match}});
+  win.querySelector('#terminalClear').addEventListener('click',()=>{screen.innerHTML=''});
+  input.focus();
+ }
  if(id==='notes'){const area=win.querySelector('#novaNotes');area.value=readStore('notes','');area.addEventListener('input',()=>{writeStore('notes',area.value);win.querySelector('#notesSaved').textContent='Saved just now'})}
  if(id==='calculator'){let expr='';const out=win.querySelector('#calcOutput');win.querySelectorAll('[data-calc]').forEach(b=>b.addEventListener('click',()=>{const v=b.dataset.calc;if(v==='C')expr='';else if(v==='='){try{if(!/^[0-9+*/.() -]+$/.test(expr))throw 0;expr=String(Function('return ('+expr+')')())}catch{expr='Error'}}else expr+=({'÷':'/','×':'*','−':'-'}[v]||v);out.textContent=expr||'0'}))}
  if(id==='browser'){win.querySelector('#novaBrowserForm').addEventListener('submit',e=>{e.preventDefault();const q=win.querySelector('#novaBrowserAddress').value.trim();const url=normalize(q);if(!url)return;win.querySelector('#novaBrowserResult').innerHTML='<div class="nova-frame-actions" style="justify-content:flex-end;margin-bottom:8px"><button class="nova-fullscreen" data-fullscreen type="button">⛶ Full screen</button><button class="nova-primary" data-open-edge>Open in Edge ↗</button></div><div data-wisp-status style="display:flex;align-items:center;gap:8px;font-size:11px;color:#9eacc2;margin:5px 0"><span class="wisp-status-message" style="flex:1">Connecting…</span><button class="main-wisp-dismiss" data-dismiss-status type="button" aria-label="Close Wisp message" title="Close message">× Close</button></div><iframe class="nova-app-frame" src="about:blank" title="Embedded webpage" loading="eager" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; clipboard-write; fullscreen" allowfullscreen></iframe>';const frameEl=win.querySelector('#novaBrowserResult iframe');window.NOVAWisp.attach(frameEl,url,win.querySelector('#novaBrowserResult [data-wisp-status]')).catch(err=>{win.querySelector('#novaBrowserResult [data-wisp-status] .wisp-status-message').textContent='Wisp error: '+err.message});win.querySelector('[data-open-edge]').addEventListener('click',()=>window.open(url,'_blank','noopener,noreferrer'))});win.querySelectorAll('[data-launch-web]').forEach(b=>b.addEventListener('click',()=>openApp(b.dataset.launchWeb)))}
@@ -973,6 +1075,7 @@ $('viewport').innerHTML=t.url?'<div class="main-wisp-view"><div class="main-wisp
   <button class="nova-desktop-icon" data-app="notes"><span class="nova-desktop-glyph notes-glyph">📝</span><span>Notes</span></button>
   <button class="nova-desktop-icon" data-app="calendar"><span class="nova-desktop-glyph calendar-glyph">▦</span><span>Calendar</span></button>
   <button class="nova-desktop-icon" data-app="calculator"><span class="nova-desktop-glyph calc-glyph">＋</span><span>Calculator</span></button>
+  <button class="nova-desktop-icon" data-app="terminal"><span class="nova-desktop-glyph terminal-glyph">⌘</span><span>Terminal</span></button>
  </div>
  <section class="nova-desktop-center">
   <div class="nova-desktop-welcome"><div class="nova-desktop-orb">✦</div><span class="desktop-eyebrow">YOUR DESKTOP</span><h1 id="greeting">Good day.</h1><p id="date">Welcome back to NOVA.</p><form class="desktop-search os-search" id="homeForm"><span class="desktop-search-icon">⌕</span><input id="homeQuery" placeholder="Search the web or enter an address" autocomplete="off" spellcheck="false"><kbd>ENTER ↵</kbd></form></div>
@@ -988,6 +1091,7 @@ $('viewport').innerHTML=t.url?'<div class="main-wisp-view"><div class="main-wisp
  <button class="os-dock-app" data-app="notes" title="Notes">📝</button>
  <button class="os-dock-app" data-app="calendar" title="Calendar">📅</button>
  <button class="os-dock-app" data-app="calculator" title="Calculator">🧮</button>
+ <button class="os-dock-app" data-app="terminal" title="Terminal">⌘</button>
  <span class="os-dock-divider"></span>
  <button class="os-dock-app" id="desktopSettings" title="System Settings">⚙</button>
 </div></div></section>`
