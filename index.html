@@ -823,7 +823,7 @@ html.nova-booting #novaBoot{display:flex}html.nova-booting{overflow:hidden}
 #nova-startup-intro.play{opacity:1}
 #nova-startup-intro.fade{opacity:0}
 #nova-startup-intro .startup-stage{position:relative;width:min(460px,90vw);height:220px;display:grid;place-items:center}
-#nova-startup-intro .startup-orb{position:absolute;width:82px;height:82px;border-radius:50%;opacity:0;background:radial-gradient(circle at 34% 28%,#fff 0%,#e4d5ff 8%,#a987ff 24%,#6534bd 52%,#20103e 75%,#090611 100%);box-shadow:0 0 24px #a77aff,0 0 75px #8b4fff99,0 0 150px #6e36c966;animation:nova-orb-form 1.35s cubic-bezier(.18,.75,.25,1) .25s forwards}
+#nova-startup-intro .startup-orb{position:absolute;width:82px;height:82px;border-radius:50%;opacity:0;background:radial-gradient(circle at 34% 28%,#fff 0%,#e4d5ff 8%,#a987ff 24%,#6534bd 52%,#20103e 75%,#090611 100%);box-shadow:0 0 24px #a77aff,0 0 75px #8b4fff99,0 0 150px #6e36c966;animation:nova-orb-form 1.35s cubic-bezier(.18,.75,.25,1) .25s forwards,nova-orb-collapse .55s ease-in 1.45s forwards}
 #nova-startup-intro .startup-particles{position:absolute;inset:0;display:grid;place-items:center}
 #nova-startup-intro .startup-particles i{position:absolute;width:7px;height:7px;border-radius:50%;background:#d9c4ff;box-shadow:0 0 14px 4px #9b6cff;opacity:0;animation:nova-orb-burst 1s ease-out 1.35s both;animation-delay:calc(1.35s + var(--delay))}
 #nova-startup-intro .startup-logo{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:clamp(64px,15vw,112px);font-weight:850;letter-spacing:.025em}
@@ -835,6 +835,7 @@ html.nova-booting #novaBoot{display:flex}html.nova-booting{overflow:hidden}
 #nova-startup-intro .startup-a{animation:nova-letter-a .75s cubic-bezier(.15,.8,.2,1) 2.95s forwards}
 #nova-startup-intro .startup-caption{position:absolute;top:calc(50% + 130px);width:100%;text-align:center;font-size:10px;letter-spacing:.38em;color:#bba9d7;opacity:0;animation:nova-caption-in .6s ease 3.3s forwards}
 @keyframes nova-orb-form{0%{opacity:0;transform:scale(.12)}25%{opacity:1;transform:scale(1.12)}65%{transform:scale(1)}100%{opacity:1;transform:scale(1)}}
+@keyframes nova-orb-collapse{to{opacity:0;transform:scale(1.7);filter:blur(18px)}}
 @keyframes nova-orb-burst{0%{opacity:1;transform:translate(0,0) scale(1.3)}75%{opacity:.9}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.08)}}
 @keyframes nova-o-form{0%{opacity:0;transform:scale(.2) rotate(-100deg);text-shadow:0 0 60px #fff}70%{opacity:1;transform:scale(1.18) rotate(10deg)}100%{opacity:1;transform:scale(1) rotate(0)}}
 @keyframes nova-letter-n{0%{opacity:0;transform:translateX(0) scale(.25)}65%{opacity:1}100%{opacity:1;transform:translateX(-1.55em) scale(1)}}
@@ -1365,6 +1366,7 @@ setInterval(()=>{const d=new Date();const clock=$('taskbarClock');if(clock)clock
   function read(key,fallback){try{return JSON.parse(localStorage.getItem('nova:'+key))??fallback}catch(e){return fallback}}
   function saveTheme(v){try{localStorage.setItem('nova:theme',JSON.stringify(v));document.documentElement.dataset.theme=v}catch(e){}}
   function applyAccent(v){try{localStorage.setItem('nova:accent',JSON.stringify(v))}catch(e){}document.documentElement.style.setProperty('--accent',v);document.documentElement.dataset.novaAccent=accents.find(a=>a[0]===v)?.[1].toLowerCase()||'violet'}
+  applyAccent(read('accent','#a78bfa'));document.documentElement.dataset.novaDensity=read('density','comfortable');
   function showStartup(done){
     const reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if(reduced){done();return}
