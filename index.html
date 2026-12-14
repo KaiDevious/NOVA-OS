@@ -697,7 +697,8 @@ html.nova-booting #novaBoot{display:flex}html.nova-booting{overflow:hidden}
 @keyframes novaToastIn{from{opacity:0;transform:translateY(-7px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:560px){#novaBroadcastMotd{top:94px;font-size:12px}#novaBroadcastNotifs{top:98px;right:10px;width:calc(100vw - 20px)}}
 @media(prefers-reduced-motion:reduce){.nova-broadcast-toast{animation:none}}
-</style>\n</head>
+</style>
+</head>
 <body><div id="novaBoot" aria-hidden="true"><div class="nova-boot-log" id="novaBootLog"></div><div class="nova-boot-foot"><div class="nova-boot-bar"><i id="novaBootFill"></i></div><span class="nova-boot-skip">press any key to skip</span></div></div><div class="browser">
 <div class="tabs" id="tabs" role="tablist" aria-label="Browser tabs"></div>
 <div class="toolbar">
@@ -1025,4 +1026,5 @@ setInterval(()=>{const d=new Date();const clock=$('taskbarClock');if(clock)clock
   refreshMotd();refreshNotice();setInterval(refreshMotd,60000);setInterval(refreshNotice,15000);
   document.addEventListener('visibilitychange',function(){if(!document.hidden){refreshMotd();refreshNotice()}});
 })();
-</script>\n</body></html>
+</script>
+</body></html>
