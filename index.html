@@ -697,6 +697,66 @@ html.nova-booting #novaBoot{display:flex}html.nova-booting{overflow:hidden}
 @keyframes novaToastIn{from{opacity:0;transform:translateY(-7px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:560px){#novaBroadcastMotd{top:94px;font-size:12px}#novaBroadcastNotifs{top:98px;right:10px;width:calc(100vw - 20px)}}
 @media(prefers-reduced-motion:reduce){.nova-broadcast-toast{animation:none}}
+
+/* NOVA macOS-inspired desktop shell */
+.nova-macos{height:100%;min-height:520px;padding:0!important;overflow:hidden;background:
+ radial-gradient(ellipse at 74% 22%,#9c5cff35,transparent 34%),
+ radial-gradient(ellipse at 20% 85%,#57268d55,transparent 42%),
+ radial-gradient(ellipse at 48% 48%,#24133f 0%,#100b1d 52%,#08060d 100%)!important}
+.nova-macos:before{opacity:.12!important;background-image:radial-gradient(#d8baff 0.7px,transparent .7px)!important;background-size:22px 22px!important}
+.nova-macos .os-menubar{height:34px;padding:0 15px;background:#130d20b8;border:0;border-bottom:1px solid #ffffff1c;backdrop-filter:blur(28px);-webkit-backdrop-filter:blur(28px)}
+.nova-macos .os-menu-left,.nova-macos .os-menu-right{gap:14px}
+.nova-macos .os-logo{width:23px;height:23px;border-radius:7px;background:linear-gradient(145deg,#a879ff,#6332aa);color:white;font-size:15px;box-shadow:0 2px 12px #9b5cff66}
+.nova-macos .os-appname{font-size:12px;font-weight:750;letter-spacing:.02em;color:#fff;margin-right:3px}
+.nova-macos .os-menu-action{border:0;background:transparent;padding:4px 3px;color:#d9cce9;cursor:pointer}
+.nova-macos .os-menu-action:hover{color:white}
+.nova-macos .os-menu-right{gap:11px;color:#eee5f7}
+.nova-macos .os-status-icon{font-size:15px;color:#e8dcf5}
+.nova-macos .os-battery{width:18px;height:9px;border:1px solid #e5d8f2;border-radius:3px;position:relative;display:inline-block}
+.nova-macos .os-battery:after{content:"";position:absolute;right:-3px;top:2px;width:2px;height:4px;background:#e5d8f2;border-radius:0 2px 2px 0}
+.nova-macos .os-battery i{display:block;width:72%;height:100%;background:#b99aff}
+.nova-macos .os-clock{font-size:11px;font-weight:650;color:#fff;font-variant-numeric:tabular-nums}
+.nova-macos .desktop-top-date{font-size:11px;color:#d8cce5}
+.nova-macos .os-workspace{position:absolute;inset:34px 0 78px;display:grid;grid-template-columns:104px minmax(0,1fr) 190px;gap:18px;padding:24px 22px 12px}
+.nova-desktop-icons{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:88px;align-content:start;gap:4px}
+.nova-desktop-icon{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:6px;padding:7px 2px;border:1px solid transparent;border-radius:9px;background:transparent;color:#fff;font-size:10px;text-shadow:0 1px 5px #000b;cursor:pointer;min-width:0}
+.nova-desktop-icon:hover,.nova-desktop-icon:focus-visible{background:#ffffff20;border-color:#ffffff20}
+.nova-desktop-glyph{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:23px;color:#fff;border:1px solid #ffffff44;box-shadow:0 8px 22px #0005,inset 0 1px #ffffff50}
+.browser-glyph{background:linear-gradient(145deg,#8b75ff,#3e61b9)}.game-glyph{background:linear-gradient(145deg,#a15bdb,#5d2b91)}.files-glyph{background:linear-gradient(145deg,#e2bd75,#9b6c35)}.notes-glyph{background:linear-gradient(145deg,#f4df9a,#b58a45)}.calendar-glyph{background:linear-gradient(145deg,#fff,#e8e1ef);color:#d95d70}.calc-glyph{background:linear-gradient(145deg,#59566b,#262332)}
+.nova-desktop-center{display:flex;align-items:center;justify-content:center;min-width:0}
+.nova-desktop-welcome{width:min(560px,100%);padding:34px 36px;text-align:center;border:1px solid #ffffff20;border-radius:24px;background:linear-gradient(145deg,#ffffff16,#ffffff08);box-shadow:0 28px 90px #0005,inset 0 1px #ffffff24}
+.nova-desktop-orb{width:62px;height:62px;display:grid;place-items:center;margin:0 auto 17px;border:1px solid #d9c0ff66;border-radius:20px;background:radial-gradient(circle at 35% 25%,#d7c0ff,#8b52d2 48%,#43206f);box-shadow:0 0 55px #9b5cff55;color:#fff;font-size:29px}
+.nova-desktop-welcome .desktop-eyebrow{font-size:9px;letter-spacing:.2em;color:#c7a9fa}
+.nova-desktop-welcome h1{margin:8px 0;font-size:clamp(28px,4vw,43px);letter-spacing:-.055em;color:#fff}
+.nova-desktop-welcome p{color:#c3b5d5;font-size:12px;margin-bottom:22px}
+.nova-desktop-welcome .os-search{max-width:440px;margin:0 auto;height:47px}
+.nova-desktop-side{display:flex;flex-direction:column;gap:11px;align-self:start}
+.nova-widget{padding:15px;border:1px solid #ffffff20;border-radius:15px;background:#160f25b8;box-shadow:0 12px 35px #0004;backdrop-filter:blur(18px)}
+.nova-widget-label{display:block;color:#bda1e6;font-size:8px;font-weight:800;letter-spacing:.15em}
+.nova-widget-mark{display:grid;place-items:center;width:34px;height:34px;margin:13px 0 10px;border-radius:11px;background:#9b5cff28;color:#d7bdff;font-size:20px}
+.nova-widget strong{display:block;color:#f5efff;font-size:11px}.nova-widget small{display:block;margin-top:5px;color:#a99ab9;font-size:9px;line-height:1.45}
+.nova-date-widget strong{font-size:25px;letter-spacing:-.05em;margin-top:9px}
+.nova-dock{gap:8px;padding:8px 11px 9px;border:1px solid #ffffff38;border-radius:20px;background:#171020c9;box-shadow:0 16px 48px #0009,inset 0 1px #ffffff22;backdrop-filter:blur(28px);-webkit-backdrop-filter:blur(28px)}
+.nova-dock .os-dock-app,.nova-dock .os-dock-launch{width:46px;height:46px;border-radius:14px;font-size:22px;background:linear-gradient(145deg,#ffffff20,#ffffff08);border:1px solid #ffffff24;box-shadow:0 5px 15px #0004}
+.nova-dock .os-dock-app:hover,.nova-dock .os-dock-launch:hover{transform:translateY(-9px) scale(1.12);background:linear-gradient(145deg,#a879ff88,#54258b88);box-shadow:0 10px 28px #0008,0 0 22px #9b5cff55}
+.nova-dock .os-dock-launch{background:linear-gradient(145deg,#a879ff,#6532ad)}
+.nova-macos .os-dock-wrap{bottom:11px}
+.nova-macos .nova-window{border-radius:13px;background:#130e1df7;border-color:#ffffff40;box-shadow:0 30px 100px #000b,0 0 0 1px #b58aff18}
+.nova-macos .nova-titlebar{height:42px;background:linear-gradient(180deg,#261a37,#171020);border-bottom:1px solid #ffffff18;padding-left:12px;cursor:grab}
+.nova-macos .nova-titlebar .nova-win-icon{display:none}
+.nova-macos .nova-title{margin-left:66px;text-align:center;font-size:11px;color:#e9ddf7}
+.nova-macos .nova-win-controls{position:absolute;left:12px;top:0;gap:7px}
+.nova-macos .nova-win-controls button{width:12px;height:12px;min-width:12px;padding:0;border-radius:50%;font-size:0;border:1px solid #0004;background:#6e6578;position:relative}
+.nova-macos .nova-win-controls button:nth-child(1){background:#ff6058}
+.nova-macos .nova-win-controls button:nth-child(2){background:#ffbd2e}
+.nova-macos .nova-win-controls button:nth-child(3){background:#28c840}
+.nova-macos .nova-win-controls button:hover{filter:brightness(1.16)}
+.nova-macos .nova-win-controls button:after{content:"";position:absolute;inset:0;display:grid;place-items:center;color:#341b1b;font-size:9px;font-weight:900;opacity:0}
+.nova-macos .nova-win-controls button:hover:after{opacity:1}
+.nova-macos .nova-win-controls button:nth-child(1):after{content:"×"}.nova-macos .nova-win-controls button:nth-child(2):after{content:"−"}.nova-macos .nova-win-controls button:nth-child(3):after{content:"+"}
+#startMenu{background:#171020f2;border-color:#ffffff35;border-radius:17px;backdrop-filter:blur(28px)}
+@media(max-width:850px){.nova-macos .os-workspace{grid-template-columns:90px minmax(0,1fr);padding:17px 12px}.nova-desktop-side{display:none}.nova-desktop-welcome{padding:26px 20px}.nova-desktop-icons{grid-template-columns:1fr;grid-auto-rows:76px}.nova-desktop-glyph{width:40px;height:40px}}
+@media(max-width:560px){.nova-macos .os-menubar{padding:0 9px}.nova-macos .os-menu-action,.nova-macos .os-status-icon,.nova-macos .os-battery,.nova-macos .desktop-top-date{display:none}.nova-macos .os-workspace{inset:34px 0 68px;display:block;padding:10px}.nova-desktop-icons{display:none}.nova-desktop-center{height:100%}.nova-desktop-welcome{padding:24px 16px}.nova-dock{gap:4px;padding:6px}.nova-dock .os-dock-app,.nova-dock .os-dock-launch{width:37px;height:38px;font-size:18px}.nova-macos .os-dock-wrap{bottom:8px}}
 </style>
 </head>
 <body><div id="novaBoot" aria-hidden="true"><div class="nova-boot-log" id="novaBootLog"></div><div class="nova-boot-foot"><div class="nova-boot-bar"><i id="novaBootFill"></i></div><span class="nova-boot-skip">press any key to skip</span></div></div><div class="browser">
@@ -885,17 +945,47 @@ $('tabs').querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',e
 $('tabs').querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();const i=+b.dataset.close;if(tabs.length===1){tabs[0]={id:nextId++,url:'',title:'New tab',history:[],pos:-1};active=0}else{tabs.splice(i,1);if(active>=tabs.length)active=tabs.length-1;else if(i<active)active--}render()}));
 $('newTab').addEventListener('click',()=>addTab());
 $('address').value=t.url||'';
-$('viewport').innerHTML=t.url?'<div class="main-wisp-view"><div class="main-wisp-status" id="mainWispStatus"><span class="wisp-status-message">Opening '+esc(t.title)+' through NOVA Wisp…</span><button class="main-wisp-dismiss" id="dismissMainWispStatus" type="button" aria-label="Close Wisp message" title="Close message">× Close</button></div><iframe class="webframe" id="frame" title="'+esc(t.title)+'" src="about:blank" loading="eager" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; clipboard-write; fullscreen" allowfullscreen></iframe><div class="framebar"><button id="mainFullscreen" type="button" title="Full screen">⛶ Full screen</button><button id="openWebsite" title="Open in Edge">Open in Edge ↗</button></div></div>':`<section class="desktop-shell galaxy-desktop">
-<div class="os-menubar"><div class="os-menu-left"><button class="os-logo" id="taskbarHome" aria-label="Open kOS menu" aria-expanded="false"><img class="kos-logo" src="https://kaidevious.github.io/kOS/img/menu-icon.png" alt="kOS"></button><strong class="os-appname">kOS</strong><span class="os-menu-sep"></span><span class="os-menulabel">Everywhere</span></div><div class="os-menu-right"><span class="os-live"><i></i> LOCAL</span><span class="desktop-top-date" id="topDate"></span><span class="os-clock" id="taskbarClock"></span></div></div>
-<div class="os-workspace">
-<section class="os-center-stage"><div class="os-welcome-card"><div class="os-welcome-brand"><img class="kos-logo" src="https://kaidevious.github.io/kOS/img/menu-icon.png" alt="kOS logo"><span>NOVA</span><span class="os-build-tag">kOS SIDE PROJECT</span></div>
-<div class="desktop-welcome"><span class="desktop-eyebrow">NOVA WORKSPACE</span><h1 id="greeting">Good day.</h1><p id="date">Your apps, services, and devices in one place.</p></div>
-<form class="desktop-search os-search" id="homeForm"><span class="desktop-search-icon">⌕</span><input id="homeQuery" placeholder="Search the web or enter an address" autocomplete="off" spellcheck="false"><kbd>ENTER ↵</kbd></form>
-<div class="os-recent-head"><span>kOS ECOSYSTEM</span><span>OPEN SERVICES</span></div><div class="os-favorite-row"><button class="os-favorite" data-app="kos-home"><span>◈</span><b>kOS Desktop</b></button><button class="os-favorite" data-app="kos-mail"><span>✉</span><b>kOS Mail</b></button><button class="os-favorite" data-app="kos-cloud"><span>☁</span><b>kOS Cloud</b></button><button class="os-favorite" data-app="phoneos"><span>▣</span><b>PhoneOS</b></button></div></div></section>
+$('viewport').innerHTML=t.url?'<div class="main-wisp-view"><div class="main-wisp-status" id="mainWispStatus"><span class="wisp-status-message">Opening '+esc(t.title)+' through NOVA Wisp…</span><button class="main-wisp-dismiss" id="dismissMainWispStatus" type="button" aria-label="Close Wisp message" title="Close message">× Close</button></div><iframe class="webframe" id="frame" title="'+esc(t.title)+'" src="about:blank" loading="eager" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; clipboard-write; fullscreen" allowfullscreen></iframe><div class="framebar"><button id="mainFullscreen" type="button" title="Full screen">⛶ Full screen</button><button id="openWebsite" title="Open in Edge">Open in Edge ↗</button></div></div>':`<section class="desktop-shell galaxy-desktop nova-macos">
+<div class="os-menubar">
+ <div class="os-menu-left">
+  <button class="os-logo" id="taskbarHome" aria-label="Open Launchpad" aria-expanded="false"><span>✦</span></button>
+  <strong class="os-appname">NOVA</strong>
+  <button class="os-menulabel os-menu-action" id="osFileMenu">File</button>
+  <button class="os-menulabel os-menu-action" id="osEditMenu">Edit</button>
+  <button class="os-menulabel os-menu-action" id="osViewMenu">View</button>
+  <button class="os-menulabel os-menu-action" id="osWindowMenu">Window</button>
+  <button class="os-menulabel os-menu-action" id="osHelpMenu">Help</button>
+ </div>
+ <div class="os-menu-right"><span class="os-status-icon" title="Wi-Fi">◔</span><span class="os-status-icon" title="Sound">◖</span><span class="os-battery"><i></i></span><span class="desktop-top-date" id="topDate"></span><span class="os-clock" id="taskbarClock"></span></div>
 </div>
-<div class="os-dock-wrap"><div class="os-dock"><button class="os-dock-launch" id="dockHome" title="New browser tab">＋</button><span class="os-dock-divider"></span><button class="os-dock-app" data-app="browser" title="NOVA Browser">🌐</button><button class="os-dock-app" data-app="gaming" title="NOVA Gaming">🎮</button><button class="os-dock-app" data-app="kos-mail" title="kOS Mail">✉</button><button class="os-dock-app" data-app="kos-cloud" title="kOS Cloud">☁</button><button class="os-dock-app" data-app="phoneos" title="PhoneOS">▣</button><button class="os-dock-app" data-app="files" title="Files">📁</button><span class="os-dock-divider"></span><button class="os-dock-app" id="desktopSettings" title="System Settings">⚙</button></div></div></section>`
+<div class="os-workspace nova-desktop-workspace">
+ <div class="nova-desktop-icons" aria-label="Desktop apps">
+  <button class="nova-desktop-icon" data-app="browser"><span class="nova-desktop-glyph browser-glyph">◎</span><span>NOVA Browser</span></button>
+  <button class="nova-desktop-icon" data-app="gaming"><span class="nova-desktop-glyph game-glyph">🎮</span><span>Gaming</span></button>
+  <button class="nova-desktop-icon" data-app="files"><span class="nova-desktop-glyph files-glyph">📁</span><span>Files</span></button>
+  <button class="nova-desktop-icon" data-app="notes"><span class="nova-desktop-glyph notes-glyph">📝</span><span>Notes</span></button>
+  <button class="nova-desktop-icon" data-app="calendar"><span class="nova-desktop-glyph calendar-glyph">▦</span><span>Calendar</span></button>
+  <button class="nova-desktop-icon" data-app="calculator"><span class="nova-desktop-glyph calc-glyph">＋</span><span>Calculator</span></button>
+ </div>
+ <section class="nova-desktop-center">
+  <div class="nova-desktop-welcome"><div class="nova-desktop-orb">✦</div><span class="desktop-eyebrow">YOUR DESKTOP</span><h1 id="greeting">Good day.</h1><p id="date">Welcome back to NOVA.</p><form class="desktop-search os-search" id="homeForm"><span class="desktop-search-icon">⌕</span><input id="homeQuery" placeholder="Search the web or enter an address" autocomplete="off" spellcheck="false"><kbd>ENTER ↵</kbd></form></div>
+ </section>
+ <aside class="nova-desktop-side"><div class="nova-widget"><span class="nova-widget-label">NOVA SYSTEM</span><div class="nova-widget-mark">✦</div><strong>All systems ready</strong><small>Your workspace is running locally.</small></div><div class="nova-widget nova-date-widget"><span class="nova-widget-label">TODAY</span><strong id="novaWidgetDay">—</strong><small id="novaWidgetDate">—</small></div></aside>
+</div>
+<div class="os-dock-wrap"><div class="os-dock nova-dock">
+ <button class="os-dock-launch" id="dockHome" title="New browser tab">＋</button>
+ <span class="os-dock-divider"></span>
+ <button class="os-dock-app" data-app="browser" title="NOVA Browser">🌐</button>
+ <button class="os-dock-app" data-app="gaming" title="NOVA Gaming">🎮</button>
+ <button class="os-dock-app" data-app="files" title="Files">📁</button>
+ <button class="os-dock-app" data-app="notes" title="Notes">📝</button>
+ <button class="os-dock-app" data-app="calendar" title="Calendar">📅</button>
+ <button class="os-dock-app" data-app="calculator" title="Calculator">🧮</button>
+ <span class="os-dock-divider"></span>
+ <button class="os-dock-app" id="desktopSettings" title="System Settings">⚙</button>
+</div></div></section>`
 ;
-if(t.url){$('openWebsite').addEventListener('click',()=>window.open(t.url,'_blank','noopener,noreferrer'));const mainFrame=$('frame'),mainStatus=$('mainWispStatus');$('dismissMainWispStatus').addEventListener('click',()=>{mainStatus.hidden=true;});$('mainFullscreen').addEventListener('click',()=>{if(mainFrame.requestFullscreen)mainFrame.requestFullscreen().catch(()=>{});else if(mainFrame.webkitRequestFullscreen)mainFrame.webkitRequestFullscreen();});if(window.NOVAWisp&&mainFrame){window.NOVAWisp.attach(mainFrame,t.url,mainStatus).catch(err=>{if(mainStatus){const msg=mainStatus.querySelector('.wisp-status-message');if(msg)msg.textContent='Wisp error: '+err.message;else mainStatus.textContent='Wisp error: '+err.message}})}else if(mainStatus){const msg=mainStatus.querySelector('.wisp-status-message');if(msg)msg.textContent='NOVA Wisp runtime is unavailable. Refresh NOVA and try again.';else mainStatus.textContent='NOVA Wisp runtime is unavailable. Refresh NOVA and try again.'}}if(!t.url){paintDesktopRecent();const d=new Date();$('greeting').textContent=d.getHours()<12?'Good morning.':d.getHours()<18?'Good afternoon.':'Good evening.';$('date').textContent=d.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});$('topDate').textContent=d.toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});$('taskbarClock').textContent=d.toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'});$('homeForm').addEventListener('submit',e=>{e.preventDefault();const query=$('homeQuery').value.trim();if(query)go(query)});$('viewport').querySelectorAll('[data-quick]').forEach(b=>b.addEventListener('click',()=>go(quick[+b.dataset.quick][2])));$('viewport').querySelectorAll('[data-app]').forEach(b=>b.addEventListener('click',()=>openApp(b.dataset.app)));$('taskbarHome').addEventListener('click',toggleStartMenu);$('desktopSettings').addEventListener('click',()=>showSettings());$('dockHome').addEventListener('click',()=>addTab());
+if(t.url){$('openWebsite').addEventListener('click',()=>window.open(t.url,'_blank','noopener,noreferrer'));const mainFrame=$('frame'),mainStatus=$('mainWispStatus');$('dismissMainWispStatus').addEventListener('click',()=>{mainStatus.hidden=true;});$('mainFullscreen').addEventListener('click',()=>{if(mainFrame.requestFullscreen)mainFrame.requestFullscreen().catch(()=>{});else if(mainFrame.webkitRequestFullscreen)mainFrame.webkitRequestFullscreen();});if(window.NOVAWisp&&mainFrame){window.NOVAWisp.attach(mainFrame,t.url,mainStatus).catch(err=>{if(mainStatus){const msg=mainStatus.querySelector('.wisp-status-message');if(msg)msg.textContent='Wisp error: '+err.message;else mainStatus.textContent='Wisp error: '+err.message}})}else if(mainStatus){const msg=mainStatus.querySelector('.wisp-status-message');if(msg)msg.textContent='NOVA Wisp runtime is unavailable. Refresh NOVA and try again.';else mainStatus.textContent='NOVA Wisp runtime is unavailable. Refresh NOVA and try again.'}}if(!t.url){paintDesktopRecent();const d=new Date();$('novaWidgetDay').textContent=d.toLocaleDateString(undefined,{day:'numeric'});$('novaWidgetDate').textContent=d.toLocaleDateString(undefined,{weekday:'long',month:'long',year:'numeric'});$('greeting').textContent=d.getHours()<12?'Good morning.':d.getHours()<18?'Good afternoon.':'Good evening.';$('date').textContent=d.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});$('topDate').textContent=d.toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});$('taskbarClock').textContent=d.toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'});$('homeForm').addEventListener('submit',e=>{e.preventDefault();const query=$('homeQuery').value.trim();if(query)go(query)});$('viewport').querySelectorAll('[data-quick]').forEach(b=>b.addEventListener('click',()=>go(quick[+b.dataset.quick][2])));$('viewport').querySelectorAll('[data-app]').forEach(b=>b.addEventListener('click',()=>openApp(b.dataset.app)));$('taskbarHome').addEventListener('click',toggleStartMenu);$('desktopSettings').addEventListener('click',()=>showSettings());$('dockHome').addEventListener('click',()=>addTab());
 }
 $('bookmarks').innerHTML=bookmarks.length?bookmarks.map((b,i)=>'<button class="bookmark" data-mark="'+i+'">'+esc(b.title)+'</button>').join(''):'<span class="bookmark-empty">Bookmarks for this session appear here</span>';
 $('bookmarks').querySelectorAll('[data-mark]').forEach(b=>b.addEventListener('click',()=>go(bookmarks[+b.dataset.mark].url)));
@@ -911,7 +1001,7 @@ $('newTabMenu').addEventListener('click',()=>{$('menu').hidden=true;addTab()});$
 $('openOutside').addEventListener('click',()=>{const t=current();if(t.url)window.open(t.url,'_blank','noopener,noreferrer');$('menu').hidden=true});
 $('clearSession').addEventListener('click',()=>{tabs=[{id:nextId++,url:'',title:'New tab',history:[],pos:-1}];active=0;visited=[];saveHistory();$('menu').hidden=true;render()});
 $('openSettings').addEventListener('click',()=>{$('menu').hidden=true;showSettings()});
-function toggleStartMenu(){const old=$('startMenu');if(old){old.remove();$('taskbarHome').setAttribute('aria-expanded','false');return}const panel=document.createElement('section');panel.id='startMenu';panel.className='start-menu';panel.innerHTML='<div class="start-menu-head"><img class="kos-logo" src="https://kaidevious.github.io/kOS/img/menu-icon.png" alt="kOS logo"><span>NOVA</span><span style="margin-left:auto;color:var(--subtle);font-size:10px;font-weight:500">kOS SIDE PROJECT</span></div><div class="start-menu-grid">'+appCatalog.map(a=>'<button class="start-menu-app" data-start-app="'+a.id+'"><span>'+a.icon+'</span>'+a.name+'</button>').join('')+'</div><div class="start-menu-foot"><button id="startSettings">⚙ Settings</button><button id="startPalette">⌕ Find anything</button><button id="startNewTab">＋ New tab</button></div>';$('viewport').appendChild(panel);$('taskbarHome').setAttribute('aria-expanded','true');panel.querySelectorAll('[data-start-app]').forEach(b=>b.addEventListener('click',()=>{panel.remove();$('taskbarHome').setAttribute('aria-expanded','false');openApp(b.dataset.startApp)}));$('startSettings').addEventListener('click',()=>{panel.remove();$('taskbarHome').setAttribute('aria-expanded','false');showSettings()});$('startPalette').addEventListener('click',()=>{panel.remove();$('taskbarHome').setAttribute('aria-expanded','false');showCommandPalette()});$('startNewTab').addEventListener('click',()=>{panel.remove();$('taskbarHome').setAttribute('aria-expanded','false');addTab()})}
+function toggleStartMenu(){const old=$('startMenu');if(old){old.remove();$('taskbarHome').setAttribute('aria-expanded','false');return}const panel=document.createElement('section');panel.id='startMenu';panel.className='start-menu';panel.innerHTML='<div class="start-menu-head"><span class="nova-start-mark">✦</span><span>NOVA Launchpad</span><span style="margin-left:auto;color:var(--subtle);font-size:10px;font-weight:500">APPLICATIONS</span></div><div class="start-menu-grid">'+appCatalog.map(a=>'<button class="start-menu-app" data-start-app="'+a.id+'"><span>'+a.icon+'</span>'+a.name+'</button>').join('')+'</div><div class="start-menu-foot"><button id="startSettings">⚙ Settings</button><button id="startPalette">⌕ Find anything</button><button id="startNewTab">＋ New tab</button></div>';$('viewport').appendChild(panel);$('taskbarHome').setAttribute('aria-expanded','true');panel.querySelectorAll('[data-start-app]').forEach(b=>b.addEventListener('click',()=>{panel.remove();$('taskbarHome').setAttribute('aria-expanded','false');openApp(b.dataset.startApp)}));$('startSettings').addEventListener('click',()=>{panel.remove();$('taskbarHome').setAttribute('aria-expanded','false');showSettings()});$('startPalette').addEventListener('click',()=>{panel.remove();$('taskbarHome').setAttribute('aria-expanded','false');showCommandPalette()});$('startNewTab').addEventListener('click',()=>{panel.remove();$('taskbarHome').setAttribute('aria-expanded','false');addTab()})}
 
 function showCommandPalette(){
  const old=$('commandPalette');if(old){old.remove();return}
