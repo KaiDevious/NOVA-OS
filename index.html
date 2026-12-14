@@ -817,6 +817,39 @@ html.nova-booting #novaBoot{display:flex}html.nova-booting{overflow:hidden}
 #nova-first-setup button:focus-visible{outline:2px solid #d4baff;outline-offset:3px}
 @media(max-width:480px){#nova-first-setup .setup-choices{grid-template-columns:1fr}#nova-first-setup .setup-card{padding:22px}}
 @media(prefers-reduced-motion:reduce){#nova-first-setup,#nova-first-setup *{transition:none!important}}
+
+/* NOVA cinematic first-run startup */
+#nova-startup-intro{position:fixed;inset:0;z-index:2147483646;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 50%,#1b1730 0%,#090811 52%,#030207 100%);opacity:0;transition:opacity .4s ease;color:#fff}
+#nova-startup-intro.play{opacity:1}
+#nova-startup-intro.fade{opacity:0}
+#nova-startup-intro .startup-stage{position:relative;width:min(460px,90vw);height:220px;display:grid;place-items:center}
+#nova-startup-intro .startup-orb{position:absolute;width:82px;height:82px;border-radius:50%;opacity:0;background:radial-gradient(circle at 34% 28%,#fff 0%,#e4d5ff 8%,#a987ff 24%,#6534bd 52%,#20103e 75%,#090611 100%);box-shadow:0 0 24px #a77aff,0 0 75px #8b4fff99,0 0 150px #6e36c966;animation:nova-orb-form 1.35s cubic-bezier(.18,.75,.25,1) .25s forwards}
+#nova-startup-intro .startup-particles{position:absolute;inset:0;display:grid;place-items:center}
+#nova-startup-intro .startup-particles i{position:absolute;width:7px;height:7px;border-radius:50%;background:#d9c4ff;box-shadow:0 0 14px 4px #9b6cff;opacity:0;animation:nova-orb-burst 1s ease-out 1.35s both;animation-delay:calc(1.35s + var(--delay))}
+#nova-startup-intro .startup-logo{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:clamp(64px,15vw,112px);font-weight:850;letter-spacing:.025em}
+#nova-startup-intro .startup-letter{position:absolute;opacity:0;text-shadow:0 0 26px #9e79ff99}
+#nova-startup-intro .startup-o{color:#f3eaff;opacity:0;transform:scale(.2);animation:nova-o-form .8s cubic-bezier(.2,.8,.2,1) 2.15s forwards}
+#nova-startup-intro .startup-n,#nova-startup-intro .startup-v,#nova-startup-intro .startup-a{color:#fff}
+#nova-startup-intro .startup-n{animation:nova-letter-n .75s cubic-bezier(.15,.8,.2,1) 2.75s forwards}
+#nova-startup-intro .startup-v{animation:nova-letter-v .75s cubic-bezier(.15,.8,.2,1) 2.85s forwards}
+#nova-startup-intro .startup-a{animation:nova-letter-a .75s cubic-bezier(.15,.8,.2,1) 2.95s forwards}
+#nova-startup-intro .startup-caption{position:absolute;top:calc(50% + 130px);width:100%;text-align:center;font-size:10px;letter-spacing:.38em;color:#bba9d7;opacity:0;animation:nova-caption-in .6s ease 3.3s forwards}
+@keyframes nova-orb-form{0%{opacity:0;transform:scale(.12)}25%{opacity:1;transform:scale(1.12)}65%{transform:scale(1)}100%{opacity:1;transform:scale(1)}}
+@keyframes nova-orb-burst{0%{opacity:1;transform:translate(0,0) scale(1.3)}75%{opacity:.9}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.08)}}
+@keyframes nova-o-form{0%{opacity:0;transform:scale(.2) rotate(-100deg);text-shadow:0 0 60px #fff}70%{opacity:1;transform:scale(1.18) rotate(10deg)}100%{opacity:1;transform:scale(1) rotate(0)}}
+@keyframes nova-letter-n{0%{opacity:0;transform:translateX(0) scale(.25)}65%{opacity:1}100%{opacity:1;transform:translateX(-1.55em) scale(1)}}
+@keyframes nova-letter-v{0%{opacity:0;transform:translateX(0) scale(.25)}65%{opacity:1}100%{opacity:1;transform:translateX(1.55em) scale(1)}}
+@keyframes nova-letter-a{0%{opacity:0;transform:translate(0,0) scale(.25)}65%{opacity:1}100%{opacity:1;transform:translate(3.05em,0) scale(1)}}
+#nova-first-setup .setup-preview{display:flex;flex-direction:column;align-items:center;gap:7px;padding:24px;border:1px solid #ffffff18;border-radius:16px;background:radial-gradient(circle at 50% 25%,#9b76df22,#ffffff04)}
+#nova-first-setup .setup-preview strong{font-size:20px;letter-spacing:.3em}
+#nova-first-setup .setup-preview small{color:#b9adca;font-size:11px}
+#nova-first-setup .preview-orb{width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 32% 25%,#fff,#b99aff 20%,#7547c6 58%,#21103c);box-shadow:0 0 22px #9b76df99}
+#nova-first-setup .setup-subhead{margin:18px 0 9px;color:#bda6d1;font-size:10px;font-weight:800;letter-spacing:.18em}
+#nova-first-setup .setup-accents{display:flex;gap:12px;align-items:center}
+#nova-first-setup .setup-swatch{width:28px;height:28px;border:3px solid transparent;border-radius:50%;background:var(--swatch);box-shadow:0 0 14px color-mix(in srgb,var(--swatch),transparent 55%)}
+#nova-first-setup .setup-swatch.selected{outline:2px solid #fff;outline-offset:3px}
+#nova-first-setup .setup-choice{transition:border-color .2s,background .2s}
+@media(prefers-reduced-motion:reduce){#nova-startup-intro,#nova-startup-intro *{animation:none!important;transition:none!important}#nova-startup-intro .startup-orb{opacity:0}#nova-startup-intro .startup-o,#nova-startup-intro .startup-n,#nova-startup-intro .startup-v,#nova-startup-intro .startup-a{opacity:1}#nova-startup-intro .startup-n{transform:translateX(-1.55em)}#nova-startup-intro .startup-v{transform:translateX(1.55em)}#nova-startup-intro .startup-a{transform:translateX(3.05em)}}
 </style>
 </head>
 <body><div id="novaBoot" aria-hidden="true"><div class="nova-boot-log" id="novaBootLog"></div><div class="nova-boot-foot"><div class="nova-boot-bar"><i id="novaBootFill"></i></div><span class="nova-boot-skip">press any key to skip</span></div></div><div class="browser">
@@ -1191,7 +1224,7 @@ function showCommandPalette(){
 function showSettings(){const old=$('settingsPanel');if(old){old.remove();return}const panel=document.createElement('section');panel.id='settingsPanel';panel.className='settings-panel';panel.innerHTML='<div class="panel-head"><h2>Settings</h2><button class="iconbtn" id="closeSettings" aria-label="Close settings">×</button></div><p>NOVA is a kOS side project. Sites that block iframe embedding may need to open in Edge.</p><div class="setting-row"><span><strong>Private session</strong><small>Do not save browsing history on this device</small></span><input id="privateToggle" type="checkbox" '+(privateMode?'checked':'')+'></div><div class="setting-row"><span><strong>Appearance</strong><small>Choose the kOS appearance</small></span><select id="themeChoice"><option value="kos-dark" '+(theme==='kos-dark'?'selected':'')+'>kOS Dark</option><option value="kos-light" '+(theme==='kos-light'?'selected':'')+'>kOS Light</option><option value="kos-lamplight" '+(theme==='kos-lamplight'?'selected':'')+'>Lamplight</option><option value="kos-glass" '+(theme==='kos-glass'?'selected':'')+'>Liquid Glass</option></select></div><div class="setting-row"><span><strong>Notifications</strong><small>Show NOVA broadcast notifications</small></span><input id="notificationsToggle" type="checkbox"></div><div class="setting-row"><span><strong>Software updates</strong><small id="updateStatus">Automatically checking for NOVA updates</small></span><button class="update-check-btn" id="novaUpdateButton" type="button">✓ Check update</button></div><div class="setting-row"><span><strong>Update animation</strong><small>Replay the NOVA startup animation</small></span><button class="action-btn" id="replayUpdateOobe" type="button" style="padding:7px 12px">Preview</button></div><div class="setting-row"><span><strong>Setup assistant</strong><small>Run the first-time setup again</small></span><button class="action-btn" id="replayFirstSetup" type="button" style="padding:7px 12px">Open</button></div><div class="setting-row"><span><strong>Clear saved history</strong><small>Remove NOVA&#39;s locally stored history</small></span><button class="action-btn" id="clearHistory" style="padding:7px 12px">Clear</button></div><div class="setting-row" style="display:block"><strong>Backup Wisp relay</strong><small>Used only if the primary relay cannot connect. Use a relay you trust.</small><div style="display:flex;gap:7px;margin-top:9px"><input id="wispFallbackEndpoint" type="url" value="'+(window.NOVAWisp?.fallbackEndpoint||'')+'" placeholder="wss://your-relay.example/" autocomplete="off" spellcheck="false" style="flex:1;min-width:0;padding:9px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--text)"><button class="action-btn" id="saveWispFallback" style="padding:7px 12px">Save</button></div><small id="wispFallbackStatus">The relay can see destination hostnames and connection metadata. Changes apply on the next browser start.</small></div>';$('viewport').appendChild(panel);$('closeSettings').addEventListener('click',()=>panel.remove());
 const updateButton=$('novaUpdateButton'),updateStatus=$('updateStatus');
 $('replayUpdateOobe').addEventListener('click',function(){if(typeof window.showNovaUpdateOobe==='function')window.showNovaUpdateOobe();});
-const NOVA_BUILD_PARENT='f07ecf9aa93d1cdbeac686b927fec8db9b80b062';
+const NOVA_BUILD_PARENT='0a9f5c2aff77b9a5f14d0b4f5c1080543feab7d3';
 let updateAvailable=false,updateCheckBusy=false;
 async function checkNOVAUpdate(){
  if(updateCheckBusy)return;updateCheckBusy=true;updateButton.disabled=true;updateButton.textContent='Checking…';
@@ -1223,6 +1256,8 @@ setInterval(()=>{const d=new Date();const clock=$('taskbarClock');if(clock)clock
 (function(){
   var root=document.documentElement,screen=document.getElementById('novaBoot'),log=document.getElementById('novaBootLog'),fill=document.getElementById('novaBootFill');
   if(!screen||!log||!fill)return;
+  var firstRun=false;try{firstRun=localStorage.getItem('nova:setup-complete')!=='1'}catch(e){}if(firstRun)return;
+  
   var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches,seen=false;
   try{seen=sessionStorage.getItem('nova-booted')==='1';sessionStorage.setItem('nova-booted','1')}catch(e){}
   if(seen||reduced)return;
@@ -1325,36 +1360,57 @@ setInterval(()=>{const d=new Date();const clock=$('taskbarClock');if(clock)clock
 <script>
 (function(){
   const key='nova:setup-complete';
-  const themes=[['kos-dark','NOVA Dark','The signature deep-purple desktop'],['kos-light','NOVA Light','A brighter, clean workspace'],['kos-lamplight','Lamplight','Warm, softer contrast'],['kos-glass','Liquid Glass','Translucent layered surfaces']];
-  function readTheme(){try{return JSON.parse(localStorage.getItem('nova:theme'))||'kos-dark'}catch(e){return 'kos-dark'}}
+  const themes=[['kos-dark','NOVA Dark','Signature deep-purple desktop'],['kos-light','NOVA Light','Bright, clean workspace'],['kos-lamplight','Lamplight','Warm, softer contrast'],['kos-glass','Liquid Glass','Translucent layered surfaces']];
+  const accents=[['#a78bfa','Violet'],['#78bfff','Ice'],['#f18acb','Rose'],['#69d6b0','Mint']];
+  function read(key,fallback){try{return JSON.parse(localStorage.getItem('nova:'+key))??fallback}catch(e){return fallback}}
   function saveTheme(v){try{localStorage.setItem('nova:theme',JSON.stringify(v));document.documentElement.dataset.theme=v}catch(e){}}
+  function applyAccent(v){try{localStorage.setItem('nova:accent',JSON.stringify(v))}catch(e){}document.documentElement.style.setProperty('--accent',v);document.documentElement.dataset.novaAccent=accents.find(a=>a[0]===v)?.[1].toLowerCase()||'violet'}
+  function showStartup(done){
+    const reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(reduced){done();return}
+    const intro=document.createElement('div');intro.id='nova-startup-intro';intro.setAttribute('aria-label','NOVA startup animation');
+    const particles=Array.from({length:22},(_,i)=>{const angle=(Math.PI*2*i)/22,dist=75+(i%4)*15;return '<i style="--dx:'+Math.cos(angle)*dist+'px;--dy:'+Math.sin(angle)*dist+'px;--delay:'+(i%5)*.025+'s"></i>'}).join('');
+    intro.innerHTML='<div class="startup-stage"><div class="startup-orb"></div><div class="startup-particles">'+particles+'</div><div class="startup-logo"><span class="startup-letter startup-n">N</span><span class="startup-letter startup-o">O</span><span class="startup-letter startup-v">V</span><span class="startup-letter startup-a">A</span></div></div><div class="startup-caption">YOUR SPACE. YOUR WAY.</div>';
+    document.body.appendChild(intro);
+    requestAnimationFrame(()=>intro.classList.add('play'));
+    let finished=false;function finish(){if(finished)return;finished=true;intro.classList.add('fade');setTimeout(()=>{intro.remove();done()},420)}
+    const timer=setTimeout(finish,3900);
+    intro.addEventListener('click',()=>{clearTimeout(timer);finish()},{once:true});
+    const keySkip=e=>{if(e.key==='Escape'||e.key==='Enter'||e.key===' '){clearTimeout(timer);finish();document.removeEventListener('keydown',keySkip)}};
+    document.addEventListener('keydown',keySkip);
+  }
   function showSetup(){
     if(document.getElementById('nova-first-setup'))return;
-    let step=0,chosenTheme=readTheme(),notify=true,privateMode=true;
-    try{notify=localStorage.getItem('nova:notifications')!=='off';privateMode=JSON.parse(localStorage.getItem('nova:privateMode'))!==false}catch(e){}
+    let step=0,chosenTheme=read('theme','kos-dark'),chosenAccent=read('accent','#a78bfa'),density=read('density','comfortable'),notify=true,privateMode=true,startup=true;
+    try{notify=localStorage.getItem('nova:notifications')!=='off';privateMode=JSON.parse(localStorage.getItem('nova:privateMode'))!==false;startup=localStorage.getItem('nova:startup-animation')!=='off'}catch(e){}
     const overlay=document.createElement('div');overlay.id='nova-first-setup';overlay.setAttribute('role','dialog');overlay.setAttribute('aria-modal','true');overlay.setAttribute('aria-label','NOVA first-time setup');
-    overlay.innerHTML='<section class="setup-card"><div class="setup-top"><span>NOVA SETUP</span><span id="novaSetupStepLabel">01 / 03</span></div><div class="setup-progress"><span id="novaSetupProgress"></span></div><div id="novaSetupContent"></div><div class="setup-actions"><button class="setup-secondary" id="novaSetupBack" type="button">Back</button><div style="display:flex;gap:9px"><button class="setup-secondary" id="novaSetupSkip" type="button">Skip</button><button class="setup-primary" id="novaSetupNext" type="button">Continue</button></div></div></section>';
+    overlay.innerHTML='<section class="setup-card"><div class="setup-top"><span>NOVA SETUP</span><span id="novaSetupStepLabel">01 / 04</span></div><div class="setup-progress"><span id="novaSetupProgress"></span></div><div id="novaSetupContent"></div><div class="setup-actions"><button class="setup-secondary" id="novaSetupBack" type="button">Back</button><div style="display:flex;gap:9px"><button class="setup-secondary" id="novaSetupSkip" type="button">Skip</button><button class="setup-primary" id="novaSetupNext" type="button">Continue</button></div></div></section>';
     document.body.appendChild(overlay);
     const content=overlay.querySelector('#novaSetupContent'),next=overlay.querySelector('#novaSetupNext'),back=overlay.querySelector('#novaSetupBack'),skip=overlay.querySelector('#novaSetupSkip');
     function finish(){try{localStorage.setItem(key,'1')}catch(e){}overlay.classList.remove('visible');setTimeout(()=>overlay.remove(),350)}
     function render(){
-      overlay.querySelector('#novaSetupStepLabel').textContent=String(step+1).padStart(2,'0')+' / 03';
-      overlay.querySelector('#novaSetupProgress').style.width=((step+1)/3*100)+'%';
+      overlay.querySelector('#novaSetupStepLabel').textContent=String(step+1).padStart(2,'0')+' / 04';
+      overlay.querySelector('#novaSetupProgress').style.width=((step+1)/4*100)+'%';
       back.style.visibility=step===0?'hidden':'visible';
-      if(step===0){content.innerHTML='<h1>Welcome to NOVA.</h1><p class="setup-copy">A calmer space for browsing, creating and getting things done. Let’s get your workspace ready.</p><div style="padding:18px;border:1px solid #ffffff18;border-radius:15px;background:linear-gradient(135deg,#9b76df22,#ffffff05)"><div style="font-size:22px;letter-spacing:.2em;font-weight:850">N<span style="color:#b89aff">O</span>VA</div><p style="margin:8px 0 0;color:#b9adca;font-size:12px">Your space. Your way.</p></div>';next.textContent='Get started'}
-      else if(step===1){content.innerHTML='<h1>Choose your look.</h1><p class="setup-copy">You can change this anytime in Settings.</p><div class="setup-choices">'+themes.map(t=>'<button type="button" class="setup-choice '+(chosenTheme===t[0]?'selected':'')+'" data-theme-choice="'+t[0]+'"><strong>'+t[1]+'</strong><small>'+t[2]+'</small></button>').join('')+'</div>';content.querySelectorAll('[data-theme-choice]').forEach(b=>b.addEventListener('click',()=>{chosenTheme=b.dataset.themeChoice;render()}));next.textContent='Continue'}
-      else{content.innerHTML='<h1>Make NOVA yours.</h1><p class="setup-copy">Choose a couple of preferences. You can change them later.</p><label class="setup-check"><span><strong>Notifications</strong><small>Allow NOVA announcements and alerts</small></span><input id="novaSetupNotifications" type="checkbox" '+(notify?'checked':'')+'></label><label class="setup-check"><span><strong>Private browsing</strong><small>Keep browsing history only for this session</small></span><input id="novaSetupPrivate" type="checkbox" '+(privateMode?'checked':'')+'></label>';content.querySelector('#novaSetupNotifications').addEventListener('change',e=>notify=e.target.checked);content.querySelector('#novaSetupPrivate').addEventListener('change',e=>privateMode=e.target.checked);next.textContent='Finish setup'}
+      if(step===0){content.innerHTML='<h1>Welcome to NOVA.</h1><p class="setup-copy">A calmer space for browsing, creating and getting things done. Let’s get your workspace ready.</p><div class="setup-preview"><div class="preview-orb"></div><strong>NOVA</strong><small>Your space. Your way.</small></div>';next.textContent='Get started'}
+      else if(step===1){content.innerHTML='<h1>Choose your look.</h1><p class="setup-copy">Pick a theme and accent. You can change both anytime in Settings.</p><div class="setup-choices">'+themes.map(t=>'<button type="button" class="setup-choice '+(chosenTheme===t[0]?'selected':'')+'" data-theme-choice="'+t[0]+'"><strong>'+t[1]+'</strong><small>'+t[2]+'</small></button>').join('')+'</div><p class="setup-subhead">ACCENT COLOR</p><div class="setup-accents">'+accents.map(a=>'<button type="button" class="setup-swatch '+(chosenAccent===a[0]?'selected':'')+'" data-accent="'+a[0]+'" aria-label="'+a[1]+'" title="'+a[1]+'" style="--swatch:'+a[0]+'"></button>').join('')+'</div>';content.querySelectorAll('[data-theme-choice]').forEach(b=>b.addEventListener('click',()=>{chosenTheme=b.dataset.themeChoice;render()}));content.querySelectorAll('[data-accent]').forEach(b=>b.addEventListener('click',()=>{chosenAccent=b.dataset.accent;render()}));next.textContent='Continue'}
+      else if(step===2){content.innerHTML='<h1>Set up your workspace.</h1><p class="setup-copy">Choose how NOVA should feel when you use it.</p><p class="setup-subhead">DESKTOP DENSITY</p><div class="setup-choices"><button type="button" class="setup-choice '+(density==='comfortable'?'selected':'')+'" data-density="comfortable"><strong>Comfortable</strong><small>More breathing room</small></button><button type="button" class="setup-choice '+(density==='compact'?'selected':'')+'" data-density="compact"><strong>Compact</strong><small>Fit more on screen</small></button></div>';content.querySelectorAll('[data-density]').forEach(b=>b.addEventListener('click',()=>{density=b.dataset.density;render()}));next.textContent='Continue'}
+      else{content.innerHTML='<h1>Make NOVA yours.</h1><p class="setup-copy">Choose your privacy and startup preferences. You can change them later.</p><label class="setup-check"><span><strong>Notifications</strong><small>Allow NOVA announcements and alerts</small></span><input id="novaSetupNotifications" type="checkbox" '+(notify?'checked':'')+'></label><label class="setup-check"><span><strong>Private browsing</strong><small>Keep browsing history only for this session</small></span><input id="novaSetupPrivate" type="checkbox" '+(privateMode?'checked':'')+'></label><label class="setup-check"><span><strong>Startup animation</strong><small>Play the NOVA orb animation when first setting up</small></span><input id="novaSetupStartup" type="checkbox" '+(startup?'checked':'')+'></label>';content.querySelector('#novaSetupNotifications').addEventListener('change',e=>notify=e.target.checked);content.querySelector('#novaSetupPrivate').addEventListener('change',e=>privateMode=e.target.checked);content.querySelector('#novaSetupStartup').addEventListener('change',e=>startup=e.target.checked);next.textContent='Finish setup'}
     }
-    next.addEventListener('click',()=>{if(step<2){step++;render();return}saveTheme(chosenTheme);try{localStorage.setItem('nova:notifications',notify?'on':'off');localStorage.setItem('nova:privateMode',JSON.stringify(privateMode))}catch(e){}window.dispatchEvent(new Event('nova-notifications-change'));finish()});
+    function commit(){saveTheme(chosenTheme);applyAccent(chosenAccent);try{localStorage.setItem('nova:density',JSON.stringify(density));localStorage.setItem('nova:notifications',notify?'on':'off');localStorage.setItem('nova:privateMode',JSON.stringify(privateMode));localStorage.setItem('nova:startup-animation',startup?'on':'off')}catch(e){}document.documentElement.dataset.novaDensity=density;window.dispatchEvent(new Event('nova-notifications-change'));finish()}
+    next.addEventListener('click',()=>{if(step<3){step++;render();return}commit()});
     back.addEventListener('click',()=>{if(step>0){step--;render()}});
-    skip.addEventListener('click',finish);
-    render();requestAnimationFrame(()=>overlay.classList.add('visible'));
-    next.focus();
+    skip.addEventListener('click',()=>{commit()});
+    render();requestAnimationFrame(()=>overlay.classList.add('visible'));next.focus();
   }
   window.showNovaFirstSetup=showSetup;
   document.addEventListener('click',e=>{if(e.target&&e.target.id==='replayFirstSetup')showSetup()});
   let completed=false;try{completed=localStorage.getItem(key)==='1'}catch(e){completed=true}
-  if(!completed){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',showSetup,{once:true});else setTimeout(showSetup,500)}
+  if(!completed){
+    let enabled=true;try{enabled=localStorage.getItem('nova:startup-animation')!=='off'}catch(e){}
+    const launch=()=>showSetup();
+    if(enabled)showStartup(launch);else launch();
+  }
 })();
 </script>
 </body></html>
