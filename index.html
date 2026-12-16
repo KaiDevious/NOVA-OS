@@ -1551,6 +1551,10 @@ function showSettings(){
     <div class="setting-row"><span><strong>Private browsing</strong><small>Use the private session switch in General</small></span><input type="checkbox" id="privateTogglePrivacy" ${privateMode?'checked':''}></div>
     <div class="setting-row"><span><strong>Clear saved history</strong><small>Remove NOVA's locally stored browsing history</small></span><button class="action-btn" id="clearHistory" type="button">Clear history</button></div>
     <div class="setting-row"><span><strong>Clear NOVA preferences</strong><small>Reset optional preferences only; theme and setup remain</small></span><button class="action-btn" id="resetPreferences" type="button">Reset preferences</button></div>
+    <h3>Workspace backup</h3>
+    <p class="nova-settings-intro">Copy a backup of NOVA settings, notes, bookmarks, files and calendar data. Backups stay in your control and are never uploaded.</p>
+    <div class="setting-row"><span><strong>Copy workspace backup</strong><small>Create a portable JSON backup from this browser</small></span><button class="action-btn" id="novaBackupCopy" type="button">Create backup</button></div>
+    <div class="setting-row" style="display:block"><label for="novaBackupText"><strong>Backup data</strong></label><textarea id="novaBackupText" rows="6" spellcheck="false" placeholder="Your backup will appear here. You can also paste a previous NOVA backup." style="display:block;width:100%;margin-top:9px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--text);resize:vertical;font:12px/1.5 ui-monospace,monospace"></textarea><div class="nova-settings-inline" style="margin-top:9px"><button class="action-btn" id="novaBackupRestore" type="button">Restore backup</button><small id="novaBackupStatus" role="status" aria-live="polite">Backups include only NOVA browser data.</small></div></div>
    </section>
    <section class="nova-settings-page" data-settings-page="notifications">
     <p class="nova-settings-intro">Choose which NOVA announcements and status messages you see.</p>
@@ -1616,7 +1620,7 @@ function showSettings(){
   const code=String(devCode.value||'').trim();
   if(code==='1'){
    if(!confirm('Run the NOVA test update? The page will reload, play startup, then show the Updated! test screen.'))return;
-   document.cookie='Version='+encodeURIComponent('3e81895d1ee8f6d5e70afa21668aa432d897ca51')+'; Path=/; Max-Age=31536000; SameSite=Lax';
+   document.cookie='Version='+encodeURIComponent('765b5fbd4438f100946b9984240d9a25752bbaeb')+'; Path=/; Max-Age=31536000; SameSite=Lax';
    document.cookie='VersionStart=0; Path=/; Max-Age=31536000; SameSite=Lax';
    devStatus.textContent='Test update queued. Reloading NOVA…';
    location.reload();
@@ -1636,7 +1640,7 @@ function showSettings(){
   }else if(code==='6'){
    const report=[
     'NOVA diagnostic report',
-    'Build parent: 3e81895d1ee8f6d5e70afa21668aa432d897ca51',
+    'Build parent: 765b5fbd4438f100946b9984240d9a25752bbaeb',
     'Page: '+location.origin+location.pathname,
     'Browser: '+navigator.userAgent,
     'Platform: '+(navigator.platform||'unknown'),
@@ -1668,8 +1672,24 @@ function showSettings(){
 
  $('clearHistory').addEventListener('click',()=>{if(!confirm('Clear NOVA browsing history?'))return;visited=[];try{localStorage.removeItem('nova:history')}catch{}});
  $('resetPreferences').addEventListener('click',()=>{if(!confirm('Reset optional NOVA preferences to their defaults?'))return;Object.keys(defaults).forEach(k=>{try{localStorage.removeItem('nova:pref:'+k)}catch{}});panel.remove();showSettings()});
+ const backupText=$('novaBackupText'),backupStatus=$('novaBackupStatus');
+ $('novaBackupCopy').addEventListener('click',async()=>{
+  const data={};try{for(let i=0;i<localStorage.length;i++){const key=localStorage.key(i);if(key&&key.startsWith('nova:'))data[key]=localStorage.getItem(key)}}catch(e){backupStatus.textContent='Could not read browser storage.';return}
+  const backup=JSON.stringify({format:'nova-workspace-backup',version:1,createdAt:new Date().toISOString(),data},null,2);
+  backupText.value=backup;backupText.focus();backupText.select();
+  try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(backup);backupStatus.textContent='Backup copied. Keep it somewhere private.'}else backupStatus.textContent='Backup ready. Copy the selected text manually.'}catch(e){backupStatus.textContent='Backup ready. Copy the selected text manually.'}
+ });
+ $('novaBackupRestore').addEventListener('click',()=>{
+  let backup;try{if(backupText.value.length>2*1024*1024)throw Error('Backup is larger than 2 MB.');backup=JSON.parse(backupText.value)}catch(e){backupStatus.textContent=e.message==='Backup is larger than 2 MB.'?e.message:'That backup is not valid JSON.';return}
+  if(!backup||backup.format!=='nova-workspace-backup'||backup.version!==1||!backup.data||typeof backup.data!=='object'||Array.isArray(backup.data)){backupStatus.textContent='This is not a supported NOVA backup.';return}
+  const entries=Object.entries(backup.data);
+  if(!entries.length||entries.length>500||entries.some(([key,value])=>!key.startsWith('nova:')||typeof value!=='string')){backupStatus.textContent='Backup contents failed validation.';return}
+  if(!confirm('Restore '+entries.length+' NOVA data items? Matching items will be replaced. This page will reload.'))return;
+  try{for(const [key,value] of entries)localStorage.setItem(key,value);backupStatus.textContent='Backup restored. Reloading…';location.reload()}catch(e){backupStatus.textContent='Restore stopped: browser storage may be full.'}
+ });
+
  $('saveWispFallback').addEventListener('click',()=>{const status=$('wispFallbackStatus');try{const saved=window.NOVAWisp.setFallbackEndpoint($('wispFallbackEndpoint').value);$('wispFallbackEndpoint').value=saved;status.textContent=saved?'Backup relay saved. It will be tried only if the primary cannot connect.':'Backup relay cleared. Only the primary will be used.';status.style.color='var(--muted)'}catch(error){status.textContent=error.message;status.style.color='#e49b9b'}});
- const updateButton=$('novaUpdateButton'),updateStatus=$('updateStatus'),NOVA_BUILD_PARENT='3e81895d1ee8f6d5e70afa21668aa432d897ca51';
+ const updateButton=$('novaUpdateButton'),updateStatus=$('updateStatus'),NOVA_BUILD_PARENT='765b5fbd4438f100946b9984240d9a25752bbaeb';
  let updateAvailable=false,updateCheckBusy=false;
  async function checkNOVAUpdate(){if(updateCheckBusy||!panel.isConnected)return;updateCheckBusy=true;updateButton.disabled=true;updateButton.textContent='Checking…';try{const response=await fetch('https://api.github.com/repos/KaiDevious/NOVA-OS/commits?path=index.html&per_page=1&t='+Date.now(),{cache:'no-store',headers:{'Accept':'application/vnd.github+json'}});if(!response.ok)throw Error('Update check unavailable');const commits=await response.json(),latest=commits&&commits[0];if(!latest?.parents?.[0])throw Error('Could not read version');updateAvailable=latest.parents[0].sha!==NOVA_BUILD_PARENT;updateButton.classList.toggle('ready',updateAvailable);updateButton.textContent=updateAvailable?'↻ Update':'✓ Check update';updateStatus.textContent=updateAvailable?'A newer NOVA file is available. Select Update to reload.':'NOVA is up to date.'}catch(e){updateStatus.textContent='Could not check right now. Try again.';updateButton.textContent='✓ Check update'}finally{updateCheckBusy=false;updateButton.disabled=false}}
  updateButton.addEventListener('click',async()=>{if(!updateAvailable){checkNOVAUpdate();return}try{const response=await fetch('https://api.github.com/repos/KaiDevious/NOVA-OS/commits?path=index.html&per_page=1&t='+Date.now(),{cache:'no-store',headers:{'Accept':'application/vnd.github+json'}});if(!response.ok)throw Error('Could not confirm update version');const commits=await response.json(),latest=commits&&commits[0];if(!latest?.parents?.[0]?.sha)throw Error('Could not read update version');document.cookie='Version='+encodeURIComponent(latest.parents[0].sha)+'; Path=/; Max-Age=31536000; SameSite=Lax';document.cookie='VersionStart=0; Path=/; Max-Age=31536000; SameSite=Lax';location.reload()}catch(e){updateStatus.textContent='Update could not be prepared. Check again and retry.'}});
@@ -1744,7 +1764,7 @@ setInterval(()=>{const d=new Date();const clock=$('taskbarClock');if(clock)clock
 
 <script>
 (function(){
-  const RELEASE_VERSION='3e81895d1ee8f6d5e70afa21668aa432d897ca51';
+  const RELEASE_VERSION='765b5fbd4438f100946b9984240d9a25752bbaeb';
   function cookie(name){const item=document.cookie.split('; ').find(part=>part.startsWith(name+'='));return item?decodeURIComponent(item.slice(name.length+1)):''}
   function show(){
     if(document.getElementById('nova-update-oobe'))return;
