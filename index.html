@@ -1040,10 +1040,9 @@ button:active:not(:disabled),.action-btn:active:not(:disabled){filter:brightness
 /* Keep ambient decoration cheap: no full-screen blur filters or hidden-tab animation work. */
 .nova-macos:after{filter:none!important;animation:none!important;opacity:.28!important}
 html.nova-tab-hidden *,html.nova-tab-hidden *:before,html.nova-tab-hidden *:after{animation-play-state:paused!important}
-#nova-startup-intro,#nova-update-oobe{will-change:opacity}
+#nova-startup-intro{will-change:opacity}
 #nova-startup-intro .startup-stage:before,#nova-startup-intro .startup-stage:after,
-#nova-startup-intro:before,#nova-startup-intro:after,
-#nova-update-oobe:before,#nova-update-oobe:after{will-change:transform,opacity}
+#nova-startup-intro:before,#nova-startup-intro:after{will-change:transform,opacity}
 
 #nova-startup-intro{isolation:isolate;contain:layout paint style}
 #nova-startup-intro:before,#nova-startup-intro:after{content:"";position:absolute;left:50%;top:50%;width:min(74vmin,620px);aspect-ratio:1;border:1px solid #b996ff35;border-radius:50%;pointer-events:none;opacity:0;transform:translate(-50%,-50%) scale(.52);animation:nova-stage-ring 2.6s cubic-bezier(.16,.72,.22,1) .55s both}
@@ -1053,14 +1052,6 @@ html.nova-tab-hidden *,html.nova-tab-hidden *:before,html.nova-tab-hidden *:afte
 #nova-startup-intro .startup-stage:after{content:"";position:absolute;z-index:3;inset:-45vh -50vw;background:linear-gradient(110deg,transparent 43%,#e8d8ff12 49%,#ffffff35 50%,#b88cff16 51%,transparent 57%);opacity:0;transform:translateX(-45%);animation:nova-stage-flash .8s ease-out 4.35s both;pointer-events:none}
 #nova-startup-intro .startup-orb,#nova-startup-intro .startup-particles i,#nova-startup-intro .startup-app-icon{backface-visibility:hidden}
 #nova-startup-intro .startup-bottomline i b{box-shadow:0 0 9px #a879ff88}
-#nova-update-oobe{isolation:isolate;overflow:hidden;contain:layout paint style}
-#nova-update-oobe:before,#nova-update-oobe:after{content:"";position:absolute;left:50%;top:42%;width:min(72vmin,660px);aspect-ratio:1;border:1px solid #b996ff2c;border-radius:50%;pointer-events:none;opacity:0;transform:translate(-50%,-50%) scale(.55);animation:nova-update-ring 2.1s cubic-bezier(.16,.72,.22,1) both}
-#nova-update-oobe:after{width:min(94vmin,850px);border-color:#8e62df20;animation-delay:.18s}
-#nova-update-oobe .oobe-inner{position:relative;z-index:1}
-#nova-update-oobe .oobe-brand{position:relative;text-shadow:0 0 26px #9d72ff66,0 0 70px #7445c944}
-#nova-update-oobe .oobe-line{box-shadow:0 0 18px #986bff25}
-#nova-update-oobe .oobe-line:after{animation-iteration-count:2}
-#nova-update-oobe button{transition:transform .18s ease,filter .18s ease}
 @keyframes nova-stage-ring{0%{opacity:0;transform:translate(-50%,-50%) scale(.52)}18%{opacity:.9}100%{opacity:0;transform:translate(-50%,-50%) scale(1.08)}}
 @keyframes nova-stage-core{0%{opacity:0;transform:scale(.55)}35%{opacity:1}100%{opacity:.38;transform:scale(1.22)}}
 @keyframes nova-stage-flash{0%{opacity:0;transform:translateX(-45%)}28%{opacity:1}100%{opacity:0;transform:translateX(45%)}}
@@ -1578,7 +1569,7 @@ function showSettings(){
  function activate(tab){nav.forEach(b=>b.classList.toggle('active',b.dataset.settingsTab===tab));pages.forEach(p=>p.classList.toggle('active',p.dataset.settingsPage===tab));title.textContent=nav.find(b=>b.dataset.settingsTab===tab)?.textContent.trim()||'Settings';$('settingsContent').scrollTop=0}
  nav.forEach(b=>b.addEventListener('click',()=>activate(b.dataset.settingsTab)));
  $('settingsSearch').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase();if(!q)return;const match=pages.find(p=>p.textContent.toLowerCase().includes(q));if(match)activate(match.dataset.settingsPage)});
- const defaults={restoreWorkspace:true,confirmCloseTabs:false,welcomeTips:true,language:'en',density:'comfortable',transparency:true,reduceMotion:false,desktopWidgets:true,searchProvider:'duckduckgo',homepage:'nova',newTabLinks:false,showBookmarks:true,addressSuggestions:true,externalLinkWarning:false,doNotTrack:false,clearHistoryOnExit:false,showMotd:true,updateAnnouncements:true,quietMode:false,autoUpdateChecks:true,startupAnimation:true};
+ const defaults={restoreWorkspace:true,confirmCloseTabs:false,welcomeTips:true,language:'en',density:'comfortable',transparency:true,reduceMotion:false,desktopWidgets:true,searchProvider:'duckduckgo',homepage:'nova',newTabLinks:false,showBookmarks:true,addressSuggestions:true,externalLinkWarning:false,doNotTrack:false,clearHistoryOnExit:false,showMotd:true,updateAnnouncements:true,quietMode:false,startupAnimation:true};
  panel.querySelectorAll('[data-pref]').forEach(el=>{const key=el.dataset.pref;let saved;try{saved=localStorage.getItem('nova:pref:'+key)}catch{}if(saved!==null){if(el.type==='checkbox')el.checked=saved==='true';else el.value=saved}else if(Object.prototype.hasOwnProperty.call(defaults,key)){if(el.type==='checkbox')el.checked=!!defaults[key];else el.value=defaults[key]}});
  function setPref(key,value){try{localStorage.setItem('nova:pref:'+key,String(value))}catch{}}
  panel.querySelectorAll('[data-pref]').forEach(el=>el.addEventListener('change',()=>{const value=el.type==='checkbox'?el.checked:el.value;setPref(el.dataset.pref,value);if(el.dataset.pref==='density'){document.documentElement.dataset.novaDensity=value;try{localStorage.setItem('nova:density',JSON.stringify(value))}catch{}}if(el.dataset.pref==='accentColor'){document.documentElement.style.setProperty('--accent',value);try{localStorage.setItem('nova:accentHex',value)}catch{}}if(el.dataset.pref==='reduceMotion')document.documentElement.dataset.reduceMotion=el.checked?'true':'false';if(el.dataset.pref==='showBookmarks')$('bookmarks').style.display=el.checked?'flex':'none';if(el.dataset.pref==='startupAnimation'){try{localStorage.setItem('nova:startup-animation',el.checked?'on':'off')}catch{}}if(['showMotd','quietMode'].includes(el.dataset.pref))window.dispatchEvent(new Event('nova-notifications-change'));}));
