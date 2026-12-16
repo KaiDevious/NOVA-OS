@@ -1050,6 +1050,12 @@ button:active:not(:disabled),.action-btn:active:not(:disabled){filter:brightness
 
 <style id="nova-cinematic-performance">
 /* High-impact NOVA scenes: static gradients + compositor-friendly transforms/opacity. */
+/* Center startup energy rings on the animation stage, not the full viewport. */
+#nova-startup-intro:before,#nova-startup-intro:after{display:none!important}
+#nova-startup-intro .startup-ring{position:absolute;z-index:1;left:50%;top:50%;width:190px;height:190px;border:1px solid #c5a2ff66;border-radius:50%;pointer-events:none;opacity:0;transform:translate(-50%,-50%) scale(.42);box-shadow:0 0 22px #9c69ff22,inset 0 0 18px #9c69ff0c;animation:nova-centered-ring 1.75s cubic-bezier(.16,.72,.22,1) 1.28s both}
+#nova-startup-intro .startup-ring-b{width:270px;height:270px;border-color:#9a70e944;animation-delay:1.58s}
+@keyframes nova-centered-ring{0%{opacity:0;transform:translate(-50%,-50%) scale(.42)}16%{opacity:.82}100%{opacity:0;transform:translate(-50%,-50%) scale(1.08)}}
+@media(prefers-reduced-motion:reduce){#nova-startup-intro .startup-ring{display:none!important}}
 /* Keep ambient decoration cheap: no full-screen blur filters or hidden-tab animation work. */
 .nova-macos:after{filter:none!important;animation:none!important;opacity:.28!important}
 html.nova-tab-hidden *,html.nova-tab-hidden *:before,html.nova-tab-hidden *:after{animation-play-state:paused!important}
@@ -1610,7 +1616,7 @@ function showSettings(){
   const code=String(devCode.value||'').trim();
   if(code==='1'){
    if(!confirm('Run the NOVA test update? The page will reload, play startup, then show the Updated! test screen.'))return;
-   document.cookie='Version='+encodeURIComponent('853a7a0abed6d2a24b840b09f1c6f771a6c53c33')+'; Path=/; Max-Age=31536000; SameSite=Lax';
+   document.cookie='Version='+encodeURIComponent('00a41baeacca839530dcb888ef13d8e2f13b450f')+'; Path=/; Max-Age=31536000; SameSite=Lax';
    document.cookie='VersionStart=0; Path=/; Max-Age=31536000; SameSite=Lax';
    devStatus.textContent='Test update queued. Reloading NOVA…';
    location.reload();
@@ -1630,7 +1636,7 @@ function showSettings(){
   }else if(code==='6'){
    const report=[
     'NOVA diagnostic report',
-    'Build parent: 853a7a0abed6d2a24b840b09f1c6f771a6c53c33',
+    'Build parent: 00a41baeacca839530dcb888ef13d8e2f13b450f',
     'Page: '+location.origin+location.pathname,
     'Browser: '+navigator.userAgent,
     'Platform: '+(navigator.platform||'unknown'),
@@ -1663,7 +1669,7 @@ function showSettings(){
  $('clearHistory').addEventListener('click',()=>{if(!confirm('Clear NOVA browsing history?'))return;visited=[];try{localStorage.removeItem('nova:history')}catch{}});
  $('resetPreferences').addEventListener('click',()=>{if(!confirm('Reset optional NOVA preferences to their defaults?'))return;Object.keys(defaults).forEach(k=>{try{localStorage.removeItem('nova:pref:'+k)}catch{}});panel.remove();showSettings()});
  $('saveWispFallback').addEventListener('click',()=>{const status=$('wispFallbackStatus');try{const saved=window.NOVAWisp.setFallbackEndpoint($('wispFallbackEndpoint').value);$('wispFallbackEndpoint').value=saved;status.textContent=saved?'Backup relay saved. It will be tried only if the primary cannot connect.':'Backup relay cleared. Only the primary will be used.';status.style.color='var(--muted)'}catch(error){status.textContent=error.message;status.style.color='#e49b9b'}});
- const updateButton=$('novaUpdateButton'),updateStatus=$('updateStatus'),NOVA_BUILD_PARENT='853a7a0abed6d2a24b840b09f1c6f771a6c53c33';
+ const updateButton=$('novaUpdateButton'),updateStatus=$('updateStatus'),NOVA_BUILD_PARENT='00a41baeacca839530dcb888ef13d8e2f13b450f';
  let updateAvailable=false,updateCheckBusy=false;
  async function checkNOVAUpdate(){if(updateCheckBusy||!panel.isConnected)return;updateCheckBusy=true;updateButton.disabled=true;updateButton.textContent='Checking…';try{const response=await fetch('https://api.github.com/repos/KaiDevious/NOVA-OS/commits?path=index.html&per_page=1&t='+Date.now(),{cache:'no-store',headers:{'Accept':'application/vnd.github+json'}});if(!response.ok)throw Error('Update check unavailable');const commits=await response.json(),latest=commits&&commits[0];if(!latest?.parents?.[0])throw Error('Could not read version');updateAvailable=latest.parents[0].sha!==NOVA_BUILD_PARENT;updateButton.classList.toggle('ready',updateAvailable);updateButton.textContent=updateAvailable?'↻ Update':'✓ Check update';updateStatus.textContent=updateAvailable?'A newer NOVA file is available. Select Update to reload.':'NOVA is up to date.'}catch(e){updateStatus.textContent='Could not check right now. Try again.';updateButton.textContent='✓ Check update'}finally{updateCheckBusy=false;updateButton.disabled=false}}
  updateButton.addEventListener('click',async()=>{if(!updateAvailable){checkNOVAUpdate();return}try{const response=await fetch('https://api.github.com/repos/KaiDevious/NOVA-OS/commits?path=index.html&per_page=1&t='+Date.now(),{cache:'no-store',headers:{'Accept':'application/vnd.github+json'}});if(!response.ok)throw Error('Could not confirm update version');const commits=await response.json(),latest=commits&&commits[0];if(!latest?.parents?.[0]?.sha)throw Error('Could not read update version');document.cookie='Version='+encodeURIComponent(latest.parents[0].sha)+'; Path=/; Max-Age=31536000; SameSite=Lax';document.cookie='VersionStart=0; Path=/; Max-Age=31536000; SameSite=Lax';location.reload()}catch(e){updateStatus.textContent='Update could not be prepared. Check again and retry.'}});
@@ -1738,7 +1744,7 @@ setInterval(()=>{const d=new Date();const clock=$('taskbarClock');if(clock)clock
 
 <script>
 (function(){
-  const RELEASE_VERSION='853a7a0abed6d2a24b840b09f1c6f771a6c53c33';
+  const RELEASE_VERSION='00a41baeacca839530dcb888ef13d8e2f13b450f';
   function cookie(name){const item=document.cookie.split('; ').find(part=>part.startsWith(name+'='));return item?decodeURIComponent(item.slice(name.length+1)):''}
   function show(){
     if(document.getElementById('nova-update-oobe'))return;
@@ -1788,7 +1794,7 @@ setInterval(()=>{const d=new Date();const clock=$('taskbarClock');if(clock)clock
     const particles=Array.from({length:14},(_,i)=>{const angle=(Math.PI*2*i)/22,dist=75+(i%4)*15;return '<i style="--dx:'+Math.cos(angle)*dist+'px;--dy:'+Math.sin(angle)*dist+'px;--delay:'+(i%5)*.025+'s"></i>'}).join('');
     const appIcons=[['◉','Browser'],['▣','Gaming'],['▤','Files'],['✎','Notes'],['▦','Calendar'],['⌗','Calculator'],['>_','Terminal'],['♫','Music']];
     const orbitIcons=appIcons.map((item,i)=>{const angle=(-Math.PI/2)+(Math.PI*2*i/appIcons.length),dist=112+(i%2)*22;return '<span class="startup-app-icon" aria-hidden="true" style="--dx:'+Math.cos(angle)*dist+'px;--dy:'+Math.sin(angle)*dist+'px;--icon-delay:'+(i*.075)+'s"><b>'+item[0]+'</b><small>'+item[1]+'</small></span>'}).join('');
-    intro.innerHTML='<div class="startup-topline"><span class="startup-mini-mark">✦</span><span>NOVA SYSTEMS</span><span class="startup-topline-state">INITIALIZING</span></div><div class="startup-stage"><div class="startup-orb"></div><div class="startup-particles">'+particles+'</div><div class="startup-icon-orbit">'+orbitIcons+'</div><div class="startup-logo"><span class="startup-letter startup-n">N</span><span class="startup-letter startup-o">O</span><span class="startup-letter startup-v">V</span><span class="startup-letter startup-a">A</span></div></div><div class="startup-caption">YOUR SPACE. YOUR WAY.</div><div class="startup-bottomline"><span>PREPARING YOUR WORKSPACE</span><span class="startup-ready">READY WHEN YOU ARE</span><i><b></b></i></div><button class="startup-skip" type="button">SKIP INTRO <span>↗</span></button>';
+    intro.innerHTML='<div class="startup-topline"><span class="startup-mini-mark">✦</span><span>NOVA SYSTEMS</span><span class="startup-topline-state">INITIALIZING</span></div><div class="startup-stage"><span class="startup-ring startup-ring-a" aria-hidden="true"></span><span class="startup-ring startup-ring-b" aria-hidden="true"></span><div class="startup-orb"></div><div class="startup-particles">'+particles+'</div><div class="startup-icon-orbit">'+orbitIcons+'</div><div class="startup-logo"><span class="startup-letter startup-n">N</span><span class="startup-letter startup-o">O</span><span class="startup-letter startup-v">V</span><span class="startup-letter startup-a">A</span></div></div><div class="startup-caption">YOUR SPACE. YOUR WAY.</div><div class="startup-bottomline"><span>PREPARING YOUR WORKSPACE</span><span class="startup-ready">READY WHEN YOU ARE</span><i><b></b></i></div><button class="startup-skip" type="button">SKIP INTRO <span>↗</span></button>';
     document.body.appendChild(intro);
     requestAnimationFrame(()=>intro.classList.add('play'));
     let finished=false,timer=null;function finish(){if(finished)return;finished=true;if(timer)clearTimeout(timer);document.removeEventListener('keydown',keySkip);intro.classList.add('fade');setTimeout(()=>{intro.remove();done();window.dispatchEvent(new Event('nova-startup-finished'))},420)}
