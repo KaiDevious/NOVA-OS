@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#04070b"><meta name="description" content="NOVA — kOS Side Project. A focused workspace for browsing and apps.">
+<meta name="theme-color" content="#04070b"><meta name="nova-build-sha" content="__NOVA_BUILD_SHA__"><meta name="description" content="NOVA — kOS Side Project. A focused workspace for browsing and apps.">
 <link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./nova-icon.svg" type="image/svg+xml">
 <title>NOVA</title>
 <style>
@@ -97,8 +97,7 @@ button{transition:background-color .14s ease,border-color .14s ease,color .14s e
 .history-entry{border-radius:8px}
 .settings-panel{padding:21px}
 .settings-panel h2{letter-spacing:-.02em}
-.setting-row{padding:14px 0}
-.setting-row select{padding:7px 10px;border:1px solid #ffffff20;border-radius:8px;background:#1b1821;color:#f0ebf3}
+.setting-row{padding:14px 0}.setting-row select{padding:7px 10px;border:1px solid #ffffff20;border-radius:8px;background:#1b1821;color:#f0ebf3}
 .action-btn{border-radius:9px;background:#765d87}
 .framebar button{border-color:#ffffff24;border-radius:9px;background:#211e27e8}
 .framebar button:hover{background:#44354e}
@@ -197,8 +196,7 @@ html,body,.browser{background:#100d1c}.tabs{height:48px;padding:7px 12px 0;backg
 .os-recent-list{display:grid;gap:3px}
 .os-recent-item{display:flex;align-items:center;gap:8px;width:100%;min-width:0;padding:7px 5px;border:0;border-radius:8px;background:transparent;color:#eee8f4;text-align:left}
 .os-recent-item:hover{background:#ffffff0c}
-.os-recent-favicon{display:grid;place-items:center;width:25px;height:25px;flex:none;border-radius:8px;background:#9a7db329;color:#d7c0e6;font-size:11px}
-.os-recent-item>span:nth-child(2){flex:1;min-width:0}
+.os-recent-favicon{display:grid;place-items:center;width:25px;height:25px;flex:none;border-radius:8px;background:#9a7db329;color:#d7c0e6;font-size:11px}.os-recent-item>span:nth-child(2){flex:1;min-width:0}
 .os-recent-item b,.os-recent-item small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .os-recent-item b{font-size:9px;font-weight:650}.os-recent-item small{margin-top:3px;color:#9f95a9;font-size:8px}
 .os-recent-item i{font-size:10px;color:#8c8298;font-style:normal}
@@ -297,8 +295,7 @@ html,body,.browser{background:#100d1c}.tabs{height:48px;padding:7px 12px 0;backg
  .os-menubar{padding:0 12px}.os-workspace{inset:42px 0 58px}
  .os-welcome-card{padding:18px 8px}.os-dock-wrap{height:54px}
  .os-dock{height:54px;gap:3px;padding:0 8px}
- .os-dock-launch{left:8px;width:35px;height:35px}
- .os-dock-app{width:34px;height:35px}
+ .os-dock-launch{left:8px;width:35px;height:35px} .os-dock-app{width:34px;height:35px}
  .start-menu{bottom:62px;padding:16px}
  .start-menu-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
  .start-menu-foot{flex-wrap:wrap}
@@ -397,8 +394,7 @@ html,body,.browser{background:#100d1c}.tabs{height:48px;padding:7px 12px 0;backg
 .os-dock{background:transparent}
 .os-dock-app,.os-dock-launch{color:#d9e7f7;border-color:transparent}
 .os-dock-app:hover,.os-dock-launch:hover{background:#86c8ff18!important;border-color:#86c8ff28}
-.os-dock-launch{background:#163b70!important;color:#eaf5ff}
-.os-dock-divider{background:#86c8ff30}
+.os-dock-launch{background:#163b70!important;color:#eaf5ff}.os-dock-divider{background:#86c8ff30}
 .start-menu{background:#090e17f2;border-color:#86c8ff35;color:#e2ebf5;box-shadow:0 24px 80px #000c}
 .start-menu-head{border-bottom-color:#86c8ff24;color:#dce8f6;letter-spacing:.13em;font-family:Sora,Inter,system-ui,sans-serif}
 .start-menu-head .kos-logo{width:30px;height:30px;padding:2px;background:#0b1727;border:1px solid #86c8ff30}
@@ -497,8 +493,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 .os-recent-head{display:flex;align-items:center;justify-content:space-between;margin:34px 0 13px;font-size:10px;font-weight:800;letter-spacing:.15em}
 .os-favorite-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}
 .os-favorite{min-height:88px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:11px;padding:14px 16px;border-radius:14px;text-align:left;box-shadow:inset 0 1px #ffffff06}
-.os-favorite:hover{transform:translateY(-3px);box-shadow:0 12px 30px #0004,inset 0 1px #ffffff0b}
-.os-favorite:active{transform:translateY(-1px) scale(.99)}
+.os-favorite:hover{transform:translateY(-3px);box-shadow:0 12px 30px #0004,inset 0 1px #ffffff0b}.os-favorite:active{transform:translateY(-1px) scale(.99)}
 .os-favorite span{width:31px;height:31px;display:grid;place-items:center;border-radius:9px;font-size:16px}
 .os-favorite b{font-size:12px;font-weight:650;letter-spacing:.005em}
 .os-dock-wrap{height:72px;padding:9px 18px max(9px,env(safe-area-inset-bottom));box-shadow:0 -12px 40px #0003}
@@ -597,8 +592,7 @@ button,.desktop-favorite,.shortcut,.desktop-app {
  --bg:#08060d;--surface:#100c18;--surface2:#171020;--surface3:#21152f;
  --text:#f7f2ff;--muted:#b9adc9;--subtle:#897b9d;
  --accent:#a879ff;--line:#b58aff26;--hover:#a879ff16;
- --nova-purple:#9b5cff;--nova-violet:#7138d4;--nova-lilac:#d2b5ff;
-}
+ --nova-purple:#9b5cff;--nova-violet:#7138d4;--nova-lilac:#d2b5ff;}
 html,body,.browser{background:var(--bg);color:var(--text)}
 body{background:radial-gradient(ellipse at 50% -25%,#32145b66,transparent 58%),#08060d}
 .tabs{background:#09070f;border-color:#a879ff25}
@@ -697,8 +691,7 @@ html[data-reduce-motion="true"] *,html[data-reduce-motion="true"] *::before,html
 .nova-settings-sidebar{display:flex;flex-direction:column;min-height:0;padding:26px 17px 18px;background:linear-gradient(180deg,#211a2b,#191620);border-right:1px solid #ffffff13}
 .nova-settings-brand{display:flex;align-items:center;gap:11px;padding:0 9px 25px}.nova-settings-brand .brand-mark{width:37px;height:37px;border-radius:12px;font-size:19px}.nova-settings-brand b{display:block;font-size:14px;letter-spacing:.18em}.nova-settings-brand small{display:block;margin-top:3px;color:#95899f;font-size:10px}
 .nova-settings-search{height:38px;display:flex;align-items:center;gap:9px;padding:0 11px;border:1px solid #ffffff18;border-radius:10px;background:#ffffff08;color:#a99db5}.nova-settings-search input{width:100%;border:0;outline:0;background:transparent;color:#f4eff8;font-size:12px}.nova-settings-nav{display:grid;gap:5px;margin-top:22px}.nova-settings-nav button{display:flex;align-items:center;gap:12px;padding:11px 12px;border:1px solid transparent;border-radius:9px;background:transparent;color:#b9afc3;text-align:left;font-size:12px}.nova-settings-nav button i{width:19px;font-style:normal;text-align:center;color:#b89bca;font-size:16px}.nova-settings-nav button:hover{background:#ffffff09;color:#fff}.nova-settings-nav button.active{background:#8d69a522;border-color:#b28bcc35;color:#fff}.nova-settings-sidebar-foot{display:flex;align-items:center;gap:8px;margin-top:auto;padding:13px 10px 0;border-top:1px solid #ffffff12;color:#968ba0;font-size:10px}.nova-settings-online{width:7px;height:7px;border-radius:50%;background:#8fc8a3;box-shadow:0 0 10px #8fc8a366}
-.nova-settings-main{display:flex;flex-direction:column;min-width:0;min-height:0;background:radial-gradient(ellipse at 78% 0%,#65447d18,transparent 38%),#19161f}.nova-settings-header{height:91px;flex-shrink:0;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(22px,5vw,70px);border-bottom:1px solid #ffffff12}.nova-settings-eyebrow{color:#ad91bf;font-size:9px;font-weight:750;letter-spacing:.2em}.nova-settings-header h2{margin:5px 0 0;font-size:25px;font-weight:620;letter-spacing:-.04em}.nova-settings-header .iconbtn{width:38px;height:38px;border:1px solid #ffffff18;border-radius:11px;background:#ffffff08;font-size:22px}.nova-settings-scroll{width:min(900px,100%);margin:0 auto;padding:30px clamp(22px,5vw,70px) 60px;overflow:auto;flex:1;min-height:0}.nova-settings-page{display:none}.nova-settings-page.active{display:block;animation:nova-settings-in .18s ease}.nova-settings-intro{margin:0 0 26px;color:#a99eb3;font-size:12px;line-height:1.6}.nova-settings-page h3{margin:26px 0 8px;color:#cbbbd6;font-size:10px;letter-spacing:.15em;text-transform:uppercase}.nova-settings-page .setting-row{min-height:65px;padding:14px 4px;border-top:1px solid #ffffff12;color:#eee8f3}.nova-settings-page .setting-row strong{font-size:12px;font-weight:620}.nova-settings-page .setting-row small{max-width:520px;color:#93899d;font-size:10px;line-height:1.5}.nova-settings-page .setting-row input[type=checkbox]{width:18px;height:18px;accent-color:#a78bfa}.nova-settings-page select,.nova-settings-page input[type=color],.nova-settings-inline input{min-width:130px;max-width:190px;padding:8px 10px;border:1px solid #ffffff1e;border-radius:8px;background:#26212d;color:#eee8f3;font-size:11px}.nova-settings-page input[type=color]{min-width:48px;width:48px;height:32px;padding:3px}.nova-settings-page .action-btn{padding:8px 13px;font-size:11px}.nova-settings-inline{display:flex;gap:8px;margin:12px 0 5px}.nova-settings-inline input{flex:1;max-width:none;min-width:0}.nova-settings-chip{padding:5px 9px;border:1px solid #79bd9230;border-radius:20px;background:#79bd9210;color:#a8d4b5;font-size:10px}.nova-about-card{display:flex;flex-direction:column;align-items:center;margin:18px 0 26px;padding:35px 20px;border:1px solid #ffffff15;border-radius:18px;background:linear-gradient(145deg,#34283f99,#211c29)}.nova-about-orb{width:58px;height:58px;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle at 32% 25%,#f4eaff,#a77bdf 30%,#4b2676 75%);box-shadow:0 0 35px #9866d966;font-size:24px;font-weight:800}.nova-about-card h3{margin:15px 0 0;color:#fff;font-size:17px;letter-spacing:.2em}.nova-about-card p{margin:5px 0;color:#bba8ca;font-size:11px}.nova-about-card span{color:#93899d;font-size:10px}.nova-settings-page a{color:#c6a8dc;font-size:11px;text-decoration:none}
-@keyframes nova-settings-in{from{opacity:.5;transform:translateY(4px)}to{opacity:1;transform:none}}
+.nova-settings-main{display:flex;flex-direction:column;min-width:0;min-height:0;background:radial-gradient(ellipse at 78% 0%,#65447d18,transparent 38%),#19161f}.nova-settings-header{height:91px;flex-shrink:0;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(22px,5vw,70px);border-bottom:1px solid #ffffff12}.nova-settings-eyebrow{color:#ad91bf;font-size:9px;font-weight:750;letter-spacing:.2em}.nova-settings-header h2{margin:5px 0 0;font-size:25px;font-weight:620;letter-spacing:-.04em}.nova-settings-header .iconbtn{width:38px;height:38px;border:1px solid #ffffff18;border-radius:11px;background:#ffffff08;font-size:22px}.nova-settings-scroll{width:min(900px,100%);margin:0 auto;padding:30px clamp(22px,5vw,70px) 60px;overflow:auto;flex:1;min-height:0}.nova-settings-page{display:none}.nova-settings-page.active{display:block;animation:nova-settings-in .18s ease}.nova-settings-intro{margin:0 0 26px;color:#a99eb3;font-size:12px;line-height:1.6}.nova-settings-page h3{margin:26px 0 8px;color:#cbbbd6;font-size:10px;letter-spacing:.15em;text-transform:uppercase}.nova-settings-page .setting-row{min-height:65px;padding:14px 4px;border-top:1px solid #ffffff12;color:#eee8f3}.nova-settings-page .setting-row strong{font-size:12px;font-weight:620}.nova-settings-page .setting-row small{max-width:520px;color:#93899d;font-size:10px;line-height:1.5}.nova-settings-page .setting-row input[type=checkbox]{width:18px;height:18px;accent-color:#a78bfa}.nova-settings-page select,.nova-settings-page input[type=color],.nova-settings-inline input{min-width:130px;max-width:190px;padding:8px 10px;border:1px solid #ffffff1e;border-radius:8px;background:#26212d;color:#eee8f3;font-size:11px}.nova-settings-page input[type=color]{min-width:48px;width:48px;height:32px;padding:3px}.nova-settings-page .action-btn{padding:8px 13px;font-size:11px}.nova-settings-inline{display:flex;gap:8px;margin:12px 0 5px}.nova-settings-inline input{flex:1;max-width:none;min-width:0}.nova-settings-chip{padding:5px 9px;border:1px solid #79bd9230;border-radius:20px;background:#79bd9210;color:#a8d4b5;font-size:10px}.nova-about-card{display:flex;flex-direction:column;align-items:center;margin:18px 0 26px;padding:35px 20px;border:1px solid #ffffff15;border-radius:18px;background:linear-gradient(145deg,#34283f99,#211c29)}.nova-about-orb{width:58px;height:58px;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle at 32% 25%,#f4eaff,#a77bdf 30%,#4b2676 75%);box-shadow:0 0 35px #9866d966;font-size:24px;font-weight:800}.nova-about-card h3{margin:15px 0 0;color:#fff;font-size:17px;letter-spacing:.2em}.nova-about-card p{margin:5px 0;color:#bba8ca;font-size:11px}.nova-about-card span{color:#93899d;font-size:10px}.nova-settings-page a{color:#c6a8dc;font-size:11px;text-decoration:none}@keyframes nova-settings-in{from{opacity:.5;transform:translateY(4px)}to{opacity:1;transform:none}}
 @media(max-width:680px){.settings-panel.nova-settings-full{grid-template-columns:68px minmax(0,1fr)}.nova-settings-sidebar{padding:15px 7px}.nova-settings-brand{justify-content:center;padding:0 0 17px}.nova-settings-brand>span+span,.nova-settings-search,.nova-settings-sidebar-foot{display:none}.nova-settings-nav{margin-top:12px}.nova-settings-nav button{justify-content:center;padding:12px 4px;font-size:0}.nova-settings-nav button i{font-size:18px}.nova-settings-header{height:76px;padding:0 17px}.nova-settings-header h2{font-size:21px}.nova-settings-scroll{padding:23px 17px 45px}.nova-settings-page .setting-row{gap:8px}.nova-settings-page .setting-row>span:first-child{min-width:0}.nova-settings-page select{min-width:104px;max-width:125px}.nova-settings-page .setting-row small{max-width:220px}}
 @media(prefers-reduced-motion:reduce){.nova-settings-page.active{animation:none}}
 
@@ -797,8 +790,7 @@ html[data-reduce-motion="true"] *,html[data-reduce-motion="true"] *::before,html
 .nova-macos .os-menubar{height:34px;padding:0 15px;background:#130d20b8;border:0;border-bottom:1px solid #ffffff1c;backdrop-filter:blur(28px);-webkit-backdrop-filter:blur(28px)}
 .nova-macos .os-menu-left,.nova-macos .os-menu-right{gap:14px}
 .nova-macos .os-logo{width:23px;height:23px;border-radius:7px;background:linear-gradient(145deg,#a879ff,#6332aa);color:white;font-size:15px;box-shadow:0 2px 12px #9b5cff66}
-.nova-macos .os-appname{font-size:12px;font-weight:750;letter-spacing:.02em;color:#fff;margin-right:3px}
-.nova-macos .os-menu-action{border:0;background:transparent;padding:4px 3px;color:#d9cce9;cursor:pointer}
+.nova-macos .os-appname{font-size:12px;font-weight:750;letter-spacing:.02em;color:#fff;margin-right:3px}.nova-macos .os-menu-action{border:0;background:transparent;padding:4px 3px;color:#d9cce9;cursor:pointer}
 .nova-macos .os-menu-action:hover{color:white}
 .nova-macos .os-menu-right{gap:11px;color:#eee5f7}
 .nova-macos .os-status-icon{font-size:15px;color:#e8dcf5}
@@ -897,8 +889,7 @@ html[data-reduce-motion="true"] *,html[data-reduce-motion="true"] *::before,html
 #nova-startup-intro .startup-bottomline{position:absolute;bottom:clamp(28px,6vh,54px);left:clamp(22px,8vw,100px);right:clamp(22px,8vw,100px);display:grid;grid-template-columns:1fr auto;gap:10px 16px;color:#8f819f;font-size:8px;font-weight:750;letter-spacing:.16em}
 #nova-startup-intro .startup-ready{color:#bda5d4}
 #nova-startup-intro .startup-bottomline i{grid-column:1/-1;height:2px;border-radius:2px;background:#ffffff12;overflow:hidden}
-#nova-startup-intro .startup-bottomline i b{display:block;width:0;height:100%;background:linear-gradient(90deg,#7542c4,#d6b7ff);box-shadow:0 0 12px #a879ff;animation:nova-startup-progress 5.7s cubic-bezier(.2,.7,.2,1) .2s forwards}
-#nova-startup-intro .startup-skip{position:absolute;right:clamp(18px,4vw,46px);bottom:clamp(68px,11vh,92px);padding:8px 11px;border:1px solid #ffffff20;border-radius:20px;background:#ffffff08;color:#a99ab9;font-size:8px;font-weight:750;letter-spacing:.12em}
+#nova-startup-intro .startup-bottomline i b{display:block;width:0;height:100%;background:linear-gradient(90deg,#7542c4,#d6b7ff);box-shadow:0 0 12px #a879ff;animation:nova-startup-progress 5.7s cubic-bezier(.2,.7,.2,1) .2s forwards}#nova-startup-intro .startup-skip{position:absolute;right:clamp(18px,4vw,46px);bottom:clamp(68px,11vh,92px);padding:8px 11px;border:1px solid #ffffff20;border-radius:20px;background:#ffffff08;color:#a99ab9;font-size:8px;font-weight:750;letter-spacing:.12em}
 #nova-startup-intro .startup-skip:hover{border-color:#bd9be8aa;background:#a879ff18;color:#fff}
 #nova-startup-intro .startup-skip span{margin-left:5px;color:#d8c2f1}
 @keyframes nova-startup-progress{to{width:100%}}
@@ -997,8 +988,7 @@ button:active:not(:disabled),.action-btn:active:not(:disabled){filter:brightness
 @media(prefers-reduced-motion:reduce){.nova-macos:after,.nova-desktop-welcome,.nova-desktop-welcome:before,.nova-desktop-orb,.nova-desktop-orb:after,.nova-widget:nth-child(2){animation:none!important}.nova-widget,.nova-desktop-icon,.nova-desktop-glyph,.nova-dock .os-dock-app,.nova-dock .os-dock-launch,.nova-settings-page .setting-row,button{transition:none!important}}
 </style>
 <style id="nova-performance-pass">
-/* Keep the glass aesthetic while avoiding expensive full-screen blur and perpetual GPU work. */
-.nova-macos:after{animation:none!important;filter:none!important;opacity:.24!important;transform:none!important}
+/* Keep the glass aesthetic while avoiding expensive full-screen blur and perpetual GPU work. */.nova-macos:after{animation:none!important;filter:none!important;opacity:.24!important;transform:none!important}
 .nova-macos .nova-window,.nova-macos .os-dock,.nova-macos .os-menubar,.nova-macos .os-right-widget,.nova-macos .os-recent-card{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 .nova-macos .nova-window{background:linear-gradient(145deg,#191126f5,#0d0915f5)!important}
 .nova-macos .os-dock{background:#100a1bf2!important}
@@ -1097,8 +1087,7 @@ function paintDesktopRecent(){
  const items=visited.slice(0,3);
  list.innerHTML=items.length?items.map((v,i)=>'<button class="os-recent-item" data-recent="'+i+'"><span class="os-recent-favicon">◈</span><span><b>'+esc(v.title)+'</b><small>'+esc(v.url.replace('https://','').replace('http://',''))+'</small></span><i>↗</i></button>').join(''):'<div class="os-recent-empty">Your recent pages will appear here as you browse.</div>';
  list.querySelectorAll('[data-recent]').forEach(b=>b.addEventListener('click',()=>go(visited[+b.dataset.recent].url)));
- const all=$('desktopAllHistory');if(all)all.addEventListener('click',showHistory);
-}
+ const all=$('desktopAllHistory');if(all)all.addEventListener('click',showHistory);}
 
 const appCatalog=[
  {id:'browser',name:'NOVA Browser',icon:'🌐',kind:'browser'},
@@ -1197,8 +1186,7 @@ function openApp(id){
     stage.onclick=e=>{if(e.target.closest('[data-game-back]'))return back();const b=e.target.closest('[data-letter]');if(!b)return;const c=b.dataset.letter;used.push(c);if(!word.includes(c))bad++;draw();if(bad>=6)status('Game over — the word was '+word);else if(word.split('').every(x=>used.includes(x)))status('You got it!')};draw();
    }else if(id==='lights'){
     let cells=Array.from({length:25},()=>Math.random()<.45);const toggle=i=>{[i,i-5,i+5,i%5?i-1:-1,i%5<4?i+1:-1].forEach(n=>{if(n>=0&&n<25)cells[n]=!cells[n]})};
-    const draw=()=>{stage.innerHTML=shell('Lights Out','<p class="nova-game-muted">Switch off all the lights.</p><div class="nova-extra-grid lights-grid">'+cells.map((v,i)=>'<button class="nova-extra-tile light-tile '+(v?'lit':'')+'" data-light="'+i+'">'+(v?'●':'')+'</button>').join('')+'</div>','Tap a light to toggle it and its neighbors')};
-    stage.onclick=e=>{if(e.target.closest('[data-game-back]'))return back();const b=e.target.closest('[data-light]');if(!b)return;toggle(+b.dataset.light);draw();if(cells.every(v=>!v))status('All lights out — you win!')};draw();
+    const draw=()=>{stage.innerHTML=shell('Lights Out','<p class="nova-game-muted">Switch off all the lights.</p><div class="nova-extra-grid lights-grid">'+cells.map((v,i)=>'<button class="nova-extra-tile light-tile '+(v?'lit':'')+'" data-light="'+i+'">'+(v?'●':'')+'</button>').join('')+'</div>','Tap a light to toggle it and its neighbors')};    stage.onclick=e=>{if(e.target.closest('[data-game-back]'))return back();const b=e.target.closest('[data-light]');if(!b)return;toggle(+b.dataset.light);draw();if(cells.every(v=>!v))status('All lights out — you win!')};draw();
    }else if(id==='reaction'){
     let state='wait',start=0;const draw=msg=>{stage.innerHTML=shell('Reaction Test','<div style="padding:35px 10px;text-align:center"><button id="reactionButton" class="nova-game-action" style="min-width:190px;min-height:85px;font-size:17px">'+msg+'</button></div>','Wait for green, then tap as fast as you can')};
     draw('Start test');
@@ -1297,8 +1285,7 @@ function openApp(id){
     case 'ip':case 'netstat':print('Network details are hidden by the browser sandbox.');break;
     case 'ps':case 'top':print('PID   PROCESS\n001   nova-desktop\n002   nova-window-manager\n003   nova-terminal\n004   nova-browser (on demand)');break;
     case 'df':case 'free':print('Virtual storage: browser-managed · quota controlled by your browser.');break;
-    case 'reboot':print('Restarting NOVA workspace…','terminal-success');setTimeout(()=>{screen.innerHTML='';print('NOVA terminal session restarted.','terminal-success')},500);break;
-    case 'shutdown':case 'logout':print('Shutdown is simulated only. Close this terminal window to exit.');break;
+    case 'reboot':print('Restarting NOVA workspace…','terminal-success');setTimeout(()=>{screen.innerHTML='';print('NOVA terminal session restarted.','terminal-success')},500);break;    case 'shutdown':case 'logout':print('Shutdown is simulated only. Close this terminal window to exit.');break;
     case 'sudo':case 'su':print('Permission denied: elevated system access is not available in NOVA.','terminal-error');break;
     case 'chmod':print('Permissions are not implemented in the virtual file system.');break;
     case 'motd':print('Welcome to NOVA. Your space, your way.');break;
@@ -1397,8 +1384,7 @@ $('viewport').innerHTML=t.url?'<div class="main-wisp-view"><div class="main-wisp
  </div>
  <section class="nova-desktop-center">
   <div class="nova-desktop-welcome"><div class="nova-desktop-orb">✦</div><span class="desktop-eyebrow">YOUR DESKTOP</span><h1 id="greeting">Good day.</h1><p id="date">Welcome back to NOVA.</p><form class="desktop-search os-search" id="homeForm"><span class="desktop-search-icon">⌕</span><input id="homeQuery" placeholder="Search the web or enter an address" autocomplete="off" spellcheck="false"><kbd>ENTER ↵</kbd></form></div>
- </section>
- <aside class="nova-desktop-side"><div class="nova-widget"><span class="nova-widget-label">NOVA SYSTEM</span><div class="nova-widget-mark">✦</div><strong>All systems ready</strong><small>Your workspace is running locally.</small></div><div class="nova-widget nova-date-widget"><span class="nova-widget-label">TODAY</span><strong id="novaWidgetDay">—</strong><small id="novaWidgetDate">—</small></div></aside>
+ </section> <aside class="nova-desktop-side"><div class="nova-widget"><span class="nova-widget-label">NOVA SYSTEM</span><div class="nova-widget-mark">✦</div><strong>All systems ready</strong><small>Your workspace is running locally.</small></div><div class="nova-widget nova-date-widget"><span class="nova-widget-label">TODAY</span><strong id="novaWidgetDay">—</strong><small id="novaWidgetDate">—</small></div></aside>
 </div>
 <div class="os-dock-wrap"><div class="os-dock nova-dock">
  <button class="os-dock-launch" id="dockHome" title="New browser tab">＋</button>
@@ -1497,8 +1483,7 @@ function showSettings(){
     <p class="nova-settings-intro">Tune the colors, motion and density of your NOVA environment.</p>
     <h3>Theme</h3>
     <div class="setting-row"><span><strong>Color theme</strong><small>Choose your NOVA appearance</small></span><select id="themeChoice"><option value="kos-dark" ${theme==='kos-dark'?'selected':''}>NOVA Dark</option><option value="kos-light" ${theme==='kos-light'?'selected':''}>NOVA Light</option><option value="kos-lamplight" ${theme==='kos-lamplight'?'selected':''}>Lamplight</option><option value="kos-glass" ${theme==='kos-glass'?'selected':''}>Liquid Glass</option></select></div>
-    <div class="setting-row"><span><strong>Accent color</strong><small>Choose the interface highlight color</small></span><input type="color" data-pref="accentColor" value="${localStorage.getItem('nova:accentHex')||'#a78bfa'}"></div>
-    <div class="setting-row"><span><strong>Desktop density</strong><small>Control spacing across the workspace</small></span><select data-pref="density"><option value="comfortable">Comfortable</option><option value="compact">Compact</option></select></div>
+    <div class="setting-row"><span><strong>Accent color</strong><small>Choose the interface highlight color</small></span><input type="color" data-pref="accentColor" value="${localStorage.getItem('nova:accentHex')||'#a78bfa'}"></div>    <div class="setting-row"><span><strong>Desktop density</strong><small>Control spacing across the workspace</small></span><select data-pref="density"><option value="comfortable">Comfortable</option><option value="compact">Compact</option></select></div>
     <div class="setting-row"><span><strong>Transparency effects</strong><small>Use translucent panels where supported</small></span><input type="checkbox" data-pref="transparency" checked></div>
     <div class="setting-row"><span><strong>Reduce motion</strong><small>Minimize animated transitions and effects</small></span><input type="checkbox" data-pref="reduceMotion"></div>
     <div class="setting-row"><span><strong>Show desktop widgets</strong><small>Display the clock and workspace cards</small></span><input type="checkbox" data-pref="desktopWidgets" checked></div>
@@ -1597,8 +1582,7 @@ function showSettings(){
    window.open('https://github.com/KaiDevious/NOVA-OS/actions','_blank','noopener');
   }else if(code==='5'){
    const report=[
-    'NOVA diagnostic report',
-     'Page: '+location.origin+location.pathname,
+    'NOVA diagnostic report',     'Page: '+location.origin+location.pathname,
     'Browser: '+navigator.userAgent,
     'Platform: '+(navigator.platform||'unknown'),
     'Language: '+(navigator.language||'unknown'),
@@ -1697,8 +1681,7 @@ setInterval(()=>{const d=new Date();const clock=$('taskbarClock');if(clock)clock
   function refreshNotice(){if(!notificationsEnabled()||quietMode()){syncNotificationVisibility();return}syncNotificationVisibility();fetchText('notify.txt').then(function(t){t=(t||'').trim();if(!t){seen='';return}if(t!==seen){seen=t;notify(t)}}).catch(function(){});}
   refreshMotd();refreshNotice();setInterval(function(){if(!document.hidden)refreshMotd()},90000);setInterval(function(){if(!document.hidden)refreshNotice()},60000);
   document.addEventListener('visibilitychange',function(){if(!document.hidden){refreshMotd();refreshNotice()}});
-})();
-</script>
+})();</script>
 
 
 <script>
@@ -1766,4 +1749,96 @@ setInterval(()=>{const d=new Date();const clock=$('taskbarClock');if(clock)clock
 /* Install the scoped NOVA shell worker at startup; Wisp reuses this registration. */
 (()=>{if('serviceWorker' in navigator){const base=new URL('./',location.href);navigator.serviceWorker.register(new URL('sw.js',base).href,{scope:base.pathname,updateViaCache:'none'}).catch(()=>{});}})();
 </script>
+
+<script>
+/* NOVA SFX + reliable deployment-aware updater */
+(()=>{'use strict';
+ const STORE='nova:sfx-enabled',VOL='nova:sfx-volume';
+ let enabled=true,volume=.34,ctx=null,lastSound=0,startupPending=false;
+ try{enabled=localStorage.getItem(STORE)!=='off';volume=Math.max(0,Math.min(1,Number(localStorage.getItem(VOL)??'.34')))}catch(e){}
+ const getAudio=()=>{if(!ctx){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;ctx=new AC()}if(ctx.state==='suspended')ctx.resume().catch(()=>{});return ctx};
+ function tone(freq,when,duration,gain,type='sine',endFreq=null){
+  if(!enabled)return;const a=getAudio();if(!a||a.state!=='running')return;
+  const o=a.createOscillator(),g=a.createGain(),t=a.currentTime+when;
+  o.type=type;o.frequency.setValueAtTime(freq,t);if(endFreq)o.frequency.exponentialRampToValueAtTime(endFreq,t+duration);
+  const peak=Math.max(.0001,volume*gain);
+  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(peak,t+.018);g.gain.exponentialRampToValueAtTime(.0001,t+duration);
+  o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+duration+.03);
+ }
+ function play(kind){
+  if(!enabled)return;
+  if(kind==='startup'){tone(196,0,.35,.42,'sine',293.66);tone(293.66,.16,.38,.34,'sine',392);tone(392,.34,.55,.3,'sine',587.33)}
+  else if(kind==='open'){tone(440,0,.09,.23,'triangle',660);tone(660,.07,.13,.2,'sine',880)}
+  else if(kind==='success'){tone(523.25,0,.13,.26);tone(659.25,.1,.16,.25);tone(783.99,.21,.25,.24)}
+  else if(kind==='close'){tone(520,0,.08,.2,'triangle',330)}
+  else if(kind==='click'){tone(560,0,.045,.11,'triangle')}
+  else if(kind==='hover'){tone(740,0,.035,.055,'sine')}
+ }
+ function unlock(){const a=getAudio();if(!a)return;a.resume().then(()=>{if(startupPending){startupPending=false;play('startup')}}).catch(()=>{})}
+ function save(){try{localStorage.setItem(STORE,enabled?'on':'off');localStorage.setItem(VOL,String(volume))}catch(e){}}
+ function addSettingRows(){
+  const page=document.querySelector('[data-settings-page="system"]');
+  if(!page||page.dataset.novaAudioUpdater==='ready')return;
+  page.dataset.novaAudioUpdater='ready';
+  const heading=page.querySelector('h3');
+  if(!heading)return;
+  const sound=document.createElement('div');sound.className='setting-row';
+  sound.innerHTML='<span><strong>NOVA sound effects</strong><small>Startup chime, app launches, clicks and interface feedback</small></span><input id="novaSfxToggle" type="checkbox" aria-label="Enable NOVA sound effects">';
+  const vol=document.createElement('div');vol.className='setting-row';
+  vol.innerHTML='<span><strong>Sound volume</strong><small>Adjust the NOVA interface sound level</small></span><input id="novaSfxVolume" type="range" min="0" max="1" step=".05" style="width:125px;accent-color:#a879ff">';
+  const update=document.createElement('div');update.className='setting-row';
+  update.innerHTML='<span><strong>Check for updates</strong><small id="novaUpdateStatus" role="status" aria-live="polite">Check the latest published NOVA OS deployment.</small></span><button class="action-btn" id="novaCheckUpdates" type="button">Check now</button>';
+  page.insertBefore(sound,heading.nextSibling);page.insertBefore(vol,sound.nextSibling);page.insertBefore(update,vol.nextSibling);
+  const toggle=sound.querySelector('#novaSfxToggle'),slider=vol.querySelector('#novaSfxVolume');
+  toggle.checked=enabled;slider.value=String(volume);
+  toggle.addEventListener('change',()=>{enabled=toggle.checked;save();if(enabled){unlock();play('success')}});
+  slider.addEventListener('input',()=>{volume=Number(slider.value);save();if(enabled&&volume>0)play('click')});
+  update.querySelector('#novaCheckUpdates').addEventListener('click',checkUpdates);
+ }
+ async function checkUpdates(){
+  const button=document.getElementById('novaCheckUpdates'),status=document.getElementById('novaUpdateStatus');
+  if(!button||button.disabled)return;
+  button.disabled=true;button.textContent='Checking…';status.textContent='Contacting the latest published NOVA deployment…';
+  const local=document.querySelector('meta[name="nova-build-sha"]')?.content||'';
+  const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),9000);
+  try{
+   const url=new URL('./index.html',location.href);url.searchParams.set('nova-update-check',String(Date.now()));
+   const response=await fetch(url.href,{cache:'no-store',signal:controller.signal,headers:{'Cache-Control':'no-cache'}});
+   if(!response.ok)throw new Error('Update server returned HTTP '+response.status+'.');
+   const source=await response.text(),doc=new DOMParser().parseFromString(source,'text/html');
+   const remote=doc.querySelector('meta[name="nova-build-sha"]')?.content||'';
+   if(!local||local==='__NOVA_BUILD_SHA__'||!remote||remote==='__NOVA_BUILD_SHA__')throw new Error('The published build version is unavailable. Try again after the next deployment.');
+   if(remote!==local){
+    status.textContent='A newer NOVA build is available. Reload to install it.';
+    button.textContent='Install update';button.classList.add('nova-update-ready');
+    button.onclick=()=>{const next=new URL(location.href);next.searchParams.set('nova-refresh',Date.now().toString());location.replace(next.href)};
+   }else{status.textContent='You are up to date. NOVA is running the latest published build.';button.textContent='Up to date';play('success');setTimeout(()=>{if(button.isConnected){button.textContent='Check again';button.disabled=false}},2600)}
+  }catch(error){status.textContent=error.name==='AbortError'?'The update check timed out. Check your connection and retry.':(error.message||'Could not check for updates.');button.textContent='Retry';}
+  finally{clearTimeout(timeout);if(button.isConnected&&button.textContent!=='Up to date')button.disabled=false}
+ }
+ const observer=new MutationObserver(()=>{if(document.getElementById('settingsPanel'))addSettingRows()});
+ observer.observe(document.body,{childList:true,subtree:true});
+ document.addEventListener('pointerdown',unlock,{passive:true,capture:true});
+ document.addEventListener('keydown',unlock,{capture:true});
+ document.addEventListener('click',e=>{
+  const target=e.target.closest('button,a,[role="button"],.os-favorite,.desktop-app,.shortcut');
+  if(!target)return;
+  const id=target.id||'';
+  if(id==='novaCheckUpdates')return;
+  if(target.matches('[data-app],[data-start-app],.os-dock-app,.os-dock-launch')||/Settings|startSettings|openSettings/i.test(id))play('open');
+  else if(/close|dismiss|remove/i.test(id)||target.getAttribute('aria-label')?.toLowerCase().includes('close'))play('close');
+  else play('click');
+ },true);
+ document.addEventListener('pointerover',e=>{if(e.target.closest('button,a,[role="button"],.os-favorite,.desktop-app,.shortcut'))play('hover')},{passive:true});
+ const introObserver=new MutationObserver(records=>{
+  for(const record of records)for(const node of record.addedNodes){
+   if(node.nodeType===1&&(node.id==='nova-startup-intro'||node.querySelector?.('#nova-startup-intro'))){startupPending=true;if(ctx?.state==='running'){startupPending=false;play('startup')}return}
+  }
+ });
+ introObserver.observe(document.body,{childList:true,subtree:true});
+ window.addEventListener('nova-startup-finished',()=>{if(startupPending&&ctx?.state==='running'){startupPending=false;play('success')}});
+ window.NOVASFX={play,setEnabled(value){enabled=!!value;save();if(enabled){unlock();play('success')}},get enabled(){return enabled}};
+})();
+</script>
+
 </body></html>
