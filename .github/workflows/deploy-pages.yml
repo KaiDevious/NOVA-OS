@@ -5,6 +5,8 @@ on:
     branches: [main]
     paths:
       - "index.html"
+      - "manifest.webmanifest"
+      - "nova-icon.svg"
       - "fern.html"
       - "sw.js"
       - "wisp-browser.js"
