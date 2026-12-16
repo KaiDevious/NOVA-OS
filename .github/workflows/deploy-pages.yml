@@ -6,6 +6,7 @@ on:
     paths:
       - "index.html"
       - "audio.js"
+      - "nova-features.js"
       - "manifest.webmanifest"
       - "nova-icon.svg"
       - "fern.html"
@@ -74,10 +75,11 @@ jobs:
         run: |
           set -e
           for asset in scram/scramjet.js scram/scramjet.wasm controller/controller.api.js controller/controller.inject.js utils/scramjet-utils.js libcurl/index.mjs; do
-            echo "Checking ${PAGE_URL}${asset}"
+            BASE_URL="${PAGE_URL%/}/"
+          echo "Checking ${BASE_URL}${asset}"
             success=0
             for attempt in $(seq 1 12); do
-              code=$(curl -L -sS -o /dev/null -w "%{http_code}" "${PAGE_URL}${asset}?deploy-check=${GITHUB_SHA}" || true)
+              code=$(curl -L -sS -o /dev/null -w "%{http_code}" "${BASE_URL}${asset}?deploy-check=${GITHUB_SHA}" || true)
               if [ "$code" = "200" ]; then success=1; break; fi
               echo "Attempt $attempt returned HTTP $code; retrying..."
               sleep 5
