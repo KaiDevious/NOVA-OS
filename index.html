@@ -982,7 +982,7 @@ html,body,.browser{background:#080610}
 .nova-settings-panel,.settings-panel{box-shadow:0 35px 110px #000c,0 0 55px #8b4de51c}
 .nova-settings-page .setting-row{transition:background .2s ease,border-color .2s ease,transform .2s ease}
 .nova-settings-page .setting-row:hover{background:#a879ff0c;border-color:#c39aff35;transform:translateX(2px)}
-button,.action-btn,.update-check-btn{transition:filter .18s ease,box-shadow .2s ease,transform .2s ease}
+button,.action-btn{transition:filter .18s ease,box-shadow .2s ease,transform .2s ease}
 button:active:not(:disabled),.action-btn:active:not(:disabled){filter:brightness(1.12);transform:scale(.975)}
 .nova-files-app,.nova-calendar-app{color:#f7f1ff}
 .nova-file-entry,.nova-calendar-events,.nova-cal-day{border-color:#d6baff20;background:linear-gradient(145deg,#ffffff0d,#ffffff05);transition:background .2s ease,border-color .2s ease,transform .2s ease}
@@ -1058,8 +1058,6 @@ html.nova-tab-hidden *,html.nova-tab-hidden *:before,html.nova-tab-hidden *:afte
 @keyframes nova-update-ring{0%{opacity:0;transform:translate(-50%,-50%) scale(.55)}20%{opacity:.85}100%{opacity:0;transform:translate(-50%,-50%) scale(1.08)}}
 @media(prefers-reduced-motion:reduce){
  #nova-startup-intro:before,#nova-startup-intro:after,#nova-startup-intro .startup-stage:before,#nova-startup-intro .startup-stage:after,
- #nova-update-oobe:before,#nova-update-oobe:after{animation:none!important;opacity:0!important}
- #nova-update-oobe .oobe-line:after{animation:none!important;transform:translateX(0)!important}
 }
 </style>
 
