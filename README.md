@@ -1,26 +1,38 @@
 # NOVA OS
 
-NOVA OS is an independent browser-based desktop project. It is separate from kOS and does not use kOS branding, code, or dependencies.
+NOVA is a browser-based desktop workspace and a kOS side project. It is hosted as a static GitHub Pages app and keeps its core preferences and workspace data in the current browser.
 
-## V1
+## Included
 
-- Soft dark-purple desktop and launcher
-- App dock and keyboard-accessible app windows
-- Game Library and NOVA Arcade
-- Built-in Purple Tap mini-game
-- Settings with three muted purple palettes
-- NOVA Private launch interface (not an anonymous proxy or isolated browser)
-- Responsive layout for Xbox Edge, keyboard, and controller navigation
-- No external JavaScript libraries or trackers
+- Desktop shell with app dock, menu bar, windows, launcher and keyboard shortcuts.
+- Browser workspace with Wisp/Scramjet transport support.
+- Files, calendar, notes, terminal, calculator, settings and game experiences.
+- Local preferences, bookmarks and workspace data.
+- Startup, first-run setup and post-update scenes.
+- Developer actions and update checks.
+- Installable web-app metadata and a lightweight vector icon.
+- Offline shell fallback after the app has been opened successfully at least once.
 
-## Run
+## Open NOVA
 
-Open `index.html` in a modern browser, or enable GitHub Pages for this repository using the `main` branch and `/(root)`.
+Visit the [NOVA OS app](https://kaidevious.github.io/NOVA-OS/).
 
-## Privacy note
+For local hosting, serve the repository root over HTTP(S). The browser proxy requires HTTPS, a supported service worker and a reachable Wisp relay; opening the files directly with `file://` is not sufficient for those features.
 
-NOVA Private currently provides a minimal launch interface and does not store a local browsing-history list. It does not hide network traffic from websites, network operators, device-management software, or internet providers. It is not a proxy or a replacement for a browser's built-in private mode.
+## Performance approach
 
-## Project status
+- Scene effects use CSS gradients, transforms and opacity rather than video or large image sequences.
+- Startup and update overlays are removed from the DOM when dismissed.
+- Decorative animations pause while the page is backgrounded.
+- The shell's offline cache is intentionally limited to the app entry page, manifest and icon; it does not cache visited websites or proxy traffic.
+- The app icon is SVG, so no large raster image assets are required.
 
-V1 prototype. More games, app features, and personalization can be added in later releases.
+## Storage and privacy
+
+NOVA stores settings and supported workspace data in browser storage. Clearing browser site data can remove that information. The offline cache contains only NOVA's app shell assets.
+
+When the Wisp browser is used, the configured relay and destination websites necessarily receive connection or request information. NOVA does not make proxy traffic anonymous, and private-mode labels do not hide activity from network operators or the relay provider. Only use relays you trust.
+
+## Deployment
+
+GitHub Actions builds the pinned Scramjet browser assets, publishes the site to GitHub Pages, and verifies that the generated runtime assets are reachable. The app shell's service worker is scoped to the NOVA project path.
