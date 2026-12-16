@@ -8,6 +8,7 @@ NOVA is a browser-based desktop workspace and a kOS side project. It is hosted a
 - Browser workspace with Wisp/Scramjet transport support.
 - Files, calendar, notes, terminal, calculator, settings and game experiences.
 - Local preferences, bookmarks and workspace data.
+- Privacy-first JSON workspace backup and restore, handled entirely in the browser.
 - Startup, first-run setup and post-update scenes.
 - Developer actions and update checks.
 - Installable web-app metadata and a lightweight vector icon.
@@ -29,7 +30,7 @@ For local hosting, serve the repository root over HTTP(S). The browser proxy req
 
 ## Storage and privacy
 
-NOVA stores settings and supported workspace data in browser storage. Clearing browser site data can remove that information. The offline cache contains only NOVA's app shell assets.
+NOVA stores settings and supported workspace data in browser storage. Clearing browser site data can remove that information. Use Settings → Privacy & security → Workspace backup to copy a JSON backup or restore one later; backups are created locally and are not uploaded. The offline cache contains only NOVA's app shell assets.
 
 When the Wisp browser is used, the configured relay and destination websites necessarily receive connection or request information. NOVA does not make proxy traffic anonymous, and private-mode labels do not hide activity from network operators or the relay provider. Only use relays you trust.
 
